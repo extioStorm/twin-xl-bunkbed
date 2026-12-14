@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 101</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 102</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -811,9 +811,9 @@ const gLine=()=>view.getBoundingClientRect().bottom+8;
 function gGo(d,sm=true){window.scrollBy({top:d.getBoundingClientRect().top-gLine(),behavior:sm?'smooth':'auto'});}
 function gSync(){if(!document.body.classList.contains('guide'))return;const L=gLine();let k=gCards.findIndex(d=>d.getBoundingClientRect().bottom>L+24);if(k<0)k=gCards.length-1;if(k===gOn)return;
  if(gOn>=0)gCards[gOn].classList.remove('on');gOn=k;const d=gCards[k];d.classList.add('on');
- if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:CUTS[c].bs.map(j=>BOARDS[j].g)});gsz.textContent=c<0?'Cut every board first':`Cut ${c+1} of ${CUTS.length}: ${CUTS[c].b.gname}`;return;}
- cutMode=false;pile.visible=true;setPile('done');const i=+d.dataset.i,s=STEPS[i];stage=i+1;applyVis();gFocus(d.querySelector('h3')?{objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)}:s);
- gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${i+1}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');}
+ if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;while(arrowG.children.length)arrowG.remove(arrowG.children[0]);stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:CUTS[c].bs.map(j=>BOARDS[j].g)});gsz.textContent=c<0?'Cut every board first':`Cut ${c+1} of ${CUTS.length}: ${CUTS[c].b.gname}`;return;}
+ cutMode=false;pile.visible=true;setPile('done');const i=+d.dataset.i,isH=!!d.querySelector('h3'),s=STEPS[i];stage=i+1;applyVis();gFocus(d.querySelector('h3')?{objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)}:s);
+ gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${i+1}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');pileStep(i,!isH);}
 let gAnim=0;function gFocus(s){const b=new THREE.Box3();s.objs.forEach(o=>b.expandByObject(o));if(b.isEmpty())return;   // swing the camera to the piece this step adds, keeping the viewing angle
  const c=b.getCenter(new THREE.Vector3()),r=Math.max(b.getSize(new THREE.Vector3()).length(),30),dir=cam.position.clone().sub(ctl.target).normalize(),
  t0=ctl.target.clone(),p0=cam.position.clone(),p1=c.clone().add(dir.multiplyScalar(r*1.5+25)),st=performance.now();cancelAnimationFrame(gAnim);
@@ -822,7 +822,7 @@ let gRaf=0;window.addEventListener('scroll',()=>{if(!gRaf)gRaf=requestAnimationF
 function guideOpen(i){guideBuild();document.body.classList.add('guide');gOn=-1;const d=i<0?gCards[0]:gCards.find(c=>c.dataset.c==null&&+c.dataset.i==i&&(i>0||c.querySelector('h3')))||gCards[0];
  requestAnimationFrame(()=>{window.scrollTo({top:view.offsetTop});requestAnimationFrame(()=>{gGo(d,false);gSync();});});}
 gNext.addEventListener('click',()=>{const d=gCards[gOn+1];if(d)gGo(d);});
-gExit.addEventListener('click',()=>{document.body.classList.remove('guide');stage=0;cutMode=false;pile.visible=pileOn;if(pileOn)setPile('all');tip.style.display='none';gOn=-1;gCards.forEach(c=>c.classList.remove('on'));applyVis();view.scrollIntoView({block:'start'});});
+gExit.addEventListener('click',()=>{document.body.classList.remove('guide');stage=0;cutMode=false;pile.visible=pileOn;if(pileOn)setPile('all');while(arrowG.children.length)arrowG.remove(arrowG.children[0]);tip.style.display='none';gOn=-1;gCards.forEach(c=>c.classList.remove('on'));applyVis();view.scrollIntoView({block:'start'});});
 const bBack=mk('Back',()=>{if(stage>1){stage--;applyVis();}});
 const bNext=mk('Next',()=>{if(stage<STEPS.length){stage++;applyVis();}});
 const bShot=mk('Make picture',()=>{renderer.render(scene,cam);const src=renderer.domElement,w=src.width,h=src.height,pad=Math.round(h*.12);
@@ -887,15 +887,15 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   BOARDS.push({g,whole,segs,lines,spare:false,gname:'AdvanTech sheet',list,left:null});}
  BOARDS.forEach((b,i)=>{if(b.spare)return;const l=CUTS[CUTS.length-1],key=b.gname+JSON.stringify(b.list.map(x=>x.replace(/ \(\d+ of \d+\)/,'')));if(l&&l.key==key&&l.bs[l.bs.length-1]==i-1)l.bs.push(i);else CUTS.push({key,bs:[i],b});});
  // red dots: every bolt and dowel hole in the finished model, found by checking which bolts pass through which board, then copied onto the matching cut piece in the pile
- {scene.updateMatrixWorld(true);const boards=[],holes=[],key=(a,b)=>a.toFixed(2)+'x'+b.toFixed(2);
+ {scene.updateMatrixWorld(true);const boards=[],wide=[],holes=[],key=(a,b)=>a.toFixed(2)+'x'+b.toFixed(2);
   scene.traverse(o=>{if(!o.isMesh||o.parent===pile)return;let q=o;while(q){if(q===pile)return;q=q.parent;}const g=o.geometry,p=g&&g.parameters;if(!p)return;
    if(g.type=='BoxGeometry'){const s=o.getWorldScale(new THREE.Vector3()),d=[p.width*Math.abs(s.x),p.height*Math.abs(s.y),p.depth*Math.abs(s.z)],ix=[0,1,2].sort((a,b)=>d[a]-d[b]);
-    if(d[ix[2]]<5||d[ix[1]]>6)return;boards.push({o,d,ix,k:key(d[ix[0]],d[ix[1]]),len:d[ix[2]],used:false});}
+    if(d[ix[2]]<5)return;if(d[ix[1]]>6){if(d[ix[0]]<1)wide.push({o,d,ix,len:d[ix[2]],used:false});return;}boards.push({o,d,ix,k:key(d[ix[0]],d[ix[1]]),len:d[ix[2]],used:false});}
    else if(g.type=='CylinderGeometry'&&p.radiusTop&&(Math.abs(p.radiusTop-.19)<.01&&p.height>1||Math.abs(p.radiusTop-.375)<.01)){
     const c=o.getWorldPosition(new THREE.Vector3()),dr=new THREE.Vector3(0,1,0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));holes.push({c,dr,hl:p.height/2,dowel:p.radiusTop>.3});}});
   const inv=new THREE.Matrix4(),rq=new THREE.Quaternion(),red=new THREE.MeshBasicMaterial({color:0xe53935});
   BOARDS.flatMap(b=>b.segs).forEach(ms=>{const u=ms.userData.pile,dm=ms.userData.dim;if(!u||!dm||u.about||/Offcut|Spare|Step/.test(u.piece))return;
-   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),b=boards.find(b=>!b.used&&b.k==k&&Math.abs(b.len-dm[2])<.2);if(!b)return;b.used=true;
+   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),b=boards.find(b=>!b.used&&b.k==k&&Math.abs(b.len-dm[2])<.2);if(!b)return;b.used=true;ms.userData.src=b.o;b.o.userData.pileSeg=ms;
    inv.copy(b.o.matrixWorld).invert();b.o.getWorldQuaternion(rq).invert();const [T,W,L]=b.ix,half=b.d.map(v=>v/2);let nb=0,nd=0;
    const map=v=>{const a=[0,0,0];a[1]=v[T];a[0]=v[W];a[2]=v[L];if(dm[0]<dm[1]){const t=a[0];a[0]=a[1];a[1]=t;}return a;};   // board axes to pile axes (x width, y thickness, z length)
    for(const h of holes){const c=h.c.clone().applyMatrix4(inv),dr=h.dr.clone().applyQuaternion(rq),cv=[c.x,c.y,c.z],dv=[dr.x,dr.y,dr.z].map(Math.abs),a=dv.indexOf(Math.max(...dv));
@@ -903,12 +903,33 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
     const p=[...cv];let len,mid;if(h.dowel&&a==L){const sg=Math.sign(cv[a])||1;mid=sg*(half[a]-1.5625);len=3.125;}else{mid=0;len=b.d[a]+.12;}p[a]=mid;
     const pp=map(p),ax=map([0,1,2].map(i=>i==a?1:0)).map(Math.abs);const m=new THREE.Mesh(new THREE.CylinderGeometry(h.dowel?.375:.24,h.dowel?.375:.24,len,12),red);
     m.position.set(pp[0],pp[1],pp[2]);if(ax[0])m.rotation.z=Math.PI/2;if(ax[2])m.rotation.x=Math.PI/2;m.userData.dot=ms;ms.add(m);h.dowel?nd++:nb++;}
-   u.nb=nb;u.nd=nd;u.holes=(nb?`${nb} bolt hole${nb>1?'s':''}, 3/8 in straight through`:'')+(nd?(nb?'; ':'')+`${nd} dowel hole${nd>1?'s':''}, 3/4 in, 3-1/8 in deep`:'');});}
+   u.nb=nb;u.nd=nd;u.holes=(nb?`${nb} bolt hole${nb>1?'s':''}, 3/8 in straight through`:'')+(nd?(nb?'; ':'')+`${nd} dowel hole${nd>1?'s':''}, 3/4 in, 3-1/8 in deep`:'');});
+  const near=(a,b)=>Math.abs(a-b)<.1;
+  BOARDS.flatMap(b=>b.segs).forEach(ms=>{const u=ms.userData,p=u.pile;if(u.src||/Offcut|Spare/.test(p.piece))return;const dm=u.dim,s=[dm[0],dm[1],p.about?dm[2]-2:dm[2]].sort((a,b)=>a-b);
+   const b=(s[1]>6?wide:boards).map(b=>[b,b.ix.map(i=>b.d[i])]).filter(([b,d])=>!b.used&&near(d[0],s[0])&&near(d[1],s[1])).sort((x,y)=>Math.abs(x[1][2]-s[2])-Math.abs(y[1][2]-s[2]))[0];
+   if(b&&Math.abs(b[1][2]-s[2])<(p.about?6:.3)){b[0].used=true;u.src=b[0].o;b[0].o.userData.pileSeg=ms;}});
+  // slanted stair pieces are not plain boxes: match them by kind and by their length on the bed
+  const stk=n=>(/^(2x4|2x2|1x4|2x6|4x4)/.exec(n)||[])[1]||(/diagonal/.test(n)?'2x4':/handrail/.test(n)?'2x2':/2x6/.test(n)?'2x6':/AdvanTech/.test(n)?'ply':'');
+  const SKY={'2x4':'1.50x3.50','2x2':'1.50x1.50','1x4':'0.75x3.50','2x6':'1.50x5.50','4x4':'3.50x3.50',ply:'0.72x18.00'};
+  const free=BOARDS.flatMap(b=>b.segs).filter(s=>!s.userData.src&&!/Offcut|Spare/.test(s.userData.pile.piece));
+  const pre=n=>/AdvanTech step/.test(n)?new RegExp('^Step '+/step (\d)/.exec(n)[1]):/lower diagonal/.test(n)?/^Lower diag/:/upper diagonal/.test(n)?/^Upper diag/:/diagonal block/.test(n)?/^Block between/:/handrail/.test(n)?/^Handrail \(/:null;
+  STEPS.filter(st=>st.nm&&!/mattress|dowel/.test(st.nm)&&!st.objs[0].userData.pileSeg).sort((a,b)=>!!pre(b.nm)-!!pre(a.nm)).forEach(st=>{const o=st.objs[0],k=SKY[stk(st.nm)];if(!k)return;
+   const z=st.bx.getSize(new THREE.Vector3()),L=Math.hypot(z.y,Math.max(z.x,z.z)),pr=pre(st.nm);
+   const c=free.filter(s=>{const d=s.userData.dim;return key(Math.min(d[0],d[1]),Math.max(d[0],d[1]))==k&&(!pr||pr.test(s.userData.pile.piece));}).sort((a,b)=>Math.abs(a.userData.dim[2]-L)-Math.abs(b.userData.dim[2]-L))[0];
+   if(c&&Math.abs(c.userData.dim[2]-L)<12){free.splice(free.indexOf(c),1);c.userData.src=o;o.userData.pileSeg=c;}});}
 }
 function setPile(mode,k){   // all: every board marked; cut: boards before card k cut apart, card k marked and glowing, the rest whole; done: everything cut
  const cur=new Set(mode=='cut'&&k>=0?CUTS[k].bs:[]),bef=new Set(mode=='cut'?CUTS.slice(0,Math.max(0,k)).flatMap(c=>c.bs):[]);
  BOARDS.forEach((b,i)=>{const st=b.spare?0:mode=='all'?1:mode=='done'?2:cur.has(i)?1:bef.has(i)?2:0;
   b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});render();}
+const arrowG=new THREE.Group();scene.add(arrowG);const arM=new THREE.MeshBasicMaterial({color:0xff6d00});
+function pileStep(k,draw){   // build steps: pieces already used leave the floor; this step's floor piece glows and a line arcs from it to its spot on the bed
+ while(arrowG.children.length)arrowG.remove(arrowG.children[0]);const segs=[];
+ for(let j=0;j<=k&&j<STEPS.length;j++)STEPS[j].objs.forEach(o=>{const s=o.userData.pileSeg;if(!s)return;if(j<k){s.visible=false;return;}if(!draw)return;
+  s.material.emissive.setHex(0x7a3d00);segs.push(s);const a=new THREE.Box3().setFromObject(s).getCenter(new THREE.Vector3()),b=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+  const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+35;const cv=new THREE.QuadraticBezierCurve3(a,m,b);arrowG.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.45,6),arM));
+  const hd=new THREE.Mesh(new THREE.ConeGeometry(1.6,5,10),arM);hd.position.copy(cv.getPoint(.97));hd.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),cv.getTangent(.97));arrowG.add(hd);});
+ if(segs.length)gFocus({objs:STEPS[k].objs.filter(o=>o.isMesh).concat(segs)});render();}
 const tip=document.createElement('div');tip.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.95);color:#222;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)';view.append(tip);
 let pickM=null;const ray=new THREE.Raycaster(),pv=new THREE.Vector2();let pd=null;
 renderer.domElement.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY];});
