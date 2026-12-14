@@ -47,7 +47,7 @@ small{color:var(--mut);font-size:13px}
 <main>
 <span class="tag">Draft 80</span>
 <h1>Stackable twin XL bunk bed</h1>
-<p class="lead">Your drawing, with real board sizes. Drag to turn it, pinch to zoom, and tap the buttons to hide parts or lift the top bunk off the joint.</p>
+<p class="lead">Your drawing, with real board sizes. Drag to turn it, pinch to zoom, and tap the buttons to hide parts or lift the top bunk off the joint. Tap <b>Guided build</b> under the model to build it one step at a time.</p>
 
 <div id="view"><div id="load">Loading the 3D model…</div><div id="hint">Drag to rotate · pinch to zoom · two fingers to move</div></div>
 
@@ -710,8 +710,50 @@ vEl.after(bRow,cap,shotImg,keyEl);
 const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.addEventListener('click',f);bRow.append(b);return b;};
 const WMAP={4:[0],5:[0,/^2x4, 90/],6:[0,/^1x4, 40/],7:[0,/^1x4, 90/],8:[0,/^1x4, 90/,2],9:[2],10:[3,/^1x4, 90/],11:[1,/^2x4, 72/],12:[1,s=>/^2x4, 72/.test(s.nm)&&s.bx.max.z<0],13:[1],14:[2],15:[2,/ladder end 2x6/],16:[2,/^2x6/],17:[3,/^4x4, 15/],18:[3,null,-1],19:[5],20:[4],21:[4,/diagonal/],22:[4,/diagonal/],23:[4,/52-1\/2/],24:[4,/diagonal/],25:[4,/AdvanTech/],26:[4,/^2x2, 12/],27:[4,/^2x2, 48/],28:[4,/^1x4, 22/]};
 function showStep(n){const [si,t,k]=WMAP[n],l=STEPS.map((s,i)=>[s,i]).filter(([s])=>s.si==si&&(!t||(t instanceof RegExp?t.test(s.nm||''):t(s))));const e=k<0?l[l.length-1]:l[k||0];if(!e)return;
- if(!stage)bTog.click();stage=e[1]+1;applyVis();bTog.scrollIntoView({behavior:'smooth',block:'center'});}
+ guideOpen(e[1]);}
 const bTog=mk('Build it step by step',()=>{stage=stage?0:1;bTog.setAttribute('aria-pressed',stage>0);[bBack,bNext,bPS,bNS,bShot].forEach(b=>b.style.display=stage?'':'none');cap.style.display=stage?'':'none';if(!stage)shotImg.style.display=shotTip.style.display='none';applyVis();});bTog.setAttribute('aria-pressed','false');
+const bGuide=mk('Guided build',()=>guideOpen(0));bRow.prepend(bGuide);bGuide.style.cssText='background:var(--pen);color:var(--bg);border-color:var(--pen)';
+const PID={'4x4, 22 in':'B1','4x4, 26 in':'B2','4x4, 24 in':'B3','4x4, 15 in':'B4','3/4 in dowel, 6 in':'B5','2x4, 90-1/2 in':'B7','2x4, 21-1/2 in':'B11','2x6, 31-1/2 in':'B14','1x4, 40 in':'B15','1x4, 60-1/2 in':'B19','1x4, 13 in':'B20','1x4, 20-1/2 in':'B21',
+ '1x4, 38 in':'H1','1x4, 36-1/2 in':'H2','1x4, 14 in':'H3','2x4, 71-1/2 in':'S1','2x4, 16-1/4 in':'S2','2x4, 12 in':'S3','2x4, 11 in':'S4','2x4 diagonal, about 68 in':'S5','2x4 diagonal, about 78 in':'S6','2x4 diagonal, about 62 in':'S7','2x4, 52-1/2 in':'S8',
+ '2x4, 46-1/2 in':'S9','2x4, 50-1/8 in':'S9','2x4, 25-1/2 in':'S9','AdvanTech step 1, 18 in wide, notched':'S10','AdvanTech step 2, 18 in wide, notched':'S11','AdvanTech step 3, 18 in wide, notched':'S12','AdvanTech step 4, 18 in wide, notched':'S12',
+ '2x2, 12 in':'S13','2x2, 15 in':'S14','sloped handrail, 2x2, about 39 in':'S16','flat handrail, 2x2, about 27 in':'S17','1x4, 22-1/2 in':'S18'};
+function pid(s){const n=s.nm||'';if(PID[n])return PID[n];if(/^ladder end 2x6/.test(n))return 'B13';if(/^2x2, (48-3|44-5|40-7|37-1|33-3|29-5)/.test(n))return 'S15';
+ if(n=='2x4, 38-1/2 in')return s.si==1?'B10':'B6';if(n=='2x4, 72 in')return Math.abs(c3(s.bx).x)<5?'B9':'B8';
+ if(n=='1x4, 90-1/2 in')return s.si==3?'B17':c3(s.bx).y>14&&s.si==0?'B18':'B16';return '';}
+const GS=document.createElement('style');GS.textContent=`body.guide main>*:not(#view):not(#guide){display:none!important}
+body.guide #view{position:sticky;top:0;z-index:5;height:46vh;min-height:250px;margin-top:0;border-radius:0 0 14px 14px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+#guide{display:none;padding-bottom:75vh}body.guide #guide{display:block}
+.gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;opacity:.5;cursor:pointer}
+.gcard.on{opacity:1;border:2px solid var(--pen)}.gcard h3{margin:0 0 6px;font-size:17px}.gcard ul{margin:0;padding-left:20px}.gcard li{margin-bottom:4px}
+.gcard .k{color:var(--mut);font-size:13px;font-weight:600}
+#gbar{display:none;position:absolute;left:8px;right:8px;top:8px;gap:6px;align-items:flex-start;pointer-events:none}body.guide #gbar{display:flex}
+#gsz{flex:1;background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;opacity:.92}
+#gbar button{pointer-events:auto;min-height:38px;padding:6px 12px}`;document.head.append(GS);
+const gbar=document.createElement('div');gbar.id='gbar';gbar.innerHTML='<div id="gsz"></div>';view.append(gbar);
+const gsz=gbar.firstChild,gNext=document.createElement('button'),gExit=document.createElement('button');gNext.textContent='Next';gExit.textContent='Exit';gbar.append(gNext,gExit);
+const guideEl=document.createElement('div');guideEl.id='guide';view.after(guideEl);
+let gCards=[],gOn=-1;
+function toolsFor(t){const a=['Tape measure','pencil','speed square'];if(/bolt/.test(t))a.push('two clamps','drill with a 3/8 in bit long enough to go through both pieces','hammer','9/16 in socket wrench');
+ if(/wood screw/.test(t))a.push('1/8 in drill bit','countersink bit','driver');if(/structural screw/.test(t))a.push('driver with the bit that comes in the screw box');if(!/bolt/.test(t)&&/screw/.test(t))a.push('a clamp');return a.join(', ')+'.';}
+function guideBuild(){if(gCards.length)return;let si=-1;
+ STEPS.forEach((s,i)=>{if(s.si!==si){si=s.si;const st=STEPS.filter(x=>x.si==si),c=new Map();st.forEach(x=>{if(!x.nm)return;const k=(pid(x)?pid(x)+' · ':'')+x.nm;c.set(k,(c.get(k)||0)+1);});
+  const hw=hwTxt(st.flatMap(x=>x.objs)),name=STAGES[si][0].replace(/ \(steps?[^)]*\)/,'');
+  const d=document.createElement('div');d.className='gcard';d.dataset.i=i;
+  d.innerHTML=`<div class="k">Getting ready</div><h3>${name}</h3><ul><li><b>Lay these out side by side:</b> ${[...c].map(([k,n])=>(n>1?n+' × ':'')+k).join('; ')}.</li>`+(hw?`<li><b>Hardware:</b> ${hw}, each bolt with a washer and nut.</li>`:'')+`<li><b>Tools:</b> ${toolsFor(hw)}</li></ul>`;
+  guideEl.append(d);gCards.push(d);}
+  const tx=s.lbl.slice(s.lbl.indexOf('. ')+2).replace(/against the ([^.]*)\./,(x,l)=>{const p=l.split(' and ');return 'against the '+(p.length>2?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:l)+'.';}).split(/(?<=\.)\s+(?=[A-Z0-9])/),d=document.createElement('div');d.className='gcard';d.dataset.i=i;
+  d.innerHTML=`<div class="k">Step ${i+1} of ${STEPS.length}</div><ul>${tx.map(t=>'<li>'+t+'</li>').join('')}</ul>`;guideEl.append(d);gCards.push(d);});
+ gCards.forEach(d=>d.addEventListener('click',()=>gGo(d)));}
+const gLine=()=>view.getBoundingClientRect().bottom+8;
+function gGo(d,sm=true){window.scrollBy({top:d.getBoundingClientRect().top-gLine(),behavior:sm?'smooth':'auto'});}
+function gSync(){if(!document.body.classList.contains('guide'))return;const L=gLine();let k=gCards.findIndex(d=>d.getBoundingClientRect().bottom>L+24);if(k<0)k=gCards.length-1;if(k===gOn)return;
+ if(gOn>=0)gCards[gOn].classList.remove('on');gOn=k;const d=gCards[k];d.classList.add('on');const i=+d.dataset.i,s=STEPS[i];stage=i+1;applyVis();
+ gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${i+1}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');}
+let gRaf=0;window.addEventListener('scroll',()=>{if(!gRaf)gRaf=requestAnimationFrame(()=>{gRaf=0;gSync();});},{passive:true});
+function guideOpen(i){guideBuild();document.body.classList.add('guide');gOn=-1;const d=gCards.find(c=>+c.dataset.i==i&&(i>0||c.querySelector('h3')))||gCards[0];
+ requestAnimationFrame(()=>{window.scrollTo({top:view.offsetTop});requestAnimationFrame(()=>{gGo(d,false);gSync();});});}
+gNext.addEventListener('click',()=>{const d=gCards[gOn+1];if(d)gGo(d);});
+gExit.addEventListener('click',()=>{document.body.classList.remove('guide');stage=0;gOn=-1;gCards.forEach(c=>c.classList.remove('on'));applyVis();view.scrollIntoView({block:'start'});});
 const bBack=mk('Back',()=>{if(stage>1){stage--;applyVis();}});
 const bNext=mk('Next',()=>{if(stage<STEPS.length){stage++;applyVis();}});
 const bShot=mk('Make picture',()=>{renderer.render(scene,cam);const src=renderer.domElement,w=src.width,h=src.height,pad=Math.round(h*.12);
