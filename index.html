@@ -13,7 +13,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 main{max-width:1240px;margin:0 auto;padding:16px}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:8px 0 6px;font-weight:800}
+h1{font-size:clamp(19px,5.4vw,40px);line-height:1.1;margin:4px 0;font-weight:800;white-space:nowrap}
+#help{position:absolute;right:10px;bottom:10px;z-index:3;max-width:min(320px,calc(100% - 20px))}#help summary{list-style:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--chip);border:1px solid var(--line);cursor:pointer;margin-left:auto}#help summary::-webkit-details-marker{display:none}#help div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:14px}body.guide #help{display:none}
 h2{font-size:24px;line-height:1.15;margin:36px 0 10px;font-weight:800}
 p{margin:0 0 10px;max-width:70ch}
 .lead{color:var(--mut)}
@@ -45,11 +46,9 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<span class="tag">Draft 80</span>
-<h1>Stackable twin XL bunk bed</h1>
-<p class="lead">Your drawing, with real board sizes. Drag to turn it, pinch to zoom, and tap the buttons to hide parts or lift the top bunk off the joint. Tap <b>Guided build</b> under the model to build it one step at a time.</p>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 86</span></h1>
 
-<div id="view"><div id="load">Loading the 3D model…</div><div id="hint">Drag to rotate · pinch to zoom · two fingers to move</div></div>
+<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap the buttons under the model to hide parts or lift the top bunk off the joint. Tap <b>Guided build</b> to build it one step at a time.</div></details></div>
 
 <div class="row" id="parts"></div>
 <div class="row" id="views"></div>
