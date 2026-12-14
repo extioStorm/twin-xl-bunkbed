@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin XL bunk bed, draft 1</title>
+<meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#141821,#e8ebf2);--mut:light-dark(#566070,#9aa3b5);--pen:light-dark(#1f3a93,#8fa8ff);--line:light-dark(#dfe4ee,#262c38);--chip:light-dark(#f1f4fa,#181d27);--acc:#e6261f;--view:light-dark(#eef2f8,#151a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:16px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:8px 0 6px;font-weight:800}
+h2{font-size:24px;line-height:1.15;margin:36px 0 10px;font-weight:800}
+p{margin:0 0 10px;max-width:70ch}
+.lead{color:var(--mut)}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:99px;vertical-align:middle}
+#view{position:relative;height:min(62vh,640px);min-height:360px;background:var(--view);border-radius:14px;overflow:hidden;margin-top:12px}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button[aria-pressed=false]{opacity:.55}
+button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.facts div{border-top:3px solid var(--pen);padding-top:8px}
+.facts b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+.facts span{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp td{font-weight:800;color:var(--pen);padding-top:16px}
+ul{padding-left:20px;max-width:72ch}li{margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+small{color:var(--mut);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack .grp td{padding-inline-start:0}.stack .grp td::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<span class="tag">Draft 80</span>
+<h1>Stackable twin XL bunk bed</h1>
+<p class="lead">Your drawing, with real board sizes. Drag to turn it, pinch to zoom, and tap the buttons to hide parts or lift the top bunk off the joint.</p>
+
+<div id="view"><div id="load">Loading the 3D model…</div><div id="hint">Drag to rotate · pinch to zoom · two fingers to move</div></div>
+
+<div class="row" id="parts"></div>
+<div class="row" id="views"></div>
+
+<div class="facts">
+<div><b>52.5 × 117.5 in</b><span>footprint with the stairs, which stick out about 13 in past one side</span></div>
+<div><b>72 in</b><span>height at the posts and rails</span></div>
+<div><b>22 and 24 in</b><span>bottom and top bed heights when unstacked</span></div>
+<div><b>30 in</b><span>headroom over the bottom mattress</span></div>
+</div>
+
+<div class="two">
+<section>
+<h2>What's in it, from your drawing</h2>
+<ul>
+<li><b>4x4 posts:</b> one at each corner.</li>
+<li><b>Transverse 2x4:</b> at each end of each bed, bolted to the inside of the posts. The load sits on it. The bottom one is 2.5 in off the floor.</li>
+<li><b>Inner 2x4:</b> on the inside of the posts along each long side, sitting on the transverse 2x4s.</li>
+<li><b>1x4 slats:</b> on top of the inner 2x4s, running across to the outside of the posts. Thirteen per bed with 2-7/8 in gaps, under the 3 in many foam mattresses ask for. Cut a 2-7/8 in long block off a 2x4 and use it as the spacer between slats, starting 1/4 in in from each end.</li>
+<li><b>Outer 1x4:</b> along each long side, sitting on top of the slat ends, outside the posts, so the slats are sandwiched between it and the 2x4. It rises 3.5 in above the slats to keep the mattress in.</li>
+</ul>
+</section>
+<section>
+<h2>Added for safety or stacking</h2>
+<ul>
+<li><b>Bottom half rail:</b> on the open side of the bottom bunk, a full-length 1x4 just under the mattress top and a second 1x4 from the headboard end about three quarters of the way along, 60.5 in long, topping out 5 in above the mattress and leaving about 26 in at the ladder end to climb in. A short 1x4 upright on the outside, bolted through all three side 1x4s, holds the upper board's open end. The model shows it on one side; put it on whichever side faces the room.</li>
+<li><b>Guardrail:</b> two 1x4s on the outside of the top posts on both long sides, held by three wood screws at each post, reaching 7.25 in above the top mattress with no gap over 3.5 in. Your drawing's top 1x4 sat below the mattress top.</li>
+<li><b>4x4 spacer:</b> a 26 in 4x4 between the bottom post (22 in) and the top post (24 in) at each corner. A 3/4 in hardwood dowel, 6 in long, sits half in each piece at every joint, so the pieces drop onto each other and center themselves. The end rails bolt across each joint too.</li>
+<li><b>Ladder end:</b> the splints moved to the outside of the posts at one end and became ladder rails, 72 in long, from the floor to the top of the posts. Four 2x4 rungs, 12 in apart, on the outside of the rails, with the flat end 2x6 at the top as the last step. A third rail, the center rail, runs down the middle from the floor to the top. The top and bottom rungs run full width; the middle two run only from the left rail to the center rail. Everywhere a rung crosses a rail it gets two 2-1/2 in structural screws from the rung into the rail, 1 in apart, plus glue. Nothing comes out the back, so the rail lies flat on the post, and the whole ladder end still comes off as one piece. Each rung crosses two or three rails, so it can't twist.</li>
+<li><b>Ladder end 2x6:</b> a 2x6 laid flat between the top posts at the ladder end, on the inner 2x4s, to close the hole between the ladder and the mattress. It's one 31.5 in piece, with the extra width out toward the ladder and a 3-1/2 in wide, 2 in deep notch in its outer edge around the center rail. It sits 3/4 in above the slats, outside the mattress. Two 3 in screws at each end hold it, and it's strong enough to step on.</li>
+<li><b>Way in:</b> like the store stair beds, the two ladder end boards sit inside the posts, level with the side guardrails, and run from the right post to the middle, so there's a 14.5 in opening on the left to climb through, too narrow to roll out of. Their open ends bolt through a 4x4 block, which sits on the ladder end 2x6, into the center rail. The center rail is bolted to all four rungs, so that end is strong enough to grab and pull on. A metal grab handle on the left top post gives a handhold beside the opening.</li>
+<li><b>Headboard end:</b> the same two rails at the other end, with no rungs and no center rail. The stairs stand against this end.</li>
+<li><b>Way in from the stairs:</b> built the same as the ladder end. Two end boards run from the right post to the middle, level with the side guardrails, leaving the same 14.5 in opening on the same side as the ladder's, right above the top step. Their open ends bolt through a 4x4 block with 3/8 × 5 bolts, and two 3 in screws come up through the 2x6 into the bottom of the block.</li>
+<li><b>Headboard end 2x6:</b> a plain 2x6 laid flat at the headboard end, 31.5 in long, between the posts and the end rails. It reaches out past the posts to about 1 in from the top step, so there's no gap between the bed and the stairs. The 4x4 block sits on it.</li>
+<li><b>Top bunk end boards:</b> two 1x4s inside the top 4x4 posts at each end, level with the side guardrails, so no gap is over 3.5 in. They run from the right post to the middle, leaving the way in. Both 4x4 blocks reach the post tops, so everything up top lines up.</li>
+<li><b>Regular twin shelf:</b> for a regular 75 in twin mattress, a lift-out box fills the extra 5 in at the ladder end. It's a headboard shelf, 38 in wide, 5 in deep and 15 in tall, all 1x4s. On the mattress side, two 1x4s come up to the mattress top so the mattress can't slide in. Above them, a shelf level with the mattress top is open toward the pillow, for a book, a light or a water bottle. The shelf board is hinged along its back edge, so it lifts up to a secret hiding spot underneath, about 36 in long, 3.5 in wide and 6 in deep, with its own bottom board so nothing drops through the slats. Four 1x4s on the back and a top board close the ladder end's way in, and a clip-on lamp fits on the top. It sits loose on the slats, so it lifts out and fits either end of either bunk. Tap <b>Regular twin shelf</b> to hide it and see the twin XL mattress.</li>
+<li><b>Handles:</b> the rails stop flush with the post tops at 72 in. A metal grab handle, about 12 in long, screws to the inside face of the left top post at each end, beside the opening, so a child has something to hold while climbing in.</li>
+<li><b>Spacers:</b> shown in red with the rails, since they get glued and bolted to them for good.</li>
+<li><b>Bolting:</b> each rail has two bolts into the bottom post, two into the spacer and two into the top post. The spacer bolts stay in, so each end comes off as one piece: undo the post bolts and lift.</li>
+</ul>
+</section>
+</div>
+
+<h2>Stairs at the headboard end</h2>
+<ul>
+<li><b>Stairs:</b> four steps climb across the headboard end and stick out about 13 in past one side, the same layout as before. The top step is 51.2 in up, right below the way in.</li>
+<li><b>Frames:</b> five 2x4 frames stand across the stairs, 12.75 in apart, like before, but cut short. Each middle frame is a front post and a back post, 16.3 in long, with two rungs between them: one under the step below and one under the step above. The low end frame is 12.05 in tall and stands on the floor, and the top end frame keeps its full 71.5 in posts. Each rung end gets two 6 in structural screws through the post, driven flush.</li>
+<li><b>Diagonals:</b> your red lines. Two 2x4s run up each side, front and back, at almost exactly 45 degrees, so a speed square marks every cut. The upper one crosses the top corner of every frame and the lower one the bottom corner, and each gets one 3/8 × 6 bolt through every post it crosses. Everything under the lower diagonal is open. The back upper one is cut off level with the top step, so nothing sticks up where you climb into the bed.</li>
+<li><b>Floor boards:</b> a 2x4 on edge along the floor on each side, front and back, in line with the diagonals, from the low end frame to the top end frame. It bolts to both end frames' posts at 1.75 in, and the lower diagonal's foot is cut level and sits on it, held with two 3 in screws. With the diagonal and the top end posts, it makes a triangle, so the bottom of the stairs can't slide out.</li>
+<li><b>Steps:</b> one piece of 23/32 in AdvanTech subfloor per step, 18 in wide, with a 1-1/2 × 3-1/2 in notch on each side to fit around the next frame's posts. The top two steps are 14.25 in long. The bottom two keep going back to the top end frame as the shelves, 51 and 38.25 in long, so each shelf is level with its step and the notch becomes a slot. A pair of 2x2 legs and a 2x2 cleat hold up the back end of each long one. Each gets 3 screws into each rung. It won't splinter like plywood. Sand the cut edges and fill them with wood filler before painting, since the chips show there.</li>
+<li><b>Tie to the bed:</b> the back diagonals sit against the headboard end rails and bolt through them into the bed's posts with 3/8 × 7 bolts: 11 and 24.5 in on the right rail, and 47 in on the left rail. The 24.5 and 47 in bolts go 1-1/4 in off the post's center, toward the outside of the bed, to miss the dowels. On the back side, put the round heads of the frame bolts against the bed and sink them flush with a 1 in spade bit.</li>
+<li><b>Handrail:</b> a 2x2 rail 32 in above the step edges that turns flat at 71.5 in. Under it, three 2x4 uprights stand at the bottom, middle and top frames, flat against the outside of the front diagonals, with five 2x2 spindles between each pair, about 2-1/4 in apart, so no gap is over 3.5 in. The front frame bolts at those three frames are 3/8 × 7 and go through the upright too, so each upright is held by the same bolts as its frame. The tops of the uprights and spindles are cut at the handrail's angle, so the rail sits flat on them and gets two screws down into each. The uprights only hold the handrail; the frames, diagonals and floor boards carry the stairs.</li>
+<li><b>Top landing guard:</b> three 1x4s across the outside of the top end frame, at 56, 63 and 70 in, close the outer end of the top step.</li>
+<li><b>Under the stairs:</b> open space under the two long steps, which are the shelves. 11 in cubes fit on the floor and on each shelf.</li>
+<li><b>Putting it together:</b> build the five frames flat on the floor. Stand them up 12.75 in apart, bolt on the four diagonals, and bolt the back ones to the bed. Then, starting at the bottom, tip each step in, back edge first under the rung above, lay it flat and screw it down. Set the legs under the back ends of the two long steps. Last, the handrail, spindles and landing guard.</li>
+</ul>
+
+<h2>Moving it one bed at a time</h2>
+<table class="stack"><thead><tr><th>Piece</th><th>Length</th><th>Width</th><th>Height</th></tr></thead><tbody>
+<tr><td>Bottom bed</td><td class="n">90.5 in</td><td class="n">40 in</td><td class="n">22 in</td></tr>
+<tr><td>Top bed</td><td class="n">90.5 in</td><td class="n">40 in</td><td class="n">24 in</td></tr>
+<tr><td>Ladder end, with spacers</td><td class="n">72 in</td><td class="n">38.5 in</td><td class="n">6.5 in</td></tr>
+<tr><td>Headboard end, with spacers</td><td class="n">72 in</td><td class="n">38.5 in</td><td class="n">6.5 in</td></tr>
+</tbody></table>
+<p style="margin-top:12px">Sizes are with the splints and spacers off. On its side, each bed needs about 24 in of clear opening, so both fit a standard 32 in door, which clears about 30 in.</p>
+
+<h2>Cut list</h2>
+<p class="lead">Actual sizes used: 4x4 = 3.5 × 3.5, 2x4 = 1.5 × 3.5, 1x4 = 0.75 × 3.5. Lengths in inches.</p>
+<table class="stack" id="cuts"><thead><tr><th>Part</th><th>Board</th><th>Count</th><th>Length</th></tr></thead><tbody></tbody></table>
+<p style="margin-top:12px"><b>Rough buy list:</b> 4 × 8 ft 4x4, 24 × 8 ft 2x4 (12 of them for the stairs), 1 × 8 ft 2x6 for the two flat end boards, 31 × 8 ft 1x4, 8 × 8 ft 2x2, one 4 × 8 ft sheet of 23/32 in AdvanTech subfloor for the four steps and two shelves (ask the store to rip it into two 18 in strips, which also takes off the tongue-and-groove edge), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
+
+<h2>Hardware</h2>
+<ul>
+<li><b>3/8 × 6 in carriage bolts:</b> 74, each with a large washer and nut, including 3 spares for the stair holes when the stairs are off. Ladder and headboard rails 22, end 2x4s 16, side 2x4s 16, ladder end boards 2, back stair diagonals 8, front stair diagonals at the second and fourth frames 4, stair floor boards 3.</li>
+<li><b>3/8 × 7 in carriage bolts:</b> 9: 3 where the back diagonals bolt through the headboard end rails, 5 for the front stair frames through the 2x4 uprights, and 1 for the front floor board at the low end.</li>
+<li><b>3/8 × 5 in carriage bolts:</b> 11, with washers and nuts: 8 for the outer 1x4s into the posts, 1 for the ladder end block and 2 for the headboard end boards.</li>
+<li><b>3/8 × 2-1/2 in carriage bolts:</b> 3, with washers and nuts, for the half rail upright.</li>
+<li><b>2-1/2 in structural screws:</b> 20, two wherever a ladder rung crosses a rail.</li>
+<li><b>6 in structural screws (GRK, FastenMaster or similar):</b> 40, two at each stair rung end.</li>
+<li><b>3 in structural screws:</b> 18: 8 for the top end boards' right ends, 8 for the two flat end 2x6s, and 2 up through the 2x6 into the headboard block.</li>
+<li><b>1-5/8 in screws:</b> about 65: about 34 for the steps and their legs and about 30 for the headboard shelf.</li>
+<li><b>Metal grab handles:</b> 2, about 12 in, with screws long enough to bite 1-1/2 in into the 4x4.</li>
+<li><b>Small hinges:</b> 2 at 1-1/2 in, with their own screws, for the hinged shelf board.</li>
+<li><b>Construction screws:</b> about 90 at 2-1/2 in for the handrail, spindles, shelf cleats and legs, and landing guard, and 4 at 3 in for the diagonal feet. Drill pilot holes near board ends.</li>
+<li><b>2 in wood screws:</b> 136, in pilot holes: 104 for the slats, 24 for the guardrails and 8 for the half rail.</li>
+<li><b>Wood glue:</b> for the spacers and rungs on the rails.</li>
+</ul>
+
+<h2>Shopping list: the bed</h2>
+<p class="lead">Everything but the stairs. Every bolt gets a large washer and a nut.</p>
+<table class="stack"><thead><tr><th>Item</th><th>Count</th><th>For</th></tr></thead><tbody>
+<tr class="grp"><td colspan="3">Lumber</td></tr>
+<tr><td>8 ft 4x4</td><td class="n">4</td><td>Bottom posts, spacers and top posts, one set per board. Two of the offcuts make the 15 in blocks.</td></tr>
+<tr><td>8 ft 2x6</td><td class="n">1</td><td>Both flat end boards, 31.5 in each.</td></tr>
+<tr><td>8 ft 2x4</td><td class="n">12</td><td>Side and end 2x4s, ladder and headboard rails, ladder center rail, rungs. Offcuts make the short rungs and the slat spacer block.</td></tr>
+<tr><td>8 ft 1x4</td><td class="n">30</td><td>Slats (two per board), outer boards, guardrails, half rail, top end boards, headboard shelf.</td></tr>
+<tr class="grp"><td colspan="3">Bolts</td></tr>
+<tr><td>3/8 × 6 in carriage bolts</td><td class="n">59</td><td>End rails, side and end 2x4s, end boards, plus 3 for the stair holes when the stairs are off.</td></tr>
+<tr><td>3/8 × 5 in carriage bolts</td><td class="n">11</td><td>Outer 1x4s, the ladder end block and the headboard end boards.</td></tr>
+<tr><td>3/8 × 2-1/2 in carriage bolts</td><td class="n">3</td><td>Half rail upright.</td></tr>
+<tr class="grp"><td colspan="3">Screws</td></tr>
+<tr><td>2-1/2 in structural screws</td><td class="n">20</td><td>Ladder rungs into the rails.</td></tr>
+<tr><td>3 in structural screws</td><td class="n">18</td><td>Top end boards, the flat end boards and the headboard block.</td></tr>
+<tr><td>2 in wood screws</td><td class="n">136</td><td>Slats, guardrails, half rail.</td></tr>
+<tr><td>1-5/8 in screws</td><td class="n">about 30</td><td>Headboard shelf.</td></tr>
+<tr class="grp"><td colspan="3">Other</td></tr>
+<tr><td>Metal grab handles, about 12 in</td><td class="n">2</td><td>Inside the left top post at each end.</td></tr>
+<tr><td>Small hinges, 1-1/2 in</td><td class="n">2</td><td>Hinged shelf board.</td></tr>
+<tr><td>Wall bracket</td><td class="n">1</td><td>Top bed to a wall stud.</td></tr>
+<tr><td>3/4 in hardwood dowel rod, 36 in</td><td class="n">2</td><td>Cut into eight 6 in pins for the post joints.</td></tr>
+<tr><td>Wood glue</td><td class="n">1</td><td>Spacers, rungs and dowels.</td></tr>
+<tr><td>5 in hook-and-loop sanding discs</td><td class="n">1 pack each</td><td>80 and 120 grit.</td></tr>
+</tbody></table>
+<p style="margin-top:12px"><small>The headboard end rails have three bolt holes, at 11, 24.5 and 47 in, whose 7 in bolts are on the stairs list. Whenever the stairs are off, the three spare 6 in bolts counted above go in those holes.</small></p>
+
+<h2>Shopping list: the stairs</h2>
+<table class="stack"><thead><tr><th>Item</th><th>Count</th><th>For</th></tr></thead><tbody>
+<tr class="grp"><td colspan="3">Lumber</td></tr>
+<tr><td>8 ft 2x4</td><td class="n">12</td><td>Diagonals, floor boards, frame posts, rungs, handrail uprights.</td></tr>
+<tr><td>8 ft 2x2</td><td class="n">8</td><td>Handrail, spindles, legs and cleats under the shelves.</td></tr>
+<tr><td>8 ft 1x4</td><td class="n">1</td><td>Top landing guard.</td></tr>
+<tr><td>4 × 8 ft sheet of 23/32 in AdvanTech</td><td class="n">1</td><td>Four steps and two shelves. Ask the store to rip it into two 18 in strips.</td></tr>
+<tr class="grp"><td colspan="3">Bolts</td></tr>
+<tr><td>3/8 × 6 in carriage bolts</td><td class="n">15</td><td>Diagonals and floor boards to the frames.</td></tr>
+<tr><td>3/8 × 7 in carriage bolts</td><td class="n">9</td><td>Back diagonals through the bed's rails (3), front frames through the uprights (5), front floor board (1).</td></tr>
+<tr class="grp"><td colspan="3">Screws</td></tr>
+<tr><td>6 in structural screws</td><td class="n">40</td><td>Rungs into the frame posts.</td></tr>
+<tr><td>1-5/8 in screws</td><td class="n">about 34</td><td>Steps into the rungs, and the legs.</td></tr>
+<tr><td>2-1/2 in construction screws</td><td class="n">about 90</td><td>Handrail, spindles, cleats, legs, landing guard.</td></tr>
+<tr><td>3 in construction screws</td><td class="n">4</td><td>Diagonal feet onto the floor boards.</td></tr>
+<tr class="grp"><td colspan="3">Other</td></tr>
+<tr><td>Wood filler</td><td class="n">1</td><td>AdvanTech cut edges before paint.</td></tr>
+<tr><td>1 in spade bit</td><td class="n">1</td><td>Sinking the bolt heads flush on the bed side.</td></tr>
+</tbody></table>
+
+<h2>Paint</h2>
+<p class="lead">The whole bed and stairs come to about 350 sq ft of wood that shows, counting all four faces of every board and leaving out the faces pressed against each other.</p>
+<table class="stack"><thead><tr><th>Item</th><th>Count</th><th>For</th></tr></thead><tbody>
+<tr><td>Stain-blocking primer</td><td class="n">1 gallon</td><td>One coat. Bare pine soaks it up and knots bleed through without it.</td></tr>
+<tr><td>Interior satin or semi-gloss enamel</td><td class="n">2 gallons</td><td>Two coats. These wipe clean. With two colors, split it by how much of each you'll paint.</td></tr>
+<tr><td>4 in foam roller and a 2 in angled brush</td><td class="n">1 each</td><td>Roller for the flat faces, brush for the corners and spindles.</td></tr>
+</tbody></table>
+<p style="margin-top:12px"><small>Leaving the slats bare saves about 60 sq ft, nearly half a gallon. Let the paint dry several days before anyone sleeps on it.</small></p>
+
+<h2>Build it step by step</h2>
+<p class="lead">Heights in the bolt map below are from the floor with the bed stacked. When you drill a top post on its own, take 48 in off, since it sits on 22 in of post and 26 in of spacer.</p>
+<h3>Get ready</h3>
+<ol>
+<li>Let the lumber sit indoors about a week. Pick the straightest 4x4s.</li>
+<li>Cut every part on the cut list and sand the faces and edges, 80 grit then 120.</li>
+<li>Mark every bolt hole on the posts from the bolt map, so no two bolts meet inside a post. Drill 3/8 in holes straight, with a scrap block behind to stop splintering.<br>Then the dowel holes: a 3/4 in hole, 3-1/8 in deep, in the center of the top of each bottom post, both ends of each spacer and the bottom of each top post. Find the center by drawing corner to corner, and keep the drill straight up and down with a speed square standing beside the bit. Glue a 6 in dowel into both ends of each spacer, so 3 in sticks out of each end. The spacer drops into the bottom post, and the top post drops onto the spacer.</li>
+</ol>
+<h3>Bottom bed</h3>
+<ol start="4">
+<li>Stand the four 22 in posts. Bolt a 38.5 in 2x4 across the inside of each end pair, 2.5 in off the floor, two bolts per post at 3.5 and 5 in.</li>
+<li>Bolt a 90.5 in 2x4 along the inside of each long side, sitting on the end 2x4s, two bolts per post at 7 and 8.5 in.</li>
+<li>Lay 13 slats across. Start 1/4 in in from one end and use the 2-7/8 in block between slats. Two 2 in screws at each end of each slat, in pilot holes.</li>
+<li>Lay a 90.5 in outer 1x4 on the slat ends along each side, outside the posts, and put one 3/8 × 5 bolt through it into each post at 12 in.</li>
+<li>Half rail on the room side: the long 1x4 with 3 screws into each end post around 16 in, the 60.5 in board from the headboard end with 2 screws at 20.5 and 21.5 in, then the 13 in upright on the outside with three 2-1/2 in bolts at 12, 16 and 21.5 in.</li>
+</ol>
+<h3>Top bed</h3>
+<ol start="9">
+<li>Build it on the floor the same way with the 24 in posts: end 2x4s with two bolts side by side, side 2x4s, 13 slats, outer 1x4s.</li>
+<li>Screw on the two guardrail 1x4s along each side, outside the posts, three 2 in screws per post on each board.</li>
+</ol>
+<h3>Ends</h3>
+<ol start="11">
+<li>Ladder end: lay the two 72 in rails flat and glue a 26 in spacer to each where it bridges the post joint. Add the 72 in center rail down the middle. Glue and screw the rungs across at 11, 23, 35 and 47 in, two 2-1/2 in structural screws wherever a rung crosses a rail. The top and bottom rungs run full width, the middle two from the left rail to the center rail.</li>
+<li>Headboard end: the same two rails and spacers, with no rungs and no center rail.</li>
+</ol>
+<h3>Stack it</h3>
+<ol start="13">
+<li>Set the bottom bed where it will live. Bolt each end on through the bottom posts and the spacers, so the spacers' dowels drop into the bottom posts. Lower each end straight down.</li>
+<li>With two or three people, lift the top bed onto the spacers' dowels and bolt the rails into the top posts. Each rail ends up with six bolts.</li>
+<li>At the ladder end, hold a 31.5 in 2x6 in place and mark where the center rail meets its outer edge. Cut a notch there 3-1/2 in wide and 2 in deep, then lay it flat between the top posts on the side 2x4s, extra width toward the ladder, with two 3 in screws at each end.</li>
+<li>At the headboard end, lay the 31.5 in 2x6 flat the same way, with the extra width sticking out toward the stairs. Two 3 in screws at each end.</li>
+<li>Set a 15 in 4x4 block on each flat end board. Put the two 20.5 in end boards inside the posts at each end, level with the guardrails, from the right post to the middle, with two 3 in screws into the right post. Ladder end: a 6 in bolt through the board, block and center rail at 62.75 and 69.75 in, and a 5 in bolt through the block into the center rail at 66.25 in. Headboard end: a 5 in bolt through the board and block at 62.75 and 69.75 in, and two 3 in screws up through the 2x6 into the block.</li>
+<li>Screw a grab handle to the inside of the left top post at each end, beside the opening. Fasten the top bed to a wall stud with the bracket.</li>
+<li>If you use a regular twin mattress, build the headboard shelf from its 1x4s and set it at one end.</li>
+</ol>
+<h3>Stairs</h3>
+<ol start="20">
+<li>Build the five frames flat on the floor: two posts and their rungs, two 6 in structural screws through the post into each rung end, driven flush. On the three middle frames, one rung is flush with the top of the 16.3 in posts and one with the bottom. Each rung sits right under a step, so its top is 3/4 in below that step's top: 12.05, 24.85, 37.65 or 50.45 in from the floor.</li>
+<li>Stand the frames up 12.75 in apart, with the top end frame in line with the left side of the bed (the side with the openings) and the low end frame out past the right side. Mark each diagonal at 45 degrees with a speed square and cut it.</li>
+<li>Bolt the four diagonals on, one bolt wherever a diagonal crosses a post, in the middle of the rung's height. On the bed side, drill the round heads flush with the 1 in spade bit first. On the front, slip the 2x4 uprights in at the bottom, middle and top frames as you go, since those 7 in bolts go through them too.</li>
+<li>Bolt a 52.5 in floor board on edge along the floor on each side, into the low end and top end posts at 1.75 in. Sit each lower diagonal's level-cut foot on it with two 3 in screws.</li>
+<li>Push the stairs against the headboard end and bolt the back diagonals through the rails into the bed posts with the 7 in bolts at 11 and 24.5 in on the right rail and 47 in on the left.</li>
+<li>Steps: starting at the bottom, set each AdvanTech piece in, back edge first, lay it flat on its rungs and drive 3 screws into each rung. The bottom two run back to the top end frame as shelves.</li>
+<li>Put the 2x2 legs and cleat under the back end of each of the two long steps.</li>
+<li>Fit the spindles between the uprights, five per gap, about 2-1/4 in apart. Cut the low end of the sloped handrail at 45 degrees so it stands plumb, and join it to the flat top piece with a 22-1/2 degree cut on each, glued and screwed. Cut both pieces at 22-1/2 so the faces match and line up flush. To mark it with a speed square, hold the pivot corner on the board's edge and turn the square until 22-1/2 on its degree scale lines up with the same edge, then draw along the square's straight side. Lay the handrail on the angled tops with two screws down into each.</li>
+<li>Screw the three landing guard 1x4s across the outside of the top end frame at 56, 63 and 70 in.</li>
+</ol>
+<h3>Finish</h3>
+<ol start="29">
+<li>Fill and sand the AdvanTech edges, then paint or finish everything.</li>
+<li>Tighten every bolt, then push hard on the top bed and the handrail to check for wobble. Tighten again after the first week.</li>
+</ol>
+
+<h2>Where every bolt and screw goes</h2>
+<p class="lead">Tap <b>Bolts and screws</b> above the model to see them, and <b>Corner close-up</b> to look at one post. The posts turn see-through so you can see each bolt pass through, with its head on one side and its washer and nut on the other. Heights are from the floor.</p>
+<table class="stack"><thead><tr><th>Joint</th><th>Fastener</th><th>Count</th><th>Where</th></tr></thead><tbody>
+<tr><td>End 2x4 to post</td><td>3/8 × 6 bolt</td><td class="n">16</td><td>2 per joint. Bottom bed: 3.5 and 5 in. Top bed: side by side at 50.25 in, 1-1/4 in each side of the post's middle, to miss the dowel. The nuts end up under the rails, so sink them flush.</td></tr>
+<tr><td>Side 2x4 to post</td><td>3/8 × 6 bolt</td><td class="n">16</td><td>2 per joint: 7 and 8.5 in, and 53 and 54.5 in.</td></tr>
+<tr><td>Rail to post and spacer</td><td>3/8 × 6 bolt</td><td class="n">25</td><td>6 per rail: 14 and 17 in (bottom post), 28 and 41 in (spacer), 56 and 65.25 in (top post). On the headboard end, the right rail's bolts move to 11, 17, 24.5, 41, 56 and 65.25 in to miss the stair diagonals, and the left rail gets one more at 47 in. The ones at 11, 24.5 and 47 in are 3/8 × 7, so they also go through the back diagonals. The ones at 24.5 and 47 in sit 1-1/4 in off the post's center, toward the outside of the bed, so they miss the dowels.</td></tr>
+<tr><td>Outer 1x4 to post</td><td>3/8 × 5 bolt</td><td class="n">8</td><td>1 per post, at 12 and 58 in.</td></tr>
+<tr><td>Guardrail to post</td><td>2 in screw</td><td class="n">24</td><td>3 per post on each board, stacked about 1 in apart around 62.75 and 69.75 in, in pilot holes.</td></tr>
+<tr><td>Slats to side 2x4</td><td>2 in screw</td><td class="n">104</td><td>2 at each end of every slat.</td></tr>
+<tr><td>Rungs to rails</td><td>2-1/2 in structural screw</td><td class="n">20</td><td>2 wherever a rung crosses a rail, 1 in apart, driven from the rung side. The top and bottom rungs (11 and 47 in) cross all three rails; the middle ones (23 and 35 in) cross the left and center rails.</td></tr>
+<tr><td>Top end boards to posts</td><td>3 in screw</td><td class="n">8</td><td>2 into the right post for each board, 1 in above and below the board's middle, so they stay clear of the guardrail screws.</td></tr>
+<tr><td>Headboard end boards to block</td><td>3/8 × 5 bolt</td><td class="n">2</td><td>1 at 62.75 and 1 at 69.75 in, in the block's middle, through the board and the block.</td></tr>
+<tr><td>Headboard block to 2x6</td><td>3 in structural screw</td><td class="n">2</td><td>Up through the 2x6 into the bottom of the block.</td></tr>
+
+<tr><td>Stair diagonals to frame posts</td><td>3/8 × 6 and 7 bolts</td><td class="n">17</td><td>One wherever a diagonal crosses a post, in the middle of the rung's height, between the two rung screws. The 5 on the front at the bottom, middle and top frames are 3/8 × 7 and also go through the 2x4 uprights. On the back side the round heads go against the bed, sunk flush.</td></tr>
+<tr><td>Stair floor boards to end frame posts</td><td>3/8 × 6 and 7 bolts</td><td class="n">4</td><td>At 1.75 in, through the floor board and the post of the low end and top end frames. The front one at the low end is 3/8 × 7 and also goes through the 2x4 upright.</td></tr>
+<tr><td>Stair rungs to posts</td><td>6 in structural screw</td><td class="n">40</td><td>2 per rung end, through the post into the rung, driven flush so the diagonals lie flat.</td></tr>
+<tr><td>Ladder end boards to block and center rail</td><td>3/8 × 6 bolt</td><td class="n">2</td><td>1 at 62.75 and 1 at 69.75 in, in the block's middle, through the board, the 4x4 block and the center rail.</td></tr>
+<tr><td>4x4 block to center rail</td><td>3/8 × 5 bolt</td><td class="n">1</td><td>At 66.25 in, between the two boards.</td></tr>
+<tr><td>Half rail boards to posts</td><td>2 in screw</td><td class="n">8</td><td>Long board: 3 into each end post around 16 in. Short board: 2 into the headboard end post at 20.5 and 21.5 in, below the 22 in joint. All 3/4 in toward the middle of the bed from the post's center, to miss the bolts and dowel hole.</td></tr>
+<tr><td>Half rail upright</td><td>3/8 × 2-1/2 bolt</td><td class="n">3</td><td>At 12, 16 and 21.5 in, through the upright and each 1x4, with the round head on the mattress side.</td></tr>
+</tbody></table>
+<h2>Before you cut</h2>
+<ul>
+<li><b>Crossing bolts:</b> drill to the heights in the map above, so no two bolts meet inside a post.</li>
+<li><b>Wall anchor:</b> fasten the top bed to a wall stud with a bracket, since the stack can sway lengthwise at the post joints.</li>
+<li><b>Mattress:</b> keep the top mattress 10 in thick or less, so the guardrail stays at least 5 in above it.</li>
+<li><b>Lumber:</b> kiln-dried pine or SPF, not pressure-treated, for indoor use. Pick straight 4x4s and let them sit indoors about a week before cutting.</li>
+</ul>
+
+<p><small>Draft model, made from hand sketches. Check every length against your own boards before cutting.</small></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const W=38.5,L=80.5,SPLIT=22,SPLIT2=48,TOP=72,Y0B=2.5,Y0T=48.5;
+const C={post:0x9c6a3c,spacer:0xe6261f,two:0xd9a866,one:0xeccb8f,dowel:0x6b3f1d,splint:0xe6261f,bolt:0x2b2f36,mat:0x7d97d6,ply:0x5fa36b};
+
+const cuts=[
+ ['Posts'],
+ ['Bottom posts','4x4',4,22],
+ ['Spacers','4x4',4,26],
+ ['Dowel pins, 3/4 in hardwood, from two 36 in rods','dowel',8,6],
+ ['Ladder end block, from a post offcut','4x4',1,15],
+ ['Headboard end block, from a post offcut','4x4',1,15],
+ ['Top posts','4x4',4,24],
+ ['2x4 parts'],
+ ['Transverse 2x4s','2x4',4,38.5],
+ ['Inner 2x4s','2x4',4,90.5],
+ ['Ladder and headboard rails','2x4',4,72],
+ ['Ladder rungs, top and bottom','2x4',2,38.5],
+ ['Ladder rungs, middle','2x4',2,21.5],
+ ['Ladder center rail','2x4',1,72],
+ ['Ladder end 2x6, laid flat, notched 3-1/2 × 2 for the center rail','2x6',1,31.5],
+ ['Headboard end 2x6, laid flat','2x6',1,31.5],
+
+
+ ['1x4 parts'],
+ ['Slats','1x4',26,40],
+ ['Slat spacer block','2x4 offcut',1,'2-7/8'],
+ ['Outer 1x4s','1x4',4,90.5],
+ ['Guardrail','1x4',4,90.5],
+ ['Bottom half rail, long board','1x4',1,90.5],
+ ['Bottom half rail, upper board','1x4',1,60.5],
+ ['Half rail upright, from an offcut','1x4',1,13],
+ ['Top end boards, two at each end','1x4',4,20.5],
+ ['Headboard shelf front, back and top','1x4',7,38],
+ ['Headboard shelf, hinged shelf board and hiding spot bottom','1x4',2,36.5],
+ ['Headboard shelf ends','1x4',2,14],
+ ['Stairs'],
+ ['Lower diagonals, bottom end cut level to sit on the floor board','2x4',2,'about 68.5'],
+ ['Stair floor boards','2x4',2,52.5],
+ ['Upper diagonal, front','2x4',1,'about 78'],
+ ['Upper diagonal, back, top end cut level with the top step','2x4',1,'about 62'],
+ ['Top end frame posts','2x4',2,71.5],
+ ['Low end frame posts','2x4',2,12.05],
+ ['Middle frame posts','2x4',6,16.3],
+ ['Stair rungs','2x4',10,11],
+ ['Steps, 18 wide, notched 1-1/2 × 3-1/2 on each side at the next frame','AdvanTech',4,'51, 38.25, 14.25 and 14.25'],
+ ['Legs under the back end of the two long steps','2x2',4,12.05],
+ ['Cleats across those legs','2x2',2,15],
+ ['Handrail: low end cut plumb at 45°, the two pieces joined at the top with a 22-1/2° cut on each','2x2',2,'about 39 and 27'],
+ ['Handrail uprights, tops cut to the rail angle','2x4',3,'about 44, 49 and 25.5'],
+ ['Spindles, tops cut to the rail angle','2x2',10,'about 29 to 48.5'],
+ ['Top landing guard','1x4',3,22.5]
+];
+document.querySelector('#cuts tbody').innerHTML=cuts.map(r=>r.length==1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]} in</td></tr>`).join('');
+
+const view=document.getElementById('view');
+if(!window.THREE){document.getElementById('load').textContent='The 3D viewer could not load. The cut list below still applies.';}
+else{
+document.getElementById('load').remove();
+const scene=new THREE.Scene();
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+view.prepend(renderer.domElement);
+const cam=new THREE.PerspectiveCamera(40,1,1,2000);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.target.set(0,34,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x887766,0.85));
+const sun=new THREE.DirectionalLight(0xffffff,0.6);sun.position.set(80,140,60);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.45);fill.position.set(-80,60,-60);scene.add(fill);   // lights the shaded side
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshLambertMaterial({color:0x9aa3b5,transparent:true,opacity:.25}));
+floor.rotation.x=-Math.PI/2;scene.add(floor);
+
+const mats={};
+const mat=(c,o)=>{const k=c+'_'+(o||1);return mats[k]||(mats[k]=new THREE.MeshLambertMaterial({color:c,transparent:!!o,opacity:o||1}));};
+const edgeM=new THREE.LineBasicMaterial({color:0x3a2a1a,transparent:true,opacity:.35});
+const G={};
+['bottom','top','guard','splint','dowel','stair','cubby'].forEach(n=>{G[n]=new THREE.Group();});
+const lift=new THREE.Group();scene.add(lift);
+['bottom','splint','dowel','stair'].forEach(n=>scene.add(G[n]));
+const spacerG=new THREE.Group();scene.add(spacerG);
+['top','guard','cubby'].forEach(n=>lift.add(G[n]));
+const slatB=new THREE.Group(),slatT=new THREE.Group(),matB=new THREE.Group(),matT=new THREE.Group();
+scene.add(slatB,matB);lift.add(slatT,matT);
+
+function box(g,w,h,d,x,y,z,c,o){
+ const geo=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(geo,mat(c,o));m.position.set(x,y,z);g.add(m);
+ if(!o){const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeM);e.position.copy(m.position);g.add(e);}
+ return m;
+}
+function cyl(g,r,h,x,y,z,c,axis){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat(c));m.position.set(x,y,z);
+ if(axis=='x')m.rotation.z=Math.PI/2;if(axis=='z')m.rotation.x=Math.PI/2;g.add(m);return m;
+}
+const PX=W/2-1.75,PZ=L/2+3.25,RX=W/2-4.25,OZ=L/2+5;
+const THRU=[11,24.5,47],hbOf=(sx,sz)=>sz>0?[14,17,28,41,56,65.25]:sx>0?[11,17,24.5,41,56,65.25]:[14,17,28,41,47,56,65.25];   // rail bolt heights; on the headboard end some move to miss the stair diagonals
+function bunk(g,sg,mg,y0){
+ for(const s of [-1,1]){
+  box(g,W,3.5,1.5,0,y0+1.75,s*(L/2+.75),C.two);           // transverse 2x4, inside of posts
+  box(g,1.5,3.5,2*OZ,s*RX,y0+5.25,0,C.two);                // inner 2x4, inside face of posts, on the transverse
+  box(g,.75,3.5,2*OZ,s*(W/2+.375),y0+9.5,0,C.one);         // outer 1x4, on top of the slat ends, outside of posts
+ }
+ for(let i=0;i<13;i++){const z=-38.25+i*6.375;box(sg,W+1.5,.75,3.5,0,y0+7.375,z,C.one);}
+ box(mg,38,8,80,0,y0+7.75+4,0,C.mat,.55);
+}
+bunk(G.bottom,slatB,matB,Y0B);
+bunk(G.top,slatT,matT,Y0T);
+const postM=[];
+for(const sx of [-1,1])for(const sz of [-1,1]){
+ postM.push(box(G.bottom,3.5,SPLIT,3.5,sx*PX,SPLIT/2,sz*PZ,C.post));
+ postM.push(box(spacerG,3.5,SPLIT2-SPLIT,3.5,sx*PX,(SPLIT+SPLIT2)/2,sz*PZ,C.spacer));
+ postM.push(box(G.top,3.5,TOP-SPLIT2,3.5,sx*PX,(SPLIT2+TOP)/2,sz*PZ,C.post));
+ for(const yj of [SPLIT,SPLIT2])cyl(G.dowel,.375,6,sx*PX,yj,sz*PZ,C.dowel);   // 1 in dowel, half in each piece
+}
+for(const sz of [-1,1]){
+ for(const sx of [-1,1]){
+  box(G.splint,3.5,72,1.5,sx*PX,36,sz*(PZ+2.5),C.splint);              // rail on the outside end face of the posts
+  for(const yb of hbOf(sx,sz))if(!(sz<0&&THRU.includes(yb)))cyl(G.splint,.4,.4,sx*PX,yb,sz*(PZ+3.45),C.bolt,'z');
+ }
+ for(const y of (sz>0?[11,23,35,47]:[])){              // ladder rungs at +z, headboard boards at -z
+  const full=y==11||y==47;            // top and bottom rungs full width, the middle three from the left rail to the center rail
+  if(full)box(G.splint,W,3.5,1.5,0,y,sz*(PZ+4),C.splint);else box(G.splint,21.5,3.5,1.5,-8.5,y,sz*(PZ+4),C.splint);
+ }
+}
+for(const m of [box(slatT,31.5,1.5,3.5,0,Y0T+7.75,PZ,C.two),box(slatT,14.5,1.5,2,-8.5,Y0T+7.75,PZ+2.75,C.two),box(slatT,13.5,1.5,2,9,Y0T+7.75,PZ+2.75,C.two)])m.userData.part='ladder end 2x6, 31-1/2 in, notched for the center rail';   // ladder end 2x6, notched around the center rail // ladder end slat, between the posts
+box(G.splint,3.5,72,1.5,.5,36,PZ+2.5,C.splint);
+for(const sz of [-1,1]){cyl(G.guard,.3,12,-PX+2.75,66,sz*PZ,C.bolt);for(const d of [-5.5,5.5])box(G.guard,1,.6,.6,-PX+2.25,66+d,sz*PZ,C.bolt);}   // metal grab handles on the inside face of the left top posts                    // center ladder rail, floor to top
+for(const y of [62.75,69.75])box(G.guard,20.5,3.5,.75,9,y,PZ-2.125,C.one);                    // ladder end board, inside the posts
+box(G.splint,3.5,15,3.5,.5,64.5,PZ,C.post);                        // 4x4 block between the board and the center rail, sitting on the ladder end slat
+for(const y of [62.75,69.75])box(G.guard,20.5,3.5,.75,9,y,-(PZ-2.125),C.one); // headboard end board, inside the posts, matching the ladder end
+                  // headboard center rail, floor to top, bolted to the stairs' back rails
+box(G.splint,3.5,15,3.5,.5,64.5,-PZ,C.post);                           // 4x4 block holding the headboard boards' open ends
+box(slatT,31.5,1.5,5.5,0,Y0T+7.75,-PZ-1,C.two);   // headboard end 2x6, reaching toward the stairs // gap filler, flat between the top posts beside the end 2x4
+for(const yc of [62.75,69.75])for(const s of [-1,1])box(G.guard,.75,3.5,2*OZ,s*(W/2+.375),yc,0,C.one);
+// regular twin headboard shelf at the ladder end: lift-out 1x4 box, 38 wide, 5 deep, 15 tall, solid below the mattress top, open toward the pillow above
+for(let i=0;i<4;i++)box(G.cubby,38,3.5,.75,0,58+i*3.5,39.875,C.one);                            // back, four 1x4s
+for(let i=0;i<2;i++)box(G.cubby,38,3.5,.75,0,58+i*3.5,35.625,C.one);                            // front, two 1x4s up to the mattress top
+box(G.cubby,36.5,.75,3.5,0,63.625,37.75,C.one);                                                  // shelf, level with the mattress top, hinged along its back edge
+box(G.cubby,36.5,.75,3.5,0,56.625,37.75,C.one);                                                  // bottom of the hiding spot under the shelf
+for(const x of [-12,12])box(G.cubby,1.5,.1,.75,x,64.05,39.125,C.bolt);                          // hinges
+box(G.cubby,38,.75,3.5,0,70.625,37.75,C.one);                                                    // top board, on the ends
+for(const x of [-18.625,18.625])box(G.cubby,.75,14,3.5,x,63.25,37.75,C.one);                     // ends
+
+const fastB=new THREE.Group(),fastT=new THREE.Group(),fastR=new THREE.Group(),fastG=new THREE.Group(),badB=new THREE.Group(),badT=new THREE.Group();
+scene.add(fastB,fastR,badB);lift.add(fastT,fastG,badT);
+const BOLT=0x1d2229,SCREW=0xc9a227,BAD=0xff2d55;
+const B6=BOLT,B7=0x7b2cbf,B5=0x1565c0,B25=0x00897b,S6=0x00acc1,S3=SCREW,S25=0xf57c00,W2=0x9e9e9e;   // one color per kind of hardware, see the key
+const KEY=[[B6,'3/8 × 6 bolt'],[B7,'3/8 × 7 bolt'],[B5,'3/8 × 5 bolt'],[B25,'3/8 × 2-1/2 bolt'],[S6,'6 in structural screw'],[S3,'3 in structural screw'],[S25,'2-1/2 in structural screw'],[W2,'2 in wood screw']];
+postM.forEach((m,i)=>m.userData.c=i%3==1?C.spacer:C.post);
+for(const sx of [-1,1])for(const sz of [-1,1]){
+ const x=sx*PX,zc=sz*PZ;
+ for(const [g,y0] of [[fastB,Y0B],[fastT,Y0T]]){
+  const tb=y0==Y0T?[[x-1.25,y0+1.75],[x+1.25,y0+1.75]]:[[x,y0+1],[x,y0+2.5]];
+  for(const [bx,by] of tb)cyl(g,.19,5,bx,by,sz*42.75,BOLT,'z');          // end 2x4 bolts
+  for(const by of [y0+4.5,y0+6])cyl(g,.19,5.5,sx*16.75,by,zc,BOLT,'x');  // side 2x4 bolts
+  cyl(g,.19,5,sx*17.6,y0+9.5,zc,B5,'x');                             // outer 1x4 bolt
+  for(let i=0;i<13;i++){const z=-38.25+i*6.375;for(const s of [-1,1])for(const d of [-.9,.9])cyl(g,.1,2,s*RX,y0+6.75,z+d,W2);} // slat screws
+ }
+ for(const by of [62.75,69.75])for(const d of [-1.1,0,1.1])cyl(fastG,.12,2,sx*19,by+d,zc,W2,'x');  // guardrail screws, three per post
+ for(const by of hbOf(sx,sz)){const st=sz<0&&THRU.includes(by);cyl(fastR,.19,st?6.5:5,st&&by>20?x+1.25*sx:x,by,sz*(st?45:44.25),st?B7:B6,'z');} // rail bolts, longer where the stairs' back rails sit
+ if(sz>0)for(const ry of [11,23,35,47])if(sx<0||ry==11||ry==47)for(const d of [-.5,.5])cyl(fastR,.12,2.5,x+d,ry,sz*47,S25,'z'); // rung bolts through rung and rail, nut in a recess on the rail's back
+ for(const ey of (sx>0?[62.75,69.75]:[]))for(const d of [-1,1])cyl(fastG,.12,3,x,ey+d,sz*42.5,S3,'z'); // top end board screws
+ for(const by of [19,52,64])cyl(badB,.3,5,x,by,sz*44.25,BAD,'z');      // old rail bolt spots
+ for(const by of [Y0T+1,Y0T+2.5])cyl(badT,.3,5,x,by,sz*42.75,BAD,'z'); // old top end 2x4 bolts, through the dowel hole
+}
+for(const s of [-1,1])for(const d of [-.9,.9])cyl(fastT,.1,2,s*RX,Y0T+6.75,PZ+d,S3); // ladder end slat screws
+for(const ry of [11,23,35,47])for(const d of [-.5,.5])cyl(fastR,.12,2.5,.5+d,ry,47,S25,'z'); // rungs into the center rail
+for(const y of [62.75,69.75])cyl(fastG,.19,6,.5,y,43.875,B6,'z');   // ladder end board, 4x4 block and center rail
+cyl(fastR,.19,5,.5,66.25,44.25,B5,'z');                            // 4x4 block to center rail
+box(G.bottom,.75,3.5,2*OZ,W/2+.375,16,0,C.one);          // bottom half rail: full length lower board
+box(G.bottom,.75,3.5,60.5,W/2+.375,21.5,-15,C.one);      // short upper board, from the headboard end post
+box(G.bottom,.75,13,3.5,W/2+1.125,16.75,13.5,C.one);       // short 2x4 upright on the outside, holding the upper board's end
+for(const by of [12,16,21.5])cyl(fastB,.19,2.5,20,by,13.5,B25,'x');                     // half rail upright bolts
+for(const zc of [-PZ,PZ])for(const by of [14.9,16,17.1])cyl(fastB,.12,2,19,by,zc-Math.sign(zc)*.75,W2,'x'); // lower board into the posts
+for(const by of [20.5,21.5])cyl(fastB,.12,2,19,by,-PZ+.75,W2,'x');                         // upper board into the headboard end post, below the joint
+for(const y of [62.75,69.75])cyl(fastG,.19,5,.5,y,-43.125,B5,'z'); // headboard boards, block and center rail
+for(const d of [-.9,.9])cyl(fastT,.12,3,.5+d,57,-PZ,S3);                                                    // top end 2x4, block and center rail
+for(const s of [-1,1])for(const d of [-.9,.9])cyl(fastT,.1,2,s*RX,Y0T+6.75,-PZ+d,S3);                  // gap filler to the top end 2x4
+// a head and a washer and nut on both ends of every through bolt, so you can see it clamp the pieces together
+const BM=new Set([B6,B7,B5,B25].map(c=>mat(c)));
+for(const g of [fastB,fastT,fastR,fastG])g.children.slice().forEach(m=>{const p=m.geometry&&m.geometry.parameters;
+ if(!p||!BM.has(m.material)||p.radiusTop>.25)return;
+ for(const s of [-1,1]){const d=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.35,6),m.material);d.position.copy(m.position);d.rotation.copy(m.rotation);d.translateY(s*(p.height/2+.175));g.add(d);}});
+
+// stairs at the headboard end, sticking out about 13 in past the +x side: five short 2x4 frames 12.75 in apart,
+// two bolted 2x4 diagonals on each side catching the frames' top and bottom corners, notched plywood steps, open underneath
+{
+const N=4,R=64/(N+1),TW=12.75,DK=.75,FL=-19.25,X0=FL+N*TW,s=R/TW,ZE=-(PZ+4.75),Z0=ZE-18,FZ=Z0+1.75,BZ=ZE-1.75,RZ=(Z0+ZE)/2,YT=71.5,HZ=Z0-2.25,D=4.94,UE=N*TW+.75;
+const ux=u=>X0-u,lo=u=>s*u-5,up=u=>s*u+R;
+function diag(z,pts){const sh=new THREE.Shape();pts.forEach(([u,y],i)=>i?sh.lineTo(ux(u),y):sh.moveTo(ux(u),y));
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:false}),m=new THREE.Mesh(geo,mat(C.two));m.position.z=z;G.stair.add(m);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeM);e.position.z=z;G.stair.add(e);return m;}
+const lower=[[8.5/s,3.5],[UE,lo(UE)],[UE,lo(UE)+D],[3.56/s,3.5]];                 // across every frame's bottom corner, foot cut level on the floor board
+for(const z of [Z0-1.5,ZE])box(G.stair,UE+.75,3.5,1.5,ux((UE-.75)/2),1.75,z+.75,C.two);   // floor boards, closing the triangle
+const upper=[[-.75,up(-.75)-D],[UE,up(UE)-D],[UE,up(UE)],[-.75,up(-.75)]];           // across every frame's top corner
+const upperBack=[[-.75,up(-.75)-D],[(N*R-R+D)/s,N*R],[(N-1)*TW,N*R],[-.75,up(-.75)]];  // the back one, cut level with the top step
+diag(Z0-1.5,lower);diag(Z0-1.5,upper);diag(ZE,lower);diag(ZE,upperBack);
+const sb=(x,y,z0,z1,heads)=>{const l=z1-z0,zc=(z0+z1)/2,bc=l>6?B7:B6;cyl(G.stair,.19,l,x,y,zc,bc,'z');for(const d of heads)cyl(G.stair,.5,.35,x,y,zc+d*(l/2+.175),bc,'z');};
+sb(ux(0),1.75,Z0-3,Z0+3.5,[-1,1]);sb(ux(N*TW),1.75,Z0-1.5,Z0+3.5,[-1,1]);   // floor board bolts
+for(const k of [0,N])sb(ux(k*TW),1.75,ZE-3.5,ZE+1.5,[-1]);
+for(let k=0;k<=N;k++){const x=ux(k*TW),pb=k==0||k==N?0:k*R-DK-3.5,pt=k==N?YT:(k+1)*R-DK;
+ const rungs=k==0?[3.5,R-DK]:k==N?[3.5,N*R-DK]:[k*R-DK,(k+1)*R-DK];
+ for(const pz of [FZ,BZ])box(G.stair,1.5,pt-pb,3.5,x,(pb+pt)/2,pz,C.two);                 // front and back posts
+ for(const yt of rungs){box(G.stair,1.5,3.5,11,x,yt-1.75,RZ,C.two);                         // rung between the posts
+  for(const bz of [Z0-.05,ZE+.05])for(const d of [-.9,.9])cyl(G.stair,.25,.1,x,yt-1.75+d,bz,S6,'z');}  // two structural screws through each post into the rung end, flush
+ for(const [y,f,b] of [[(k+1)*R-2.5,true,k<N],[k*R-2.5,k>0,k>0]]){                           // one bolt where each diagonal crosses a post
+  if(f)sb(x,y,k%2?Z0-1.5:Z0-3,Z0+3.5,[-1,1]);
+  if(b)sb(x,y,ZE-3.5,ZE+1.5,[-1]);}                                                          // back heads sunk flush against the bed
+}
+for(let b=1;b<=N;b++){const y=b*R-DK/2,u0=(b-1)*TW-.75,u1=b<=2?N*TW-.75:b*TW+.75;   // one AdvanTech piece per step; the bottom two run on back to the top end frame as the shelves
+ box(G.stair,u1-u0,DK,11,ux((u0+u1)/2),y,RZ,C.ply).userData.part=`AdvanTech step ${b}, 18 in wide, notched`;
+ for(const [a,c] of b<=2?[[u0,b*TW-.75],[b*TW+.75,u1]]:[[u0,b*TW-.75]])for(const z of [FZ,BZ])box(G.stair,c-a,DK,3.5,ux((a+c)/2),y,z,C.ply).userData.part=`AdvanTech step ${b}, 18 in wide, notched`;}   // notched around the next frame's posts
+for(const b of [1,2]){const top=b*R-DK,bot=(b-1)*R,u=N*TW-1.5;   // 2x2 legs and a cleat under the back end of each long step
+ box(G.stair,1.5,1.5,15,ux(u),top-.75,RZ,C.two);for(const z of [Z0+.75,ZE-.75])box(G.stair,1.5,top-bot,1.5,ux(u),(top+bot)/2,z,C.two);}
+for(const y of [56,63,70])box(G.stair,.75,3.5,22.5,FL-1.125,y,(Z0-3+ZE+1.5)/2,C.one);       // top landing guard
+function rail(x0,y0,x1,y1){const len=Math.hypot(x1-x0,y1-y0)+1.5,m=new THREE.Mesh(new THREE.BoxGeometry(len,1.5,1.5),mat(C.two));
+ m.position.set((x0+x1)/2,(y0+y1)/2,HZ);m.rotation.z=Math.atan2(y1-y0,x1-x0);G.stair.add(m);}
+const yc=u=>Math.min(YT,s*u+R+32),uk=(YT-R-32)/s;
+{const c=R+32,hv=.75*Math.hypot(1,s),ut=(YT+.75-c-hv)/s,ubt=(YT-.75-c+hv)/s;   // low end cut plumb, flush with the bottom upright; mitered where it turns flat
+ diag(HZ-.75,[[-.75,c-.75*s-hv],[ubt,YT-.75],[ut,YT+.75],[-.75,c-.75*s+hv]]).userData.part='sloped handrail, 2x2, about 39 in';
+ diag(HZ-.75,[[ubt,YT-.75],[N*TW+1.5,YT-.75],[N*TW+1.5,YT+.75],[ut,YT+.75]]).userData.part='flat handrail, 2x2, about 27 in';}   // handrail, 32 in above the step edges, then flat on the front post
+const UC=[1,2*TW,N*TW-1];                                                            // 2x4 uprights, one at each frame, the end ones flush with the frame's outside
+const rb=u=>Math.min(s*u+R+32-.75*Math.hypot(1,s),YT-.75),ubend=(YT-.75-R-32+.75*Math.hypot(1,s))/s;   // underside of the handrail
+UC.forEach((u,k)=>{const y0=k==0?0:s*u-5,a=u-1.75,b=u+1.75,top=[[b,rb(b)]];if(ubend>a&&ubend<b)top.push([ubend,rb(ubend)]);top.push([a,rb(a)]);
+ diag(HZ-.75,[[a,y0],[b,y0],...top]);});   // top cut to the handrail's angle, so the rail sits flat on it
+for(let k=0;k<UC.length-1;k++){const a=UC[k]+1.75,b=UC[k+1]-1.75,g=(b-a-7.5)/6;           // five 2x2 spindles between each pair of uprights
+ for(let i=0;i<5;i++){const u=a+g*(i+1)+1.5*i+.75;const y0=Math.max(0,s*u-4.25),a2=u-.75,b2=u+.75,top=[[b2,rb(b2)]];if(ubend>a2&&ubend<b2)top.push([ubend,rb(ubend)]);top.push([a2,rb(a2)]);
+  diag(HZ-.75,[[a2,y0],[b2,y0],...top]);}}   // top cut to the handrail's angle
+
+}
+
+const parts=[
+ ['Bottom bed',[G.bottom,slatB,matB,fastB,badB],C.two],
+ ['Top bed',[G.top,G.guard,G.cubby,slatT,matT,fastT,fastG,badT],C.post],
+ ['Slats',[slatB,slatT],C.one],
+ ['Mattresses',[matB,matT],C.mat],
+ ['Guardrail',[G.guard],C.one],
+ ['Ladder and headboard',[G.splint,fastR],C.splint],
+ ['Bolts and screws',[fastB,fastT,fastR,fastG],SCREW,false],
+ ['Old bolt spots',[badB,badT],BAD,false],
+ ['Stairs',[G.stair],C.ply],
+ ['Regular twin shelf',[G.cubby],C.one]
+];
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+const pEl=document.getElementById('parts');
+const on=parts.map(p=>p[3]!==false);
+pEl.innerHTML=parts.map((p,i)=>`<button id="part-${i}" aria-pressed="${on[i]}"><span class="dot" style="background:${hex(p[2])}"></span>${p[0]}</button>`).join('');
+function applyVis(){
+ const vis=new Map();
+ parts.forEach((p,i)=>p[1].forEach(g=>{vis.set(g,(vis.has(g)?vis.get(g):true)&&on[i]);}));
+ vis.forEach((v,g)=>g.visible=v);
+ const tm=matT.children[0];tm.scale.z=on[9]?75/80:1;tm.position.z=on[9]?(shelfHead?2.5:-2.5):0;G.cubby.scale.z=shelfHead?-1:1;   // regular twin with the cubby, twin XL without
+ if(lifted){G.splint.visible=false;fastR.visible=false;badB.visible=false;}
+ const xr=on[6]||on[7]||stage>0;
+ postM.forEach(m=>{m.material=mat(m.userData.c,(xr||lifted)?.4:0);});applyPaint();if(stage>0)buildVis();else{ALLB.forEach(g=>hl(g,false));STEPS.forEach(s=>s.objs.forEach(o=>o.visible=true));}
+ render();
+}
+document.getElementById('part-7').style.display='none';   // old bolt spots, design history only
+parts.forEach((p,i)=>document.getElementById('part-'+i).addEventListener('click',e=>{on[i]=!on[i];e.currentTarget.setAttribute('aria-pressed',on[i]);applyVis();}));
+
+let lifted=false;
+const views=[
+ ['Angle',()=>setCam(-120,95,-150)],
+ ['End',()=>setCam(0,40,170)],
+ ['Long side',()=>setCam(190,40,0)],
+ ['Top down',()=>setCam(0,220,1)],
+ ['Stairs',()=>setCam(70,30,-190)],
+ ['Corner close-up',()=>{cam.position.set(PX+34,66,-PZ-36);ctl.target.set(PX,46,-PZ);ctl.update();render();}],
+ ['Lift top bed',null]
+];
+const vEl=document.getElementById('views');
+vEl.innerHTML=views.map((v,i)=>`<button id="view-${i}"${v[1]?'':' aria-pressed="false"'}>${v[0]}</button>`).join('');
+views.forEach((v,i)=>document.getElementById('view-'+i).addEventListener('click',e=>{
+ if(v[1]){v[1]();return;}
+ lifted=!lifted;e.currentTarget.setAttribute('aria-pressed',lifted);
+ lift.position.y=lifted?14:0;
+ applyVis();
+}));
+const PAINT={[C.post]:0xf6a5c8,[C.spacer]:0xf6a5c8,[C.two]:0xfafafa,[C.one]:0xfafafa,[C.ply]:0xfafafa};let painted=false;   // pink posts, spacers and end rails; everything else white
+let uniT;function uniTex(){if(uniT)return uniT;const cv=document.createElement('canvas');cv.width=256;cv.height=512;const x=cv.getContext('2d');
+ const g=x.createLinearGradient(0,0,256,512);['#ffd1e8','#e8d1ff','#d1e8ff','#d1ffe8','#fff5c2'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));x.fillStyle=g;x.fillRect(0,0,256,512);
+ x.font='52px serif';x.textAlign='center';x.textBaseline='middle';for(let r=0;r<6;r++)for(let c=0;c<3;c++)x.fillText((r+c)%2?'⭐':'🦄',c*85+42,r*85+42);
+ return uniT=new THREE.CanvasTexture(cv);}   // unicorn bedspread on the mattresses when painted
+function applyPaint(){for(const k in mats){const c=+k.split('_')[0];mats[k].color.setHex(painted&&PAINT[c]!=null?PAINT[c]:c);}
+ const mm=mats[C.mat+'_0.55'];if(mm){mm.map=painted?uniTex():null;mm.opacity=painted?1:.55;mm.color.setHex(painted?0xffffff:C.mat);mm.needsUpdate=true;}render();}
+let shelfHead=false;   // regular twin shelf at the ladder end, or flipped to the stairs end
+{const b=document.createElement('button');b.textContent='Shelf at stairs end';b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',()=>{shelfHead=!shelfHead;b.setAttribute('aria-pressed',shelfHead);applyVis();});vEl.append(b);}
+{const b=document.createElement('button');b.textContent='Paint white and pink';b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',()=>{painted=!painted;b.setAttribute('aria-pressed',painted);applyVis();});vEl.append(b);}
+// build it step by step: each stage adds its pieces, the new ones glow orange
+let stage=0;
+const STAGES=[
+ ['Bottom bed (steps 4 to 8)',[G.bottom,slatB,fastB]],
+ ['Spacers with their dowels glued in, set on the bottom posts (steps 3 and 13)',[spacerG,G.dowel]],
+ ['Top bed, lowered onto the spacers, with the two flat end 2x6s (steps 9, 10, 14 to 16)',[G.top,slatT,fastT]],
+ ['Ladder end and headboard end, bolted across the joints (steps 11, 12 and 13 to 19)',[G.splint,fastR]],
+ ['Guardrails, top end boards and grab handles',[G.guard,fastG]],
+ ['Stairs (steps 20 to 28)',[G.stair]],
+ ['Shelf and mattresses',[G.cubby,matB,matT]]
+];
+const ALLB=[...new Set(STAGES.flatMap(s=>s[1]))],H=new WeakMap(),O=new WeakMap(),FAST=[fastB,fastT,fastR,fastG];
+const HW=new Set([B6,B7,B5,B25,S6,S3,S25,W2,C.bolt].map(c=>mat(c)));   // hardware shows with the stage's bolts and screws step
+const HWN=new Map(KEY.map(([c,t])=>[mat(c),t]));
+const fr=v=>{const n=Math.round(v*8)/8,w=Math.floor(n),t=['','1/8','1/4','3/8','1/2','5/8','3/4','7/8'][Math.round((n-w)*8)];return w?(t?w+'-'+t:''+w):(t||'0');};
+function nm(m,bx){const g=m.geometry,p=g.parameters||{};if(g.type==='CylinderGeometry')return `3/4 in dowel, ${fr(p.height)} in`;
+ if(m.material===mat(C.mat,.55))return 'mattress';
+ let d;if(g.type==='BoxGeometry')d=[p.width,p.height,p.depth];else{const s=bx.getSize(new THREE.Vector3());d=[s.x,s.y,s.z];}d=d.map(v=>Math.round(v*100)/100).sort((a,b)=>a-b);
+ if(m.material===mat(C.ply))return `AdvanTech piece, ${fr(d[1])} × ${fr(d[2])} in`;
+ const t={'0.75x3.5':'1x4','1.5x3.5':'2x4','3.5x3.5':'4x4','1.5x5.5':'2x6','1.5x1.5':'2x2'}[d[0]+'x'+d[1]];
+ return t?`${t}, ${fr(d[2])} in`:`2x4 diagonal, about ${fr(Math.round(Math.hypot(d[1],d[2])))} in`;}
+function hwTxt(a){const c=new Map(),seen=new Set();a.forEach(f=>{const p=f.geometry.parameters;if(!p||p.radiusTop>=.5)return;const n=HWN.get(f.material),k=n+f.position.toArray().map(v=>Math.round(v*10)).join();if(!n||seen.has(k))return;seen.add(k);c.set(n,(c.get(n)||0)+1);});
+ return [...c].map(([n,k])=>`${k} × ${n}`).join(', ');}
+const c3=b=>b.getCenter(new THREE.Vector3());
+const isV=b=>{const z=b.getSize(new THREE.Vector3());return z.y>6&&z.y>z.x&&z.y>z.z;};
+function meas(b,base,boxes,ref='the bottom end of the post',noEnd){const z=b.getSize(new THREE.Vector3()),a=z.x>z.z?'x':'z',o=a=='x'?'z':'x',bc=c3(b);let best=null,bd=1e9;   // height off the floor or post bottom, and where its end sits against the nearest post or upright
+ if(isV(b))return b.min.y-base<.05?'Set its bottom on the floor.':`Set its bottom ${fr(b.min.y-base)} in off the floor.`;
+ if(!noEnd)boxes.forEach(pb=>{const c=c3(pb),e=c[a]>bc[a]?b.max[a]:b.min[a],d=Math.abs(e-c[a])+Math.abs(c[o]-bc[o]);if(d<bd){bd=d;best=pb;}});
+ let t=b.min.y-base<.05?'Set its bottom edge on the floor':`Measure ${fr(b.min.y-base)} in up from ${ref} to its bottom edge`;if(!best||bd>6)return t+'.';
+ const pz=best.getSize(new THREE.Vector3()),w=Math.abs(pz.x-3.5)<.1&&Math.abs(pz.z-3.5)<.1?'post':'upright';
+ const pc=c3(best),d=pc[a]>bc[a]?b.max[a]-best.max[a]:best.min[a]-b.min[a],tk=a=='x'?pz.x:pz.z;
+ return t+(Math.abs(d+tk)<.1?`, and fit it between the ${w}s.`:d>.05?`, and let it stick out ${fr(d)} in past the outside of the ${w}.`:d<-.05?`, and stop it ${fr(-d)} in short of the outside of the ${w}.`:`, and keep its end flush with the outside of the ${w}.`);}
+const STEPS=[],BP=[];postM.forEach(p=>{if(p.parent!==spacerG)BP.push(new THREE.Box3().setFromObject(p));});   // one step per piece of wood, then one step for that stage's bolts and screws
+STAGES.forEach(([lbl,gs],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.includes(g)){fast.push(...g.children);return;}
+ const ch=g.children;for(let i=0;i<ch.length;i++){const m=ch[i];if(!m.isMesh)continue;if(HW.has(m.material)){fast.push(m);continue;}const o=[m];if(ch[i+1]&&ch[i+1].isLineSegments)o.push(ch[++i]);const pt=m.userData.part,prev=pt&&pcs.find(q=>q[0].userData.part===pt);if(prev)prev.push(...o);else pcs.push(o);}});
+ const isSt=gs.includes(G.stair),isBed=gs.includes(G.bottom)||gs.includes(G.top),base=gs.includes(G.top)?SPLIT2:0,posts=postM.filter(p=>gs.includes(p.parent));   // posts first, then from the floor up; the stairs go frames, diagonals, floor boards, steps, legs, uprights, spindles, handrail, guard
+ const key=new Map(pcs.map(o=>{const b=new THREE.Box3().setFromObject(o[0]),n=o[0].userData.part||nm(o[0],b);
+  if(!isSt){if(isBed){const c=b.getCenter(new THREE.Vector3()),sx=Math.sign(c.x),sz=Math.sign(c.z);   // each end flat on the floor: post, end 2x4, post; then the long 2x4s set on top
+   if(postM.includes(o[0]))return[o,[{'-1,1':0,'1,1':2,'-1,-1':3,'1,-1':5}[sx+','+sz],0]];
+   if(/^2x4, 38/.test(n))return[o,[sz>0?1:4,0]];
+   if(/^2x4, 90/.test(n))return[o,[sx<0?6:7,0]];}
+   return[o,[postM.includes(o[0])?0:10,n=='mattress'?99999:n=='1x4, 13 in'?9999:b.min.y*100-c3(b).z]];}
+  const c=/diagonal/.test(n)?1:/52-1\/2/.test(n)?2:/AdvanTech/.test(n)?3:/^2x2, (12|15) in/.test(n)?4:/^2x4, (46|50|25)/.test(n)?5:/handrail/.test(n)?7:/^2x2/.test(n)?6:/^1x4/.test(n)?8:0;
+  return[o,[c,c==0?-Math.round(b.max.x)*1000+b.min.y:b.min.y]];}));
+ pcs.sort((a,b)=>(key.get(a)[0]-key.get(b)[0])||(key.get(a)[1]-key.get(b)[1]));
+ const s0=STEPS.length;pcs.forEach(o=>{const bx=new THREE.Box3();o.forEach(x=>{if(x.isMesh)bx.expandByObject(x);});STEPS.push({si,objs:o,stg:lbl,nm:o[0].userData.part||nm(o[0],bx),bx,hw:[]});});
+ const left=[];fast.forEach(f=>{const fb=new THREE.Box3().setFromObject(f).expandByScalar(.5);let j=-1;   // each bolt or screw goes in with the last piece it holds
+  for(let i=STEPS.length-1;i>=s0;i--)if(STEPS[i].bx.intersectsBox(fb)&&!/^(2x2|mattress|sloped|flat)/.test(STEPS[i].nm)){j=i;break;}
+  if(j<0)left.push(f);else{STEPS[j].objs.push(f);STEPS[j].hw.push(f);}});
+ const left2=[];left.forEach(f=>{let best=-1,bd=4;for(let i=s0;i<STEPS.length;i++)for(const q of STEPS[i].hw){const d=q.position.distanceTo(f.position);if(d<bd){bd=d;best=i;}}   // nuts and heads go with their bolt
+  if(best>=0){STEPS[best].objs.push(f);STEPS[best].hw.push(f);}else left2.push(f);});
+ for(let i=s0;i<STEPS.length;i++){const s=STEPS[i],b=s.bx.clone().expandByScalar(.1),t=new Map();   // name the new board, what it goes against, and what holds it
+  for(let j=0;j<i;j++)if(STEPS[j].bx&&STEPS[j].bx.intersectsBox(b))t.set(STEPS[j].nm,(t.get(STEPS[j].nm)||0)+1);
+  const on=[...t].map(([n,c])=>(c>1?c+' × ':'')+n).join(' and '),h=hwTxt(s.hw);
+  s.lbl=`${s.stg}. Add the ${s.nm}`+(on?`, against the ${on}`:'')+(h?`. Fasten with ${h}`:'')+'.';
+  if(isBed&&s.nm!='mattress'){const r=key.get(s.objs)[0],fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`:` Fasten with ${h}.`):'',ms=meas(s.bx,base,posts.map(p=>new THREE.Box3().setFromObject(p))),end=s.bx.max.z>0?'ladder':'stairs',pn=s.nm.replace(', ',' post, ')+',';
+   let gp='';const pv=STEPS.slice(s0,i).reverse().find(q=>q.nm==s.nm);if(pv){const g=Math.min(Math.abs(pv.bx.min.z-s.bx.max.z),Math.abs(s.bx.min.z-pv.bx.max.z));if(g<6)gp=` Leave a ${fr(g)} in gap from the last one.`;}
+   const sq=/^1x4, 40/.test(s.nm)&&!pv?' Before you screw it down, measure the frame corner to corner both ways. When the two match, it is square.':'';
+   s.lbl=`${s.stg}. `+(r==0||r==3?`Lay a ${pn} flat on the floor. This starts the ${end} end.`
+    :r==1||r==4?`Lay the ${s.nm} across that post. ${ms} Square it to the post with the speed square.${fx}`
+    :r==2||r==5?`Lay a second ${pn} at the other end of that 2x4 and square it with the speed square.${fx} The ${end} end is done.`+(r==5?' Stand both ends up, facing each other, about 90 in apart. Lean each one on a wall or a chair so it can\'t tip over until the long 2x4s are clamped on.':'')
+    :r==6||r==7?`Set the ${s.nm} on top of the end 2x4s, inside the posts, where it rests on its own. ${ms}${fx}`
+    :`Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${ms}${gp}${sq}${fx}`);}
+  else if(si>1&&s.nm!='mattress'){const fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`:` Fasten with ${h}.`):'',   // the bed stands assembled now, so measure from the floor
+   ups=(isSt?[]:BP).concat(STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)).map(q=>q.bx));
+   s.lbl=`${s.stg}. Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${meas(s.bx,0,ups,'the floor',/diagonal|handrail|dowel/.test(s.nm))}${fx}`;}}
+ const lt=hwTxt(left2);if(lt)STEPS.push({si,objs:left2,lbl:`${lbl}. Remaining fasteners: ${lt}.`});else if(STEPS.length>s0)STEPS[STEPS.length-1].objs.push(...left2);});
+function hl(g,on){g.traverse(m=>{if(!m.isMesh)return;const cur=m.material;
+ if(on){if(O.has(cur))return;let h=H.get(cur);if(!h){h=cur.clone();h.emissive.setHex(0x7a4a00);H.set(cur,h);O.set(h,cur);}h.color.copy(cur.color);h.map=cur.map;h.opacity=cur.opacity;m.material=h;}
+ else if(O.has(cur))m.material=O.get(cur);});}
+const bRow=document.createElement('div');bRow.className='row';
+const cap=document.createElement('p');cap.style.cssText='font-weight:600;margin:10px 0 0;display:none';
+const shotImg=document.createElement('img');shotImg.alt='Saved picture of this build step';shotImg.style.cssText='display:none;max-width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px';
+const keyEl=document.createElement('div');keyEl.className='row';keyEl.style.cssText='font-size:14px;gap:6px 16px;align-items:center';
+keyEl.innerHTML='<b>Hardware key:</b>'+KEY.map(([c,t])=>`<span style="display:inline-flex;align-items:center;gap:6px"><span class="dot" style="background:${hex(c)}"></span>${t}</span>`).join('')+'<small>Not drawn: 1-5/8 in and construction screws. Every bolt has a washer and nut.</small>';
+vEl.after(bRow,cap,shotImg,keyEl);
+const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.addEventListener('click',f);bRow.append(b);return b;};
+const bTog=mk('Build it step by step',()=>{stage=stage?0:1;bTog.setAttribute('aria-pressed',stage>0);[bBack,bNext,bPS,bNS,bShot].forEach(b=>b.style.display=stage?'':'none');cap.style.display=stage?'':'none';if(!stage)shotImg.style.display=shotTip.style.display='none';applyVis();});bTog.setAttribute('aria-pressed','false');
+const bBack=mk('Back',()=>{if(stage>1){stage--;applyVis();}});
+const bNext=mk('Next',()=>{if(stage<STEPS.length){stage++;applyVis();}});
+const bShot=mk('Make picture',()=>{renderer.render(scene,cam);const src=renderer.domElement,w=src.width,h=src.height,pad=Math.round(h*.12);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h+pad;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h+pad);x.drawImage(src,0,0);
+ x.fillStyle='#141821';x.font=`600 ${Math.round(pad*.3)}px Figtree,sans-serif`;x.fillText(cap.textContent,Math.round(pad*.3),h+Math.round(pad*.6),w-Math.round(pad*.6));
+ const url=cv.toDataURL('image/png');shotImg.src=url;shotImg.style.display='block';shotTip.style.display='block';});
+const shotTip=document.createElement('small');shotTip.textContent='Right-click or long-press the picture to save or print it.';shotTip.style.display='none';shotImg.after(shotTip);
+const bPS=mk('Previous stage',()=>{if(!stage)return;const si=STEPS[stage-1].si,first=STEPS.findIndex(s=>s.si==si)+1;stage=stage>first?first:Math.max(1,STEPS.findIndex(s=>s.si==si-1)+1);applyVis();});
+const bNS=mk('Next stage',()=>{if(!stage)return;const i=STEPS.findIndex(s=>s.si>STEPS[stage-1].si);stage=i<0?STEPS.length:i+1;applyVis();});
+[bBack,bNext,bPS,bNS,bShot].forEach(b=>b.style.display='none');
+function buildVis(){ALLB.forEach(g=>g.visible=true);badB.visible=badT.visible=false;
+ STEPS.forEach((s,i)=>s.objs.forEach(o=>{o.visible=i<stage;hl(o,false);}));STEPS[stage-1].objs.forEach(o=>hl(o,true));
+ cap.textContent=`Step ${stage} of ${STEPS.length}: ${STEPS[stage-1].lbl}`;}
+function setCam(x,y,z){cam.position.set(x,y+20,z);ctl.target.set(0,34,0);ctl.update();render();}
+let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;renderer.render(scene,cam);});}
+ctl.addEventListener('change',render);
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render();});
+ro.observe(view);
+applyVis();
+const far=view.clientWidth<500?1.35:1;cam.position.set(-120*far,115*far,-150*far);ctl.update();
+}
+}
+</script>
+</body>
+</html>
