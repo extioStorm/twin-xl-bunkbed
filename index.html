@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 93</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 94</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -128,7 +128,7 @@ small{color:var(--mut);font-size:13px}
 <li><b>3/8 × 5 in carriage bolts:</b> 11, with washers and nuts: 8 for the outer 1x4s into the posts, 1 for the ladder end block and 2 for the headboard end boards.</li>
 <li><b>3/8 × 2-1/2 in carriage bolts:</b> 3, with washers and nuts, for the half rail upright.</li>
 <li><b>2-1/2 in structural screws:</b> 20, two wherever a ladder rung crosses a rail.</li>
-<li><b>6 in structural screws (GRK, FastenMaster or similar):</b> 60: two at each stair rung end (44) and one wherever a diagonal crosses a post (16).</li>
+<li><b>6 in structural screws (GRK, FastenMaster or similar):</b> 60: two at each stair rung end (44) and one wherever a diagonal crosses a post (16). Use rated structural screws, never deck screws: where the diagonals cross the posts, they carry the stairs' weight.</li>
 <li><b>3 in structural screws:</b> 26: 8 for the top end boards' right ends, 8 for the two flat end 2x6s, 2 up through the 2x6 into the headboard block, and 8 for the two units behind the shelves into the top end frame.</li>
 <li><b>1-5/8 in screws:</b> about 70: about 39 for the steps and about 30 for the headboard shelf.</li>
 <li><b>Metal grab handles:</b> 2, about 12 in, with screws long enough to bite 1-1/2 in into the 4x4.</li>
@@ -567,7 +567,7 @@ for(let L=0;L<N;L++){
  const us=[];for(let k=L;k<Math.min(L+2,N);k++)us.push([k,k*TW]);if(L<=1)us.push(['back',UB]);
  us.forEach(([k,u],j)=>{const x=ux(u),b=L*R,ord=200+L*100+j*3,on=L?`step ${L}`:'the floor',from=L?`the front edge of step ${L}`:'the front end of the floor board',dist=f16(L?u-.75-(sheets[L-1][1]):u),bu=k=='back';
   const hold=bu?`Push it against the top end frame and drive two 3 in structural screws through each post into the top frame's post.`
-   :k==L+1?`Its posts sit right on the lower diagonals' marks. Drive a 6 in structural screw through each diagonal at the mark, into the post, between the two rung screws.${L?' Nothing stands under it, since the shelf below stays open, so it hangs on these screws. Clamp it to both diagonals at the marks first.':''}`
+   :k==L+1?`Its posts sit right on the lower diagonals' marks. Drive a 6 in structural screw through each diagonal at the mark, into the post, between the two rung screws.${L?' Nothing stands under it, since the shelf below stays open, so it hangs on these screws. Use rated structural screws here, never deck screws. Clamp it to both diagonals at the marks first.':''}`
    :k==L?`This is the top unit of its frame. The upper diagonal screws into it later.`
    :L==0?`The floor board bolts hold it.`:`Nothing else holds it but the steps above and below, which is fine.`;
   const foot=L?` Toe two 2-1/2 in screws through each post's foot into the step.`:k!='back'?` Bolt each post to its floor board at the matching mark.`:'';
