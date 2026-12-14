@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 86</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 87</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap the buttons under the model to hide parts or lift the top bunk off the joint. Tap <b>Guided build</b> to build it one step at a time.</div></details></div>
 
@@ -746,8 +746,12 @@ function guideBuild(){if(gCards.length)return;let si=-1;
 const gLine=()=>view.getBoundingClientRect().bottom+8;
 function gGo(d,sm=true){window.scrollBy({top:d.getBoundingClientRect().top-gLine(),behavior:sm?'smooth':'auto'});}
 function gSync(){if(!document.body.classList.contains('guide'))return;const L=gLine();let k=gCards.findIndex(d=>d.getBoundingClientRect().bottom>L+24);if(k<0)k=gCards.length-1;if(k===gOn)return;
- if(gOn>=0)gCards[gOn].classList.remove('on');gOn=k;const d=gCards[k];d.classList.add('on');const i=+d.dataset.i,s=STEPS[i];stage=i+1;applyVis();
+ if(gOn>=0)gCards[gOn].classList.remove('on');gOn=k;const d=gCards[k];d.classList.add('on');const i=+d.dataset.i,s=STEPS[i];stage=i+1;applyVis();gFocus(d.querySelector('h3')?{objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)}:s);
  gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${i+1}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');}
+let gAnim=0;function gFocus(s){const b=new THREE.Box3();s.objs.forEach(o=>b.expandByObject(o));if(b.isEmpty())return;   // swing the camera to the piece this step adds, keeping the viewing angle
+ const c=b.getCenter(new THREE.Vector3()),r=Math.max(b.getSize(new THREE.Vector3()).length(),30),dir=cam.position.clone().sub(ctl.target).normalize(),
+ t0=ctl.target.clone(),p0=cam.position.clone(),p1=c.clone().add(dir.multiplyScalar(r*1.5+25)),st=performance.now();cancelAnimationFrame(gAnim);
+ const f=now=>{const k=Math.min(1,(now-st)/450),e=k*(2-k);ctl.target.lerpVectors(t0,c,e);cam.position.lerpVectors(p0,p1,e);ctl.update();render();if(k<1)gAnim=requestAnimationFrame(f);};gAnim=requestAnimationFrame(f);}
 let gRaf=0;window.addEventListener('scroll',()=>{if(!gRaf)gRaf=requestAnimationFrame(()=>{gRaf=0;gSync();});},{passive:true});
 function guideOpen(i){guideBuild();document.body.classList.add('guide');gOn=-1;const d=gCards.find(c=>+c.dataset.i==i&&(i>0||c.querySelector('h3')))||gCards[0];
  requestAnimationFrame(()=>{window.scrollTo({top:view.offsetTop});requestAnimationFrame(()=>{gGo(d,false);gSync();});});}
