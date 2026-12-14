@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 104</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 105</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -795,7 +795,7 @@ let gCards=[],gOn=-1;
 function toolsFor(t){const a=['Tape measure','pencil','speed square'];if(/bolt/.test(t))a.push('two clamps','drill with a 3/8 in bit long enough to go through both pieces','hammer','9/16 in socket wrench');
  if(/wood screw/.test(t))a.push('1/8 in drill bit','countersink bit','driver');if(/structural screw/.test(t))a.push('driver with the bit that comes in the screw box');if(!/bolt/.test(t)&&/screw/.test(t))a.push('a clamp');return a.join(', ')+'.';}
 function guideBuild(){if(gCards.length)return;let si=-1;
- {const d=document.createElement('div');d.className='gcard';d.dataset.c=-1;d.innerHTML=`<div class="k">Before you build</div><h3>Cut every board first</h3><ul><li>The boards lie on the floor by type. Each card after this one lights up one board, or a few cut the same, in orange with its saw cuts drawn on. Scroll on and it splits into its pieces.</li><li>Measure from one end, mark every cut with the speed square, then cut. Each cut eats about 1/8 in, so measure each piece from the fresh end.</li><li>Red dots are holes. Leave them for now: each one gets drilled in the build steps, through both pieces at once, so the holes line up.</li><li><b>Tools:</b> tape measure, pencil, speed square, circular or miter saw, clamps, sawhorses.</li></ul>`;guideEl.append(d);gCards.push(d);}
+ {const d=document.createElement('div');d.className='gcard';d.dataset.c=-1;d.innerHTML=`<div class="k">Before you build</div><h3>Cut every board first</h3><ul><li>The boards lie on the floor by type. Each card after this one lights up one board, or a few cut the same, in orange with its saw cuts drawn on. Scroll on and it splits into its pieces.</li><li>Measure from one end, mark every cut with the speed square, then cut. Each cut eats about 1/8 in, so measure each piece from the fresh end.</li><li>As you cut each piece, write its label on it with a Sharpie. The label shows on the piece here and matches the cut list and the build steps.</li><li>Red dots are holes. Leave them for now: each one gets drilled in the build steps, through both pieces at once, so the holes line up.</li><li><b>Tools:</b> tape measure, pencil, speed square, circular or miter saw, clamps, sawhorses.</li></ul>`;guideEl.append(d);gCards.push(d);}
  CUTS.forEach((c,k)=>{const b=c.b,n=c.bs.length,s0=b.segs,nb=s0.reduce((a,s)=>a+(s.userData.pile.nb||0),0),nd=s0.reduce((a,s)=>a+(s.userData.pile.nd||0),0),
   ho=[nb?nb+' bolt hole'+(nb>1?'s':''):'',nd?nd+' dowel hole'+(nd>1?'s':''):''].filter(Boolean).join(' and '),d=document.createElement('div');d.className='gcard';d.dataset.c=k;
   d.innerHTML=`<div class="k">Cut ${k+1} of ${CUTS.length}</div><ul><li><b>${b.gname}${n>1?`, ${n} boards cut the same`:''}:</b> ${(n>1?b.list.map(x=>x.replace(/ \(\d+ of \d+\)/,'')):b.list).join('; ')}.</li>${b.left!=null?`<li>About ${Math.round(b.left)} in left over${n>1?' on each':''}.</li>`:''}${ho?`<li>Red dots: ${ho}${n>1?' on each':''}, drilled later in the build steps.</li>`:''}</ul>`;guideEl.append(d);gCards.push(d);});
@@ -885,7 +885,6 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
    sg(g,segs,sw,.72,BL/2-z,sx,(z+BL/2)/2,waste,Object.assign({piece:'Offcut, left over',len:BL/2-z},info0),[dx,.75]);
    if(k<2)ln(g,lines,.18,.8,BL,xo+sw,.36,0);xo+=sw;});
   BOARDS.push({g,whole,segs,lines,spare:false,gname:'AdvanTech sheet',list,left:null});}
- BOARDS.forEach((b,i)=>{if(b.spare)return;const l=CUTS[CUTS.length-1],key=b.gname+JSON.stringify(b.list.map(x=>x.replace(/ \(\d+ of \d+\)/,'')));if(l&&l.key==key&&l.bs[l.bs.length-1]==i-1)l.bs.push(i);else CUTS.push({key,bs:[i],b});});
  // red dots: every bolt and dowel hole in the finished model, found by checking which bolts pass through which board, then copied onto the matching cut piece in the pile
  {scene.updateMatrixWorld(true);const boards=[],wide=[],holes=[],key=(a,b)=>a.toFixed(2)+'x'+b.toFixed(2);
   scene.traverse(o=>{if(!o.isMesh||o.parent===pile)return;let q=o;while(q){if(q===pile)return;q=q.parent;}const g=o.geometry,p=g&&g.parameters;if(!p)return;
@@ -893,9 +892,11 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
     if(d[ix[2]]<5)return;if(d[ix[1]]>6){if(d[ix[0]]<1)wide.push({o,d,ix,len:d[ix[2]],used:false});return;}boards.push({o,d,ix,k:key(d[ix[0]],d[ix[1]]),len:d[ix[2]],used:false});}
    else if(g.type=='CylinderGeometry'&&p.radiusTop&&(Math.abs(p.radiusTop-.19)<.01&&p.height>1||Math.abs(p.radiusTop-.375)<.01)){
     const c=o.getWorldPosition(new THREE.Vector3()),dr=new THREE.Vector3(0,1,0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));holes.push({c,dr,hl:p.height/2,dowel:p.radiusTop>.3});}});
+  const st=new Map();STEPS.forEach(s=>s.objs.forEach(o=>st.set(o,s)));   // same-size pieces with different jobs go to the right spot
+  const NL=[[/^Outer 1x4s/,'B16'],[/^Guardrail/,'B17'],[/^Bottom half rail/,'B18',90.5],[/^Ladder end 2x6/,'B13'],[/^Headboard end 2x6/,'B14'],[/^Transverse/,'B6'],[/^Ladder rungs/,'B10']];
   const inv=new THREE.Matrix4(),rq=new THREE.Quaternion(),red=new THREE.MeshBasicMaterial({color:0xe53935});
   BOARDS.flatMap(b=>b.segs).forEach(ms=>{const u=ms.userData.pile,dm=ms.userData.dim;if(!u||!dm||u.about||/Offcut|Spare|Step/.test(u.piece))return;
-   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),b=boards.find(b=>!b.used&&b.k==k&&Math.abs(b.len-dm[2])<.2);if(!b)return;b.used=true;ms.userData.src=b.o;b.o.userData.pileSeg=ms;
+   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),cand=boards.filter(b=>!b.used&&b.k==k&&Math.abs(b.len-dm[2])<.2),wl=(NL.find(([x,,l])=>x.test(u.piece)&&(!l||Math.abs(l-dm[2])<.2))||[])[1],b=wl?cand.find(b=>{const S=st.get(b.o);return S&&pid(S)==wl;}):cand[0];if(!b)return;b.used=true;ms.userData.src=b.o;b.o.userData.pileSeg=ms;
    inv.copy(b.o.matrixWorld).invert();b.o.getWorldQuaternion(rq).invert();const [T,W,L]=b.ix,half=b.d.map(v=>v/2);let nb=0,nd=0;
    const map=v=>{const a=[0,0,0];a[1]=v[T];a[0]=v[W];a[2]=v[L];if(dm[0]<dm[1]){const t=a[0];a[0]=a[1];a[1]=t;}return a;};   // board axes to pile axes (x width, y thickness, z length)
    for(const h of holes){const c=h.c.clone().applyMatrix4(inv),dr=h.dr.clone().applyQuaternion(rq),cv=[c.x,c.y,c.z],dv=[dr.x,dr.y,dr.z].map(Math.abs),a=dv.indexOf(Math.max(...dv));
@@ -916,7 +917,16 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   STEPS.filter(st=>st.nm&&!/mattress|dowel/.test(st.nm)&&!st.objs[0].userData.pileSeg).sort((a,b)=>!!pre(b.nm)-!!pre(a.nm)).forEach(st=>{const o=st.objs[0],k=SKY[stk(st.nm)];if(!k)return;
    const z=st.bx.getSize(new THREE.Vector3()),L=Math.hypot(z.y,Math.max(z.x,z.z)),pr=pre(st.nm);
    const c=free.filter(s=>{const d=s.userData.dim;return key(Math.min(d[0],d[1]),Math.max(d[0],d[1]))==k&&(!pr||pr.test(s.userData.pile.piece));}).sort((a,b)=>Math.abs(a.userData.dim[2]-L)-Math.abs(b.userData.dim[2]-L))[0];
-   if(c&&Math.abs(c.userData.dim[2]-L)<12){free.splice(free.indexOf(c),1);c.userData.src=o;o.userData.pileSeg=c;}});}
+   if(c&&Math.abs(c.userData.dim[2]-L)<12){free.splice(free.indexOf(c),1);c.userData.src=o;o.userData.pileSeg=c;}});
+  // Sharpie labels: each piece gets its part label from the cut list, drawn on its top face and added to its cut card
+  const tx={};
+  const tex=l=>{if(tx[l]!==undefined)return tx[l];const cv=document.createElement('canvas');cv.width=128;cv.height=64;const c=cv.getContext&&cv.getContext('2d');if(!c)return tx[l]=null;
+   c.fillStyle='#111';c.font='bold 46px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(l,64,34);return tx[l]=new THREE.CanvasTexture(cv);};
+  BOARDS.forEach(b=>b.segs.forEach((s,j)=>{const S=s.userData.src&&st.get(s.userData.src);if(!S)return;let l=pid(S);if(l=='S2, S3')l=Math.abs(s.userData.dim[2]-11)<.2?'S2':'S3';if(!l)return;
+   s.userData.pile.lab=l;if(b.gname!='AdvanTech sheet'&&b.list[j])b.list[j]+=`, write ${l}`;
+   const t=tex(l),d=s.userData.dim,H=Math.min(d[0]*.85,6);if(!t||d[2]<H*2.4)return;
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(H*2,H),new THREE.MeshBasicMaterial({map:t,transparent:true}));m.rotation.set(-Math.PI/2,0,Math.PI/2);m.position.y=d[1]/2+.03;s.add(m);}));
+ BOARDS.forEach((b,i)=>{if(b.spare)return;const l=CUTS[CUTS.length-1],key=b.gname+JSON.stringify(b.list.map(x=>x.replace(/ \(\d+ of \d+\)/,'')));if(l&&l.key==key&&l.bs[l.bs.length-1]==i-1)l.bs.push(i);else CUTS.push({key,bs:[i],b});});}
 }
 function setPile(mode,k){   // all: every board marked; cut: boards before card k cut apart, card k marked and glowing, the rest whole; done: everything cut
  const cur=new Set(mode=='cut'&&k>=0?CUTS[k].bs:[]),bef=new Set(mode=='cut'?CUTS.slice(0,Math.max(0,k)).flatMap(c=>c.bs):[]);
@@ -939,7 +949,7 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!pile.visible||!pd||Math
  if(!hit){tip.style.display='none';render();return;}
  const u=hit.object.userData.pile;pickM=hit.object;pickM.material.emissive.setHex(0x7a3d00);
  const fl=v=>{const n=Math.round(v*16)/16,w0=Math.floor(n),q=Math.round((n-w0)*16);if(!q)return ''+w0;let a=q,d=16;while(a%2==0){a/=2;d/=2;}return (w0?w0+'-':'')+a+'/'+d;};
- tip.innerHTML=`<b>${u.piece}</b>${u.len&&!/Offcut|Spare/.test(u.piece)?(u.about?', about '+fl(u.len-2)+' in. Cut it a couple of inches long and trim it in place.':', cut to '+fl(u.len)+' in'):''}<br><small>${u.board}${u.spare?'':': '+u.list.join('; ')}${u.left!=null&&!u.spare?`. About ${Math.round(u.left)} in left over.`:''} Each dark line is a saw cut.</small>${u.holes?`<br><span style="color:#c62828">Red dots: ${u.holes}.</span>`:''}`;tip.style.display='block';render();});
+ tip.innerHTML=`<b>${u.piece}</b>${u.lab?` (write <b>${u.lab}</b> on it)`:''}${u.len&&!/Offcut|Spare/.test(u.piece)?(u.about?', about '+fl(u.len-2)+' in. Cut it a couple of inches long and trim it in place.':', cut to '+fl(u.len)+' in'):''}<br><small>${u.board}${u.spare?'':': '+u.list.join('; ')}${u.left!=null&&!u.spare?`. About ${Math.round(u.left)} in left over.`:''} Each dark line is a saw cut.</small>${u.holes?`<br><span style="color:#c62828">Red dots: ${u.holes}.</span>`:''}`;tip.style.display='block';render();});
 {const b=document.createElement('button');b.textContent='Lumber pile';b.setAttribute('aria-pressed','false');
  b.addEventListener('click',()=>{pileOn=pile.visible=!pile.visible;b.setAttribute('aria-pressed',pile.visible);if(pileOn)setPile('all');tip.style.display='none';
   if(pile.visible){cam.position.set(0,330,-200);ctl.target.set(0,0,0);ctl.update();tip.innerHTML='Every board as you buy it, laid out on the floor by type. Dark lines are saw cuts, red dots are holes to drill, and gray ends are leftovers. <b>Tap a piece</b> to see what it becomes.';tip.style.display='block';}
