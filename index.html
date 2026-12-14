@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 97</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 98</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -250,6 +250,8 @@ small{color:var(--mut);font-size:13px}
 <tr><td>4 in foam roller and a 2 in angled brush</td><td class="n">1 each</td><td>Roller for the flat faces, brush for the corners and spindles.</td></tr>
 </tbody></table>
 <p style="margin-top:12px"><small>Leaving the slats bare saves about 60 sq ft, nearly half a gallon. Let the paint dry several days before anyone sleeps on it.</small></p>
+<p><b>Colors:</b> the Color button on the model cycles through gray, cherry stain, dark walnut stain and white with pink. Gray and the dark stains hide fingerprints and scuffs far better than white. For gray, use the paint list above in a mid gray, with darker posts if you like two tones.</p>
+<p><b>Staining instead of painting:</b> pine soaks up stain unevenly and turns blotchy, so wipe on a pre-stain wood conditioner first, then use a gel stain, which sits on top and stays even. Finish with two coats of water-based polyurethane in satin. Skip the primer and enamel. Rough estimate for the whole bed and stairs: 2 quarts of conditioner, 2 quarts of gel stain and about 1-1/2 gallons of polyurethane, about $150 to $180. <small>An estimate, not a quote. Try it on an offcut first, since stain on pine always comes out a bit different from the can.</small></p>
 <p><b>Estimated total:</b> bed about $500, stairs about $290, together about $790, or about $895 with paint. Tools you don't already own are extra. <small>All prices on this page are rough estimates, not quotes.</small></p>
 
 <h2>Build it step by step</h2>
@@ -660,18 +662,24 @@ views.forEach((v,i)=>document.getElementById('view-'+i).addEventListener('click'
  lift.position.y=lifted?14:0;
  applyVis();
 }));
-const PAINT={[C.post]:0xf6a5c8,[C.spacer]:0xf6a5c8,[C.two]:0xfafafa,[C.one]:0xfafafa,[C.ply]:0xfafafa};let painted=false;   // pink posts, spacers and end rails; everything else white
+const SCHEMES=[['Bare wood',null],
+ ['Gray',[0x4b5157,0x9ea4aa,0xaab0b5,0x6b7178]],          // charcoal posts, light gray rails and boards, gray mattress
+ ['Cherry stain',[0x6e2a1c,0x8c3b26,0x9a4730,0x5d6a7a]],
+ ['Dark walnut stain',[0x3b2618,0x4d3221,0x5a3b27,0x8a8f96]],
+ ['White and pink',[0xf6a5c8,0xfafafa,0xfafafa,'uni']]];
+let scheme=0;const painted=()=>scheme>0;
 let uniT;function uniTex(){if(uniT)return uniT;const cv=document.createElement('canvas');cv.width=256;cv.height=512;const x=cv.getContext('2d');
  const g=x.createLinearGradient(0,0,256,512);['#ffd1e8','#e8d1ff','#d1e8ff','#d1ffe8','#fff5c2'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));x.fillStyle=g;x.fillRect(0,0,256,512);
  x.font='52px serif';x.textAlign='center';x.textBaseline='middle';for(let r=0;r<6;r++)for(let c=0;c<3;c++)x.fillText((r+c)%2?'⭐':'🦄',c*85+42,r*85+42);
  return uniT=new THREE.CanvasTexture(cv);}   // unicorn bedspread on the mattresses when painted
-function applyPaint(){for(const k in mats){const c=+k.split('_')[0];mats[k].color.setHex(painted&&PAINT[c]!=null?PAINT[c]:c);}
- const mm=mats[C.mat+'_0.55'];if(mm){mm.map=painted?uniTex():null;mm.opacity=painted?1:.55;mm.color.setHex(painted?0xffffff:C.mat);mm.needsUpdate=true;}render();}
+function applyPaint(){const s=SCHEMES[scheme][1],P=s?{[C.post]:s[0],[C.spacer]:s[0],[C.two]:s[1],[C.one]:s[2],[C.ply]:s[2]}:{};
+ for(const k in mats){const c=+k.split('_')[0];mats[k].color.setHex(P[c]!=null?P[c]:c);}
+ const mm=mats[C.mat+'_0.55'];if(mm){const u=s&&s[3]=='uni';mm.map=u?uniTex():null;mm.opacity=s?1:.55;mm.color.setHex(u?0xffffff:s?s[3]:C.mat);mm.needsUpdate=true;}render();}
 let shelfHead=false;   // regular twin shelf at the ladder end, or flipped to the stairs end
 {const b=document.createElement('button');b.textContent='Shelf at stairs end';b.setAttribute('aria-pressed','false');
  b.addEventListener('click',()=>{shelfHead=!shelfHead;b.setAttribute('aria-pressed',shelfHead);applyVis();});vEl.append(b);}
-{const b=document.createElement('button');b.textContent='Paint white and pink';b.setAttribute('aria-pressed','false');
- b.addEventListener('click',()=>{painted=!painted;b.setAttribute('aria-pressed',painted);applyVis();});vEl.append(b);}
+{const b=document.createElement('button');const lab=()=>b.textContent='Color: '+SCHEMES[scheme][0];lab();b.title='Tap to try the next color';
+ b.addEventListener('click',()=>{scheme=(scheme+1)%SCHEMES.length;lab();b.setAttribute('aria-pressed',scheme>0);applyVis();});vEl.append(b);}
 // build it step by step: each stage adds its pieces, the new ones glow orange
 let stage=0;
 const isBlk=m=>{const p=m.geometry.parameters;return m.parent===G.splint&&p&&p.height==15;};   // the 15 in blocks and the high rail bolts wait for the top bed
