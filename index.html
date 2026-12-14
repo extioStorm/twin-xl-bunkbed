@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 106</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 107</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -939,7 +939,22 @@ function setPile(mode,k){   // all: every board marked; cut: boards before card 
  const cur=new Set(mode=='cut'&&k>=0?CUTS[k].bs:[]),bef=new Set(mode=='cut'?CUTS.slice(0,Math.max(0,k)).flatMap(c=>c.bs):[]);
  pile.children.forEach(c=>{if(c.userData.stair!=null)c.visible=on[8]||!c.userData.stair;});BOARDS.forEach(b=>b.g.visible=on[8]||!b.stair);
  BOARDS.forEach((b,i)=>{const st=b.spare?0:mode=='all'?1:mode=='done'?2:cur.has(i)?1:bef.has(i)?2:0;
-  b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});render();}
+  b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});trays(-1,false,false);render();}
+// hardware trays: one per bolt length and screw type in a row in front of the bed; each step takes its fasteners and draws a faint gray line
+const TR=[],SHW=STEPS.map(s=>{const m=new Map(),seen=new Set();s.objs.forEach(f=>{const p=f.geometry&&f.geometry.parameters,n=HWN.get(f.material);if(!n||!p||p.radiusTop>=.5)return;const w=f.getWorldPosition(new THREE.Vector3()),k=n+w.toArray().map(v=>Math.round(v*10)).join();if(seen.has(k))return;seen.add(k);
+ const e=m.get(n)||{n:0,c:new THREE.Vector3()};e.n++;e.c.add(w);m.set(n,e);});m.forEach(e=>e.c.divideScalar(e.n));return m;});
+KEY.forEach(([c,t],i)=>{const x=(i-(KEY.length-1)/2)*17,g=new THREE.Group();g.position.set(x,0,-150);pile.add(g);
+ const tr=new THREE.Mesh(new THREE.BoxGeometry(12,1.2,12),new THREE.MeshLambertMaterial({color:c}));tr.position.y=.6;g.add(tr);
+ const cv=document.createElement('canvas');cv.width=256;cv.height=128;const ctx=cv.getContext&&cv.getContext('2d');let tex=null;
+ if(ctx){tex=new THREE.CanvasTexture(cv);const lb=new THREE.Mesh(new THREE.PlaneGeometry(16,8),new THREE.MeshBasicMaterial({map:tex,transparent:true}));lb.rotation.set(-Math.PI/2,0,Math.PI);lb.position.set(0,.05,-11);g.add(lb);}
+ TR.push({t,g,ctx,tex,shown:-1});});
+const stS=i=>STAGES[STEPS[i].si][1].includes(G.stair);
+function trays(k,draw,lines){const used=new Map(),tot=new Map();STEPS.forEach((s,i)=>{if(!on[8]&&stS(i))return;SHW[i].forEach((e,n)=>{tot.set(n,(tot.get(n)||0)+e.n);if(k>=0&&(i<k||(draw&&i==k)))used.set(n,(used.get(n)||0)+e.n);});});
+ TR.forEach(T=>{const tt=tot.get(T.t)||0,left=tt-(used.get(T.t)||0);T.g.visible=tt>0;if(!T.ctx||T.shown===left)return;T.shown=left;const c=T.ctx;c.clearRect(0,0,256,128);c.fillStyle='#2b2f36';c.textAlign='center';
+  c.font='bold 26px sans-serif';c.fillText(T.t.replace('structural screw','structural').replace('wood screw','wood screw'),128,44);c.font='bold 40px sans-serif';c.fillText(left+' left',128,98);T.tex.needsUpdate=true;});
+ if(draw&&lines&&k>=0)SHW[k].forEach((e,n)=>{const T=TR.find(x=>x.t==n);if(!T)return;const a=T.g.position.clone();a.y=1.5;const m=a.clone().lerp(e.c,.5);m.y=Math.max(a.y,e.c.y)+30;
+  arrowG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a,m,e.c),40,.3,6),grM));});}
+const grM=new THREE.MeshBasicMaterial({color:0x9e9e9e,transparent:true,opacity:.2,depthWrite:false});
 const arrowG=new THREE.Group();scene.add(arrowG);const arM=new THREE.MeshBasicMaterial({color:0x4fc3f7,transparent:true,opacity:.3,depthWrite:false});
 function pileStep(k,draw){   // build steps: pieces already used leave the floor; this step's floor piece glows and a line arcs from it to its spot on the bed
  while(arrowG.children.length)arrowG.remove(arrowG.children[0]);const segs=[];
@@ -947,7 +962,7 @@ function pileStep(k,draw){   // build steps: pieces already used leave the floor
   s.material.emissive.setHex(0x7a3d00);segs.push(s);const a=new THREE.Box3().setFromObject(s).getCenter(new THREE.Vector3()),b=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
   const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+35;const cv=new THREE.QuadraticBezierCurve3(a,m,b);arrowG.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.45,6),arM));
   const hd=new THREE.Mesh(new THREE.ConeGeometry(1.6,5,10),arM);hd.position.copy(cv.getPoint(.97));hd.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),cv.getTangent(.97));arrowG.add(hd);});
- render();}
+ trays(k,draw,true);render();}
 const tip=document.createElement('div');tip.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.95);color:#222;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)';view.append(tip);
 let pickM=null;const ray=new THREE.Raycaster(),pv=new THREE.Vector2();let pd=null;
 renderer.domElement.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY];});
