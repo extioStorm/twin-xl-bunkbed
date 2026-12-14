@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 89</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 90</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -748,6 +748,7 @@ const keyEl=document.createElement('div');keyEl.className='row';keyEl.style.cssT
 keyEl.innerHTML='<b>Hardware key:</b>'+KEY.map(([c,t])=>`<span style="display:inline-flex;align-items:center;gap:6px"><span class="dot" style="background:${hex(c)}"></span>${t}</span>`).join('')+'<small>Not drawn: 1-5/8 in and construction screws. Every bolt has a washer and nut.</small>';
 document.getElementById('parts').before(bRow);vEl.after(cap,shotImg,keyEl);
 const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.addEventListener('click',f);bRow.append(b);return b;};
+STEPS.forEach(s=>{if(/dowel/.test(s.nm||''))s.lbl=`${s.stg}. Drill for the 3/4 in dowel in the top end of the post below. Use a 3/4 in brad-point or spade bit. To find the center, draw two lines corner to corner across the end; where they cross is the center, 1-3/4 in from each side. Wrap tape around the bit 3-1/16 in up from where it starts cutting (on a spade bit, from the flat shoulders, not the point). Stand a speed square beside the bit to keep it straight up, and drill until the tape touches the wood. Tap the 6 in dowel in with a hammer so 3 in sticks up. Drill the bottom end of the piece that goes on top the same way before you set it on.`;});
 const WMAP={4:[0],5:[0,/^2x4, 90/],6:[0,/^1x4, 40/],7:[0,/^1x4, 90/],8:[0,/^1x4, 90/,2],9:[2],10:[3,/^1x4, 90/],11:[1,/^2x4, 72/],12:[1,s=>/^2x4, 72/.test(s.nm)&&s.bx.max.z<0],13:[1],14:[2],15:[2,/ladder end 2x6/],16:[2,/^2x6/],17:[3,/^4x4, 15/],18:[3,null,-1],19:[5],20:[4],21:[4,/^floor board/],22:[4,/^lower diagonal/],23:[4,/^unit 1$/],24:[4,/^unit 1$/],25:[4,/^unit 6$/],26:[4,/^unit 10$/],27:[4,/^upper diagonal/],28:[4,/^upper diagonal, back/],29:[4,/^2x4, 46/],30:[4,/^1x4, 22/]};
 function showStep(n){const [si,t,k]=WMAP[n],l=STEPS.map((s,i)=>[s,i]).filter(([s])=>s.si==si&&(!t||(t instanceof RegExp?t.test(s.nm||''):t(s))));const e=k<0?l[l.length-1]:l[k||0];if(!e)return;
  guideOpen(e[1]);}
@@ -779,7 +780,7 @@ function guideBuild(){if(gCards.length)return;let si=-1;
  STEPS.forEach((s,i)=>{if(s.si!==si){si=s.si;const st=STEPS.filter(x=>x.si==si),c=new Map();st.forEach(x=>{if(!x.nm)return;const k=(pid(x)?pid(x)+' · ':'')+x.nm;c.set(k,(c.get(k)||0)+1);});
   const hw=hwTxt(st.flatMap(x=>x.objs)),name=STAGES[si][0].replace(/ \(steps?[^)]*\)/,'');
   const d=document.createElement('div');d.className='gcard';d.dataset.i=i;
-  d.innerHTML=`<div class="k">Getting ready</div><h3>${name}</h3><ul><li><b>Lay these out side by side:</b> ${[...c].map(([k,n])=>(n>1?n+' × ':'')+k).join('; ')}.</li>`+(hw?`<li><b>Hardware:</b> ${hw}, each bolt with a washer and nut.</li>`:'')+`<li><b>Tools:</b> ${toolsFor(hw)}</li></ul>`;
+  d.innerHTML=`<div class="k">Getting ready</div><h3>${name}</h3><ul><li><b>Cut these now, then lay them out side by side:</b> ${[...c].map(([k,n])=>(n>1?n+' × ':'')+k).join('; ')}.</li>`+(st.some(x=>/diagonal|handrail/.test(x.nm||''))?`<li><b>Cut long:</b> the diagonals and the handrail. Leave them a few inches long and trim them in place when the steps say to.</li>`:'')+(hw?`<li><b>Hardware:</b> ${hw}, each bolt with a washer and nut.</li>`:'')+`<li><b>Tools:</b> ${toolsFor(hw)}</li></ul>`;
   guideEl.append(d);gCards.push(d);}
   const tx=s.lbl.slice(s.lbl.indexOf('. ')+2).replace(/against the ([^.]*)\./,(x,l)=>{const p=l.split(' and ');return 'against the '+(p.length>2?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:l)+'.';}).split(/(?<=\.)\s+(?=[A-Z0-9])/),d=document.createElement('div');d.className='gcard';d.dataset.i=i;
   d.innerHTML=`<div class="k">Step ${i+1} of ${STEPS.length}</div><ul>${tx.map(t=>'<li>'+t+'</li>').join('')}</ul>`;guideEl.append(d);gCards.push(d);});
