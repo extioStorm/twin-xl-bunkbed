@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 103</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 104</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -922,7 +922,7 @@ function setPile(mode,k){   // all: every board marked; cut: boards before card 
  const cur=new Set(mode=='cut'&&k>=0?CUTS[k].bs:[]),bef=new Set(mode=='cut'?CUTS.slice(0,Math.max(0,k)).flatMap(c=>c.bs):[]);
  BOARDS.forEach((b,i)=>{const st=b.spare?0:mode=='all'?1:mode=='done'?2:cur.has(i)?1:bef.has(i)?2:0;
   b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});render();}
-const arrowG=new THREE.Group();scene.add(arrowG);const arM=new THREE.MeshBasicMaterial({color:0xff6d00,transparent:true,opacity:.5,depthWrite:false});
+const arrowG=new THREE.Group();scene.add(arrowG);const arM=new THREE.MeshBasicMaterial({color:0x4fc3f7,transparent:true,opacity:.3,depthWrite:false});
 function pileStep(k,draw){   // build steps: pieces already used leave the floor; this step's floor piece glows and a line arcs from it to its spot on the bed
  while(arrowG.children.length)arrowG.remove(arrowG.children[0]);const segs=[];
  for(let j=0;j<=k&&j<STEPS.length;j++)STEPS[j].objs.forEach(o=>{const s=o.userData.pileSeg;if(!s)return;if(j<k){s.visible=false;return;}if(!draw)return;
