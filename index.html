@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 90</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 91</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -555,7 +555,7 @@ const UPR=k=>k==0||k==2||k==N;   // front frames with a handrail upright over th
 // 2. floor boards, the bottom of each triangle
 const fbm=[0,1,2,3].map(k=>f16(k*TW+.75)).concat(f16(N*TW+.75));
 tg(box(G.stair,UE+.75,3.5,1.5,ux((UE-.75)/2),1.75,Z0-.75,C.two),110,`Front floor board: mark a 52-1/2 in 2x4 for its bolts, 1-3/4 in up from one long edge, at ${fbm.join(', ')} in from its front end, and mark ${window.STAIRMARKS.heel} in for the lower diagonal's foot. Stand it on edge along the floor against the front of the top end frame, its back end flush with the frame's back face, and bolt it to the post at the last mark.`,'floor board, front');
-tg(box(G.stair,UE+.75,3.5,1.5,ux((UE-.75)/2),1.75,ZE+.75,C.two),111,`Back floor board: mark it the same way and bolt it to the back post. Sink the round head flush on the bed side with the 1 in spade bit.`,'floor board, back');
+tg(box(G.stair,UE+.75,3.5,1.5,ux((UE-.75)/2),1.75,ZE+.75,C.two),111,`Back floor board: mark it the same way and bolt it to the back post. Sink the round head flush on the bed side: before the 3/8 in hole, drill a 1 in spade bit 3/8 in deep (tape on the bit 3/8 in up from the flat shoulders), then drill the 3/8 in hole through the dent its point leaves.`,'floor board, back');
 // 3. lower diagonals, closing each triangle
 const ltx=`hook your tape on the long point of the foot, run it along the top edge and tick ${lm.join(', ')} in. Square across at each tick and mark the middle, 1-3/4 in from the edge. That's where each screw goes in`;
 tg(diag(Z0-1.5,lower),120,`Front lower diagonal: cut the foot level at 45 degrees with the speed square, then ${ltx}. Set the foot on the floor board with its long point on the ${window.STAIRMARKS.heel} in mark and two 3 in screws down into the board. Lay it across the top end post so the ${lm[3]} in mark sits on the post's 48-11/16 in mark, and trim the top end flush with the post's back face. Before you screw it, check the triangle: from the floor board's top front corner to the top front corner of the post should be 85 in. Nudge the top of the post until it is, then clamp the top end to the post. Its screw goes in later, through the handrail upright.`,'lower diagonal, front');
@@ -686,8 +686,8 @@ function nm(m,bx){const g=m.geometry,p=g.parameters||{};if(g.type==='CylinderGeo
  if(m.material===mat(C.ply))return `AdvanTech piece, ${fr(d[1])} × ${fr(d[2])} in`;
  const t={'0.75x3.5':'1x4','1.5x3.5':'2x4','3.5x3.5':'4x4','1.5x5.5':'2x6','1.5x1.5':'2x2'}[d[0]+'x'+d[1]];
  return t?`${t}, ${fr(d[2])} in`:`2x4 diagonal, about ${fr(Math.round(Math.hypot(d[1],d[2])))} in`;}
-const DRL=[[/bolt/,'For the bolts, drill a 3/8 in hole straight through with a long bit, square to the face (a speed square stood beside the bit helps), tap the head in until its square neck bites, then add the washer and nut. No countersink.'],
- [/wood screw/,'For the wood screws, drill a 1/8 in pilot hole and countersink it so the head sits flush.'],
+const DRL=[[/bolt/,'For the bolts, use a 3/8 in bit at least as long as the bolt; one 12 in installer or auger bit does every bolt hole here. Drill straight through both pieces, square to the face (a speed square stood beside the bit helps), with no depth mark, since the hole goes all the way. Tap the head in until its square neck bites, then add the washer and nut. No countersink.'],
+ [/wood screw/,'For the wood screws, drill a 1/8 in pilot hole 2 in deep (wrap tape on the bit 2 in from its tip), then countersink until the head sits flush.'],
  [/structural screw/,'Structural screws need no pilot hole except within 2 in of a board end, where a 1/8 in pilot stops a split. No countersink.']];
 const DSH={bolt:'Drill 3/8 in straight through, no countersink.','wood screw':'Pilot 1/8 in and countersink.','structural screw':'No pilot unless near a board end.'},dSeen=new Set();
 const drl=h=>DRL.filter(([r])=>r.test(h)).map(([r,t])=>{const k=r.source;if(dSeen.has(k))return ' '+DSH[k];dSeen.add(k);return ' '+t;}).join('');
@@ -748,7 +748,9 @@ const keyEl=document.createElement('div');keyEl.className='row';keyEl.style.cssT
 keyEl.innerHTML='<b>Hardware key:</b>'+KEY.map(([c,t])=>`<span style="display:inline-flex;align-items:center;gap:6px"><span class="dot" style="background:${hex(c)}"></span>${t}</span>`).join('')+'<small>Not drawn: 1-5/8 in and construction screws. Every bolt has a washer and nut.</small>';
 document.getElementById('parts').before(bRow);vEl.after(cap,shotImg,keyEl);
 const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.addEventListener('click',f);bRow.append(b);return b;};
-STEPS.forEach(s=>{if(/dowel/.test(s.nm||''))s.lbl=`${s.stg}. Drill for the 3/4 in dowel in the top end of the post below. Use a 3/4 in brad-point or spade bit. To find the center, draw two lines corner to corner across the end; where they cross is the center, 1-3/4 in from each side. Wrap tape around the bit 3-1/16 in up from where it starts cutting (on a spade bit, from the flat shoulders, not the point). Stand a speed square beside the bit to keep it straight up, and drill until the tape touches the wood. Tap the 6 in dowel in with a hammer so 3 in sticks up. Drill the bottom end of the piece that goes on top the same way before you set it on.`;});
+STEPS.forEach(s=>{if(!/dowel/.test(s.nm||''))return;const lo=Math.abs((s.bx.min.y+s.bx.max.y)/2-SPLIT)<1,dd=`Use a 3/4 in brad-point or spade bit. To find the center, draw two lines corner to corner across the end; where they cross is the center, 1-3/4 in from each side. Wrap tape around the bit 3-1/8 in up from where it starts cutting (on a spade bit, from the flat shoulders, not the point). Stand a speed square beside the bit to keep it straight, and drill until the tape touches the wood.`;
+ s.lbl=lo?`${s.stg}. Dowel holes: drill a 3/4 in hole, 3-1/8 in deep, in the center of the top of this bottom post, and the same in both ends of its spacer. ${dd} Glue a 6 in dowel into each end of the spacer so 3 in sticks out. The spacer's bottom dowel drops into this post next.`
+ :`${s.stg}. This dowel is already glued into the spacer's top. Drill the bottom of the top post the same way, 3/4 in and 3-1/8 in deep in the center, so it drops on later.`;});
 const WMAP={4:[0],5:[0,/^2x4, 90/],6:[0,/^1x4, 40/],7:[0,/^1x4, 90/],8:[0,/^1x4, 90/,2],9:[2],10:[3,/^1x4, 90/],11:[1,/^2x4, 72/],12:[1,s=>/^2x4, 72/.test(s.nm)&&s.bx.max.z<0],13:[1],14:[2],15:[2,/ladder end 2x6/],16:[2,/^2x6/],17:[3,/^4x4, 15/],18:[3,null,-1],19:[5],20:[4],21:[4,/^floor board/],22:[4,/^lower diagonal/],23:[4,/^unit 1$/],24:[4,/^unit 1$/],25:[4,/^unit 6$/],26:[4,/^unit 10$/],27:[4,/^upper diagonal/],28:[4,/^upper diagonal, back/],29:[4,/^2x4, 46/],30:[4,/^1x4, 22/]};
 function showStep(n){const [si,t,k]=WMAP[n],l=STEPS.map((s,i)=>[s,i]).filter(([s])=>s.si==si&&(!t||(t instanceof RegExp?t.test(s.nm||''):t(s))));const e=k<0?l[l.length-1]:l[k||0];if(!e)return;
  guideOpen(e[1]);}
