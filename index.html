@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 110</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 110">
+<title>Twin XL bunk bed, draft 111</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 111">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,154 +43,21 @@ ul{padding-left:20px;max-width:72ch}li{margin-bottom:6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 small{color:var(--mut);font-size:13px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack .grp td{padding-inline-start:0}.stack .grp td::before{display:none}}
+details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{border-bottom:1px solid var(--line)}details.sec>summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:800;font-size:20px;position:relative}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:600;color:var(--mut)}details.sec[open]>summary::after{content:"\2212"}details.sec>summary small{display:block;font-weight:400;font-size:14px;margin-top:2px}details.sec[open]{padding-bottom:20px}details.sec h2:first-child,details.sec>.facts:first-child{margin-top:4px}.start{margin:18px 0 14px;color:var(--mut)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 110</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 111</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
 <div class="row" id="parts"></div>
 <div class="row" id="views"></div>
 
-<div class="facts">
-<div><b>52.5 × 117.5 in</b><span>footprint with the stairs, which stick out about 13 in past one side</span></div>
-<div><b>72 in</b><span>height at the posts and rails</span></div>
-<div><b>22 and 24 in</b><span>bottom and top bed heights when unstacked</span></div>
-<div><b>30 in</b><span>headroom over the bottom mattress</span></div>
-</div>
-
-<div class="two">
-<section>
-<h2>What's in it, from your drawing</h2>
-<ul>
-<li><b>4x4 posts:</b> one at each corner.</li>
-<li><b>Transverse 2x4:</b> at each end of each bed, bolted to the inside of the posts. The load sits on it. The bottom one is 2.5 in off the floor.</li>
-<li><b>Inner 2x4:</b> on the inside of the posts along each long side, sitting on the transverse 2x4s.</li>
-<li><b>1x4 slats:</b> on top of the inner 2x4s, running across to the outside of the posts. Thirteen per bed with 2-7/8 in gaps, under the 3 in many foam mattresses ask for. Cut a 2-7/8 in long block off a 2x4 and use it as the spacer between slats, starting 1/4 in in from each end.</li>
-<li><b>Outer 1x4:</b> along each long side, sitting on top of the slat ends, outside the posts, so the slats are sandwiched between it and the 2x4. It rises 3.5 in above the slats to keep the mattress in.</li>
-</ul>
-</section>
-<section>
-<h2>Added for safety or stacking</h2>
-<ul>
-<li><b>Bottom half rail:</b> on the open side of the bottom bunk, a full-length 1x4 just under the mattress top and a second 1x4 from the headboard end about three quarters of the way along, 60.5 in long, topping out 5 in above the mattress and leaving about 26 in at the ladder end to climb in. A short 1x4 upright on the outside, bolted through all three side 1x4s, holds the upper board's open end. The model shows it on one side; put it on whichever side faces the room.</li>
-<li><b>Guardrail:</b> two 1x4s on the outside of the top posts on both long sides, held by three wood screws at each post, reaching 7.25 in above the top mattress with no gap over 3.5 in. Your drawing's top 1x4 sat below the mattress top.</li>
-<li><b>4x4 spacer:</b> a 26 in 4x4 between the bottom post (22 in) and the top post (24 in) at each corner. A 3/4 in hardwood dowel, 6 in long, sits half in each piece at every joint, so the pieces drop onto each other and center themselves. The end rails bolt across each joint too.</li>
-<li><b>Ladder end:</b> the splints moved to the outside of the posts at one end and became ladder rails, 72 in long, from the floor to the top of the posts. Four 2x4 rungs, 12 in apart, on the outside of the rails, with the flat end 2x6 at the top as the last step. A third rail, the center rail, runs down the middle from the floor to the top. The top and bottom rungs run full width; the middle two run only from the left rail to the center rail. Everywhere a rung crosses a rail it gets two 2-1/2 in structural screws from the rung into the rail, 1 in apart, plus glue. Nothing comes out the back, so the rail lies flat on the post, and the whole ladder end still comes off as one piece. Each rung crosses two or three rails, so it can't twist.</li>
-<li><b>Ladder end 2x6:</b> a 2x6 laid flat between the top posts at the ladder end, on the inner 2x4s, to close the hole between the ladder and the mattress. It's one 31.5 in piece, with the extra width out toward the ladder and a 3-1/2 in wide, 2 in deep notch in its outer edge around the center rail. It sits 3/4 in above the slats, outside the mattress. Two 3 in screws at each end hold it, and it's strong enough to step on.</li>
-<li><b>Way in:</b> like the store stair beds, the two ladder end boards sit inside the posts, level with the side guardrails, and run from the right post to the middle, so there's a 14.5 in opening on the left to climb through, too narrow to roll out of. Their open ends bolt through a 4x4 block, which sits on the ladder end 2x6, into the center rail. The center rail is bolted to all four rungs, so that end is strong enough to grab and pull on. A metal grab handle on the left top post gives a handhold beside the opening.</li>
-<li><b>Headboard end:</b> the same two rails at the other end, with no rungs and no center rail. The stairs stand against this end.</li>
-<li><b>Way in from the stairs:</b> built the same as the ladder end. Two end boards run from the right post to the middle, level with the side guardrails, leaving the same 14.5 in opening on the same side as the ladder's, right above the top step. Their open ends bolt through a 4x4 block with 3/8 × 5 bolts, and two 3 in screws come up through the 2x6 into the bottom of the block.</li>
-<li><b>Headboard end 2x6:</b> a plain 2x6 laid flat at the headboard end, 31.5 in long, between the posts and the end rails. It reaches out past the posts to about 1 in from the top step, so there's no gap between the bed and the stairs. The 4x4 block sits on it.</li>
-<li><b>Top bunk end boards:</b> two 1x4s inside the top 4x4 posts at each end, level with the side guardrails, so no gap is over 3.5 in. They run from the right post to the middle, leaving the way in. Both 4x4 blocks reach the post tops, so everything up top lines up.</li>
-<li><b>Regular twin shelf:</b> for a regular 75 in twin mattress, a lift-out box fills the extra 5 in at the ladder end. It's a headboard shelf, 38 in wide, 5 in deep and 15 in tall, all 1x4s. On the mattress side, two 1x4s come up to the mattress top so the mattress can't slide in. Above them, a shelf level with the mattress top is open toward the pillow, for a book, a light or a water bottle. The shelf board is hinged along its back edge, so it lifts up to a secret hiding spot underneath, about 36 in long, 3.5 in wide and 6 in deep, with its own bottom board so nothing drops through the slats. Four 1x4s on the back and a top board close the ladder end's way in, and a clip-on lamp fits on the top. It sits loose on the slats, so it lifts out and fits either end of either bunk. Tap <b>Regular twin shelf</b> to hide it and see the twin XL mattress.</li>
-<li><b>Handles:</b> the rails stop flush with the post tops at 72 in. A metal grab handle, about 12 in long, screws to the inside face of the left top post at each end, beside the opening, so a child has something to hold while climbing in.</li>
-<li><b>Spacers:</b> shown in red with the rails, since they get glued and bolted to them for good.</li>
-<li><b>Bolting:</b> each rail has two bolts into the bottom post, two into the spacer and two into the top post. The spacer bolts stay in, so each end comes off as one piece: undo the post bolts and lift.</li>
-</ul>
-</section>
-</div>
-
-<h2>Stairs at the headboard end</h2>
-<ul>
-<li><b>Stairs:</b> four steps climb across the headboard end and stick out about 13 in past one side, the same layout as before. The top step is 51.2 in up, right below the way in.</li>
-<li><b>How it goes together:</b> each side starts as a triangle: a 2x4 floor board on edge, the full-height top end frame against the bed, and a lower diagonal from the floor board up to the top end post. Then 9 identical short units stack up inside, layer by layer, each standing on the floor or on the step below, only under the treads. Behind the treads the shelf space stays open, and the units over it hang on the diagonals. A unit is two 12-1/16 in 2x4 posts with an 11 in rung across their tops, two 6 in structural screws through each post into the rung end. The top end frame keeps its 71.5 in posts, with rungs topped at 7.5 and 50.45 in.</li>
-<li><b>Diagonals:</b> your red lines. Two 2x4s run up each side, front and back, at almost exactly 45 degrees, so a speed square marks every cut. The lower one closes the triangle and the upper one goes on last, across the top unit of each column. Wherever a diagonal crosses a post, it gets one 6 in structural screw at a measured mark, in the middle of the rung between the two rung screws. A bolt can't go there, because its nut would land inside the rung's end where you can't reach it. The back upper one is cut off level with the top step, so nothing sticks up where you climb into the bed.</li>
-<li><b>Marks:</b> every unit post gets one mark, 10-5/16 in up from its bottom, the middle of its rung. On the lower diagonals, measure from the long point of the foot along the top edge: 11-5/16, 29-3/8, 47-7/16 and 65-1/2 in. On the upper diagonals, measure from the bottom corner of the low end along the bottom edge: 2-13/16, 20-7/8, 38-15/16 and 57 in, plus 75-1/16 in on the front one. Square across at each tick and mark the middle of the board, 1-3/4 in from the edge. The marks are 18-1/16 in apart, so if one comes out different, recheck it.</li>
-<li><b>Floor boards:</b> a 2x4 on edge along the floor on each side, front and back, from the low end to the top end frame. It bolts at 1.75 in to the top end frame and to each of the two units standing on the floor, and the lower diagonal's foot is cut level and sits on it, held with two 3 in screws. With the diagonal and the top end post, it makes a triangle, so the bottom of the stairs can't slide out.</li>
-<li><b>Steps:</b> one piece of 23/32 in AdvanTech subfloor per step, 18 in wide, laid flat on the rungs with no notches. The only exception is the top step, which gets a 1-1/2 × 3-1/2 in notch at each back corner so it drops straight down around the top end posts. The top two steps are 14.25 in long. The bottom two run back to the top end frame as the shelves, 51 and 38.25 in long, held up at the back by two units screwed to the top end frame. Each gets 3 screws into each rung. It won't splinter like plywood. Sand the cut edges and fill them with wood filler before painting, since the chips show there.</li>
-<li><b>Tie to the bed:</b> the back diagonals sit against the headboard end rails and bolt through them into the bed's posts with 3/8 × 7 bolts: 11 and 24.5 in on the right rail, and 47 in on the left rail. The 24.5 and 47 in bolts go 1-1/4 in off the post's center, toward the outside of the bed, to miss the dowels. On the back side, sink the floor board bolt heads flush with a 1 in spade bit and drive the structural screws flush, since that side goes against the bed.</li>
-<li><b>Handrail:</b> a 2x2 rail 32 in above the step edges that turns flat at 71.5 in. Under it, three 2x4 uprights stand at the bottom, middle and top frames, flat against the outside of the front diagonals, with five 2x2 spindles between each pair, about 2-1/4 in apart, so no gap is over 3.5 in. The front screws and bolts at those three frames go through the upright too, so each upright is held by the same fasteners as the units behind it. The two bolts there, at the floor on the low end and at 61.5 in on the top end frame, are 3/8 × 7. The tops of the uprights and spindles are cut at the handrail's angle, so the rail sits flat on them and gets two screws down into each. The uprights only hold the handrail; the frames, diagonals and floor boards carry the stairs.</li>
-<li><b>Top landing guard:</b> three 1x4s across the outside of the top end frame, at 56, 63 and 70 in, close the outer end of the top step.</li>
-<li><b>Under the stairs:</b> open space under the two long steps, which are the shelves. On the floor it runs about 35 in from the second unit to the back unit, and on the first shelf about 22 in, both about 12 in tall.</li>
-<li><b>Putting it together:</b> stand the top end frame against the bed, bolt a floor board to it on each side, and lay in the lower diagonals to make the two triangles. Check 85 in corner to corner. Then stack the units and steps from the floor up, screwing each unit to a diagonal where it crosses one. Then the upper diagonals, the tie to the bed, the handrail and the landing guard.</li>
-</ul>
-
-<h2>Moving it one bed at a time</h2>
-<table class="stack"><thead><tr><th>Piece</th><th>Length</th><th>Width</th><th>Height</th></tr></thead><tbody>
-<tr><td>Bottom bed</td><td class="n">90.5 in</td><td class="n">40 in</td><td class="n">22 in</td></tr>
-<tr><td>Top bed</td><td class="n">90.5 in</td><td class="n">40 in</td><td class="n">24 in</td></tr>
-<tr><td>Ladder end, with spacers</td><td class="n">72 in</td><td class="n">38.5 in</td><td class="n">6.5 in</td></tr>
-<tr><td>Headboard end, with spacers</td><td class="n">72 in</td><td class="n">38.5 in</td><td class="n">6.5 in</td></tr>
-</tbody></table>
-<p style="margin-top:12px">Sizes are with the splints and spacers off. On its side, each bed needs about 24 in of clear opening, so both fit a standard 32 in door, which clears about 30 in.</p>
-
-<h2>Cut list</h2>
-<p class="lead">Actual sizes used: 4x4 = 3.5 × 3.5, 2x4 = 1.5 × 3.5, 1x4 = 0.75 × 3.5. Lengths in inches.</p>
-<table class="stack" id="cuts"><thead><tr><th>Part</th><th>Board</th><th>Count</th><th>Length</th></tr></thead><tbody></tbody></table>
-<p style="margin-top:12px"><b>Rough buy list:</b> 4 × 8 ft 4x4, 25 × 8 ft 2x4 (13 of them for the stairs), 1 × 8 ft 2x6 for the two flat end boards, 31 × 8 ft 1x4, 7 × 8 ft 2x2, one 4 × 8 ft sheet of 23/32 in AdvanTech subfloor for the four steps and two shelves (ask the store to rip it into two 18 in strips, which also takes off the tongue-and-groove edge), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
-
-<h2>Hardware</h2>
-<ul>
-<li><b>3/8 × 5-1/2 in carriage bolts:</b> <span data-hw="a|3/8 × 5-1/2 bolt">47</span>, each with a 1-1/4 in fender washer and nut, including 3 spares for the stair holes when the stairs are off. Ladder and headboard rails 22, side 2x4s 16, ladder end block 1, stair floor boards 5.</li>
-<li><b>3/8 × 6-1/2 in carriage bolts:</b> <span data-hw="a|3/8 × 6-1/2 bolt">2</span>, for the ladder end boards through the block and center rail.</li>
-<li><b>3/8 × 7 in carriage bolts:</b> <span data-hw="a|3/8 × 7 bolt">5</span>: 3 where the back diagonals bolt through the headboard end rails, 1 for the front floor board at the low end and 1 for the front upper diagonal at the top end frame, both through a 2x4 upright.</li>
-<li><b>3/8 × 5 in carriage bolts:</b> <span data-hw="a|3/8 × 5 bolt">26</span>, with washers and nuts: 16 for the end 2x4s, 8 for the outer 1x4s into the posts and 2 for the headboard end boards.</li>
-<li><b>3/8 × 2 in carriage bolts:</b> <span data-hw="a|3/8 × 2 bolt">3</span>, with washers and nuts, for the half rail upright.</li>
-<li><b>2-1/2 in structural screws:</b> <span data-hw="a|2-1/2 in structural screw">20</span>, two wherever a ladder rung crosses a rail.</li>
-<li><b>6 in structural screws (GRK, FastenMaster or similar):</b> <span data-hw="a|6 in structural screw">60</span>: two at each stair rung end (44) and one wherever a diagonal crosses a post (16). Use rated structural screws, never deck screws: where the diagonals cross the posts, they carry the stairs' weight.</li>
-<li><b>3 in structural screws:</b> <span data-hw="a|3 in structural screw">26</span>: 8 for the top end boards' right ends, 8 for the two flat end 2x6s, 2 up through the 2x6 into the headboard block, and 8 for the two units behind the shelves into the top end frame.</li>
-<li><b>1-5/8 in screws:</b> <span data-hw="a|1-5/8 in screw">about 60</span>: about 30 for the steps and about 30 for the headboard shelf.</li>
-<li><b>Metal grab handles:</b> <span data-hw="a|grab handle">2</span>, about 12 in, with screws long enough to bite 1-1/2 in into the 4x4.</li>
-<li><b>Small hinges:</b> <span data-hw="a|small hinge">2</span> at 1-1/2 in, with their own screws, for the hinged shelf board.</li>
-<li><b>Construction screws:</b> <span data-hw="a|2-1/2 in construction screw">about 105</span> at 2-1/2 in for the handrail, spindles, landing guard and toeing the stacked units into the steps, and <span data-hw="a|3 in construction screw">4</span> at 3 in for the diagonal feet. Drill pilot holes near board ends.</li>
-<li><b>2 in wood screws:</b> <span data-hw="a|2 in wood screw">136</span>, in pilot holes: 104 for the slats, 24 for the guardrails and 8 for the half rail.</li>
-<li><b>Wood glue:</b> for the spacers and rungs on the rails.</li>
-</ul>
-
-<h2>Parts and cut list</h2>
-<p class="lead">Every piece of wood in the bed and stairs, taken from the model. <b>Cut ahead</b> pieces can be cut to length before you start. <b>Cut long</b> pieces get cut a few inches long and trimmed once you can hold them in place. <b>Mark in place</b> means the angle or notch is marked on the piece while it's held where it goes.</p>
-<table class="stack"><thead><tr><th>ID</th><th>Piece</th><th>Qty</th><th>Cut</th><th>Where it goes</th></tr></thead><tbody>
-<tr class="grp"><td colspan="5">Bed</td></tr>
-<tr><td>B1</td><td>4x4, 22 in, bottom post</td><td class="n">4</td><td>Cut ahead. 3/4 in dowel hole in the top end.</td><td>Bottom bed corners</td></tr>
-<tr><td>B2</td><td>4x4, 26 in, spacer</td><td class="n">4</td><td>Cut ahead. Dowel hole in both ends.</td><td>Between each bottom and top post</td></tr>
-<tr><td>B3</td><td>4x4, 24 in, top post</td><td class="n">4</td><td>Cut ahead. Dowel hole in the bottom end.</td><td>Top bed corners</td></tr>
-<tr><td>B4</td><td>4x4, 15 in, block</td><td class="n">2</td><td>Cut ahead, from two 4x4 offcuts.</td><td>On the flat 2x6 at each end of the top bed</td></tr>
-<tr><td>B5</td><td>3/4 in hardwood dowel, 6 in</td><td class="n">8</td><td>Cut ahead, from two 36 in rods.</td><td>Post joints, half in each piece</td></tr>
-<tr><td>B6</td><td>2x4, 38-1/2 in, end 2x4</td><td class="n">4</td><td>Cut ahead.</td><td>Across each end of each bed, inside the posts</td></tr>
-<tr><td>B7</td><td>2x4, 90-1/2 in, side 2x4</td><td class="n">4</td><td>Cut ahead.</td><td>Long sides of each bed, sitting on the end 2x4s</td></tr>
-<tr><td>B8</td><td>2x4, 72 in, end rail</td><td class="n">4</td><td>Cut ahead.</td><td>Outside of the posts at both ends, floor to top</td></tr>
-<tr><td>B9</td><td>2x4, 72 in, center rail</td><td class="n">1</td><td>Cut ahead.</td><td>Middle of the ladder end</td></tr>
-<tr><td>B10</td><td>2x4, 38-1/2 in, full rung</td><td class="n">2</td><td>Cut ahead.</td><td>Bottom and top ladder rungs</td></tr>
-<tr><td>B11</td><td>2x4, 21-1/2 in, short rung</td><td class="n">2</td><td>Cut ahead.</td><td>Middle ladder rungs, left rail to center rail</td></tr>
-<tr><td>B12</td><td>2x4, 2-7/8 in, slat spacer</td><td class="n">1</td><td>Cut ahead from an offcut.</td><td>A spacing tool, not part of the bed</td></tr>
-<tr><td>B13</td><td>2x6, 31-1/2 in, ladder end 2x6</td><td class="n">1</td><td>Length cut ahead. Notch 3-1/2 in wide and 2 in deep for the center rail, marked in place.</td><td>Top bed, flat at the ladder end</td></tr>
-<tr><td>B14</td><td>2x6, 31-1/2 in, headboard 2x6</td><td class="n">1</td><td>Cut ahead.</td><td>Top bed, flat at the stairs end</td></tr>
-<tr><td>B15</td><td>1x4, 40 in, slat</td><td class="n">26</td><td>Cut ahead, two per board.</td><td>13 per bed</td></tr>
-<tr><td>B16</td><td>1x4, 90-1/2 in, outer board</td><td class="n">4</td><td>Cut ahead.</td><td>Outside the posts, on the slat ends, both beds</td></tr>
-<tr><td>B17</td><td>1x4, 90-1/2 in, guardrail</td><td class="n">4</td><td>Cut ahead.</td><td>Top bed sides, two per side</td></tr>
-<tr><td>B18</td><td>1x4, 90-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, lower board</td></tr>
-<tr><td>B19</td><td>1x4, 60-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, upper board from the headboard end</td></tr>
-<tr><td>B20</td><td>1x4, 13 in, half rail upright</td><td class="n">1</td><td>Cut ahead.</td><td>Outside the half rail at the open end of B19</td></tr>
-<tr><td>B21</td><td>1x4, 20-1/2 in, top end board</td><td class="n">4</td><td>Cut ahead.</td><td>Top bunk ends, right post to the middle</td></tr>
-<tr class="grp"><td colspan="5">Regular twin shelf</td></tr>
-<tr><td>H1</td><td>1x4, 38 in</td><td class="n">7</td><td>Cut ahead.</td><td>Front, back and side boards of the shelf box</td></tr>
-<tr><td>H2</td><td>1x4, 36-1/2 in</td><td class="n">2</td><td>Cut long, trim to fit between the ends.</td><td>Hinged shelf board and the hiding spot's bottom</td></tr>
-<tr><td>H3</td><td>1x4, 14 in</td><td class="n">2</td><td>Cut ahead.</td><td>Box ends</td></tr>
-<tr class="grp"><td colspan="5">Stairs</td></tr>
-<tr><td>S1</td><td>2x4, 71-1/2 in, top frame post</td><td class="n">2</td><td>Cut ahead. Mark at 1-3/4 and 48-11/16 in from the bottom, and the front one at 61-1/2 in too.</td><td>Top end frame, against the bed</td></tr>
-<tr><td>S2</td><td>2x4, 11 in, rung</td><td class="n">11</td><td>Cut ahead.</td><td>Two in the top end frame, one across the top of each unit</td></tr>
-<tr><td>S3</td><td>2x4, 12-1/16 in, unit post</td><td class="n">18</td><td>Cut ahead. Mark 10-5/16 in up from the bottom.</td><td>Two per unit, 9 units</td></tr>
-<tr><td>S4</td><td>2x4, about 68 in, lower diagonal</td><td class="n">2</td><td>Cut long. Cut the foot level at 45 degrees, mark from its long point, trim the top end in place.</td><td>Front and back, from the floor board to the top end post</td></tr>
-<tr><td>S5</td><td>2x4, about 78 in, front upper diagonal</td><td class="n">1</td><td>Cut long. Cut the low end plumb, mark from its bottom corner, trim the top in place.</td><td>Front, across the top unit of each column</td></tr>
-<tr><td>S6</td><td>2x4, about 62 in, back upper diagonal</td><td class="n">1</td><td>Cut long. Same marks as S5. Top end cut level with the top step. A 5-9/16 in 2x4 offcut block, square to both diagonals, ties its top end to the lower diagonal.</td><td>Back, against the bed</td></tr>
-<tr><td>S7</td><td>2x4, 52-1/2 in, floor board</td><td class="n">2</td><td>Cut ahead. Mark at 3/4, 13-1/2, 26-1/4, 39 and 51-3/4 in from the front end.</td><td>On edge along the floor, front and back</td></tr>
-<tr><td>S8</td><td>2x4, 46-1/2, 50-1/8 and 25-1/2 in, handrail uprights</td><td class="n">3</td><td>Cut long. Top angle marked in place.</td><td>Front, at the bottom, middle and top end</td></tr>
-<tr><td>S9</td><td>AdvanTech, 18 × 51 in, step 1 and lower shelf</td><td class="n">1</td><td>Cut ahead. No notches.</td><td>Bottom step, running back as a shelf</td></tr>
-<tr><td>S10</td><td>AdvanTech, 18 × 38-1/4 in, step 2 and upper shelf</td><td class="n">1</td><td>Cut ahead. No notches.</td><td>Second step, running back as a shelf</td></tr>
-<tr><td>S11</td><td>AdvanTech, 18 × 14-1/4 in, steps 3 and 4</td><td class="n">2</td><td>Cut ahead. Step 4 gets a 1-1/2 × 3-1/2 in notch at each back corner.</td><td>Top two steps</td></tr>
-<tr><td>S12</td><td>2x2 spindles: 5 at 48-3/4 in, then 44-5/8, 40-7/8, 37-1/8, 33-3/8 and 29-5/8 in</td><td class="n">10</td><td>Cut long. Top angle marked in place.</td><td>Between the handrail uprights</td></tr>
-<tr><td>S13</td><td>2x2, about 39 in, sloped handrail</td><td class="n">1</td><td>Cut long, mark in place.</td><td>Along the stairs, 32 in above the step edges</td></tr>
-<tr><td>S14</td><td>2x2, about 27 in, flat handrail</td><td class="n">1</td><td>Cut long, mark in place.</td><td>Flat run at 71-1/2 in to the top frame</td></tr>
-<tr><td>S15</td><td>1x4, 22-1/2 in, landing guard</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the top end frame at 56, 63 and 70 in</td></tr>
-</tbody></table>
-<p><b>Checked against the model:</b> the boards on the shopping lists cover every cut above, with some to spare. The bed needs 28 of the 30 1x4s, the stairs 12 of the 14 2x4s and 6 of the 7 2x2s. The 4x4s are tight, with 2-1/2 to 6-1/2 in left on each, so trim only enough to square the ends.</p>
-<p><b>Bolt lengths:</b> each bolt is about 1/2 in longer than the wood it goes through, so only the washer, the nut and a thread or two show. Don't swap in longer ones, since the extra thread sticks out where people sleep.</p>
-<p><b>Not settled yet:</b> the diagonals, handrails, upright tops and spindle tops are only known to about an inch until they're held in place, which is why they're cut long. The marks on them are exact, so measure those carefully.</p>
-
+<p class="start">New here? Tap <b>Guided build</b> under the model. It walks you through cutting and building, one step at a time. Everything else is folded up below.</p>
+<details class="sec"><summary>What to buy<small>Shopping lists for the bed and stairs, hardware and paint</small></summary>
 <h2>Shopping list: the bed</h2>
 <p class="lead">Everything but the stairs. Every bolt gets a nut and an oversized 3/8 × 1-1/4 in fender washer on the nut end. The carriage bolt head needs none, since its square neck has to bite into the wood. Bed and stairs together take <span data-nuts>83</span> nuts and <span data-nuts>83</span> fender washers.</p>
 <p><b>Estimated cost: about $500</b> (about $270 lumber, $120 bolts with nuts and washers, $55 screws, $55 handles, hinges, dowels, glue and sanding discs). <small>These are estimates from Lowe's and Home Depot listings in fall 2026, not quotes. Prices in your store will differ.</small></p>
@@ -243,6 +110,24 @@ small{color:var(--mut);font-size:13px}
 <tr><td>1 in spade bit</td><td class="n">1</td><td>Sinking the bolt heads flush on the bed side.</td></tr>
 </tbody></table>
 
+<h2>Hardware</h2>
+<ul>
+<li><b>3/8 × 5-1/2 in carriage bolts:</b> <span data-hw="a|3/8 × 5-1/2 bolt">47</span>, each with a 1-1/4 in fender washer and nut, including 3 spares for the stair holes when the stairs are off. Ladder and headboard rails 22, side 2x4s 16, ladder end block 1, stair floor boards 5.</li>
+<li><b>3/8 × 6-1/2 in carriage bolts:</b> <span data-hw="a|3/8 × 6-1/2 bolt">2</span>, for the ladder end boards through the block and center rail.</li>
+<li><b>3/8 × 7 in carriage bolts:</b> <span data-hw="a|3/8 × 7 bolt">5</span>: 3 where the back diagonals bolt through the headboard end rails, 1 for the front floor board at the low end and 1 for the front upper diagonal at the top end frame, both through a 2x4 upright.</li>
+<li><b>3/8 × 5 in carriage bolts:</b> <span data-hw="a|3/8 × 5 bolt">26</span>, with washers and nuts: 16 for the end 2x4s, 8 for the outer 1x4s into the posts and 2 for the headboard end boards.</li>
+<li><b>3/8 × 2 in carriage bolts:</b> <span data-hw="a|3/8 × 2 bolt">3</span>, with washers and nuts, for the half rail upright.</li>
+<li><b>2-1/2 in structural screws:</b> <span data-hw="a|2-1/2 in structural screw">20</span>, two wherever a ladder rung crosses a rail.</li>
+<li><b>6 in structural screws (GRK, FastenMaster or similar):</b> <span data-hw="a|6 in structural screw">60</span>: two at each stair rung end (44) and one wherever a diagonal crosses a post (16). Use rated structural screws, never deck screws: where the diagonals cross the posts, they carry the stairs' weight.</li>
+<li><b>3 in structural screws:</b> <span data-hw="a|3 in structural screw">26</span>: 8 for the top end boards' right ends, 8 for the two flat end 2x6s, 2 up through the 2x6 into the headboard block, and 8 for the two units behind the shelves into the top end frame.</li>
+<li><b>1-5/8 in screws:</b> <span data-hw="a|1-5/8 in screw">about 60</span>: about 30 for the steps and about 30 for the headboard shelf.</li>
+<li><b>Metal grab handles:</b> <span data-hw="a|grab handle">2</span>, about 12 in, with screws long enough to bite 1-1/2 in into the 4x4.</li>
+<li><b>Small hinges:</b> <span data-hw="a|small hinge">2</span> at 1-1/2 in, with their own screws, for the hinged shelf board.</li>
+<li><b>Construction screws:</b> <span data-hw="a|2-1/2 in construction screw">about 105</span> at 2-1/2 in for the handrail, spindles, landing guard and toeing the stacked units into the steps, and <span data-hw="a|3 in construction screw">4</span> at 3 in for the diagonal feet. Drill pilot holes near board ends.</li>
+<li><b>2 in wood screws:</b> <span data-hw="a|2 in wood screw">136</span>, in pilot holes: 104 for the slats, 24 for the guardrails and 8 for the half rail.</li>
+<li><b>Wood glue:</b> for the spacers and rungs on the rails.</li>
+</ul>
+
 <h2>Paint</h2>
 <p class="lead">The whole bed and stairs come to about 350 sq ft of wood that shows, counting all four faces of every board and leaving out the faces pressed against each other.</p>
 <p><b>Estimated cost: about $105.</b></p>
@@ -256,6 +141,91 @@ small{color:var(--mut);font-size:13px}
 <p><b>Staining instead of painting:</b> pine soaks up stain unevenly and turns blotchy, so wipe on a pre-stain wood conditioner first, then use a gel stain, which sits on top and stays even. Finish with two coats of water-based polyurethane in satin. Skip the primer and enamel. Rough estimate for the whole bed and stairs: 2 quarts of conditioner, 2 quarts of gel stain and about 1-1/2 gallons of polyurethane, about $150 to $180. <small>An estimate, not a quote. Try it on an offcut first, since stain on pine always comes out a bit different from the can.</small></p>
 <p><b>Estimated total:</b> bed about $500, stairs about $290, together about $790, or about $895 with paint. Tools you don't already own are extra. <small>All prices on this page are rough estimates, not quotes.</small></p>
 
+</details>
+<details class="sec"><summary>Parts and cuts<small>Every piece, its label and how to cut it</small></summary>
+<h2>Parts and cut list</h2>
+<p class="lead">Every piece of wood in the bed and stairs, taken from the model. <b>Cut ahead</b> pieces can be cut to length before you start. <b>Cut long</b> pieces get cut a few inches long and trimmed once you can hold them in place. <b>Mark in place</b> means the angle or notch is marked on the piece while it's held where it goes.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Piece</th><th>Qty</th><th>Cut</th><th>Where it goes</th></tr></thead><tbody>
+<tr class="grp"><td colspan="5">Bed</td></tr>
+<tr><td>B1</td><td>4x4, 22 in, bottom post</td><td class="n">4</td><td>Cut ahead. 3/4 in dowel hole in the top end.</td><td>Bottom bed corners</td></tr>
+<tr><td>B2</td><td>4x4, 26 in, spacer</td><td class="n">4</td><td>Cut ahead. Dowel hole in both ends.</td><td>Between each bottom and top post</td></tr>
+<tr><td>B3</td><td>4x4, 24 in, top post</td><td class="n">4</td><td>Cut ahead. Dowel hole in the bottom end.</td><td>Top bed corners</td></tr>
+<tr><td>B4</td><td>4x4, 15 in, block</td><td class="n">2</td><td>Cut ahead, from two 4x4 offcuts.</td><td>On the flat 2x6 at each end of the top bed</td></tr>
+<tr><td>B5</td><td>3/4 in hardwood dowel, 6 in</td><td class="n">8</td><td>Cut ahead, from two 36 in rods.</td><td>Post joints, half in each piece</td></tr>
+<tr><td>B6</td><td>2x4, 38-1/2 in, end 2x4</td><td class="n">4</td><td>Cut ahead.</td><td>Across each end of each bed, inside the posts</td></tr>
+<tr><td>B7</td><td>2x4, 90-1/2 in, side 2x4</td><td class="n">4</td><td>Cut ahead.</td><td>Long sides of each bed, sitting on the end 2x4s</td></tr>
+<tr><td>B8</td><td>2x4, 72 in, end rail</td><td class="n">4</td><td>Cut ahead.</td><td>Outside of the posts at both ends, floor to top</td></tr>
+<tr><td>B9</td><td>2x4, 72 in, center rail</td><td class="n">1</td><td>Cut ahead.</td><td>Middle of the ladder end</td></tr>
+<tr><td>B10</td><td>2x4, 38-1/2 in, full rung</td><td class="n">2</td><td>Cut ahead.</td><td>Bottom and top ladder rungs</td></tr>
+<tr><td>B11</td><td>2x4, 21-1/2 in, short rung</td><td class="n">2</td><td>Cut ahead.</td><td>Middle ladder rungs, left rail to center rail</td></tr>
+<tr><td>B12</td><td>2x4, 2-7/8 in, slat spacer</td><td class="n">1</td><td>Cut ahead from an offcut.</td><td>A spacing tool, not part of the bed</td></tr>
+<tr><td>B13</td><td>2x6, 31-1/2 in, ladder end 2x6</td><td class="n">1</td><td>Length cut ahead. Notch 3-1/2 in wide and 2 in deep for the center rail, marked in place.</td><td>Top bed, flat at the ladder end</td></tr>
+<tr><td>B14</td><td>2x6, 31-1/2 in, headboard 2x6</td><td class="n">1</td><td>Cut ahead.</td><td>Top bed, flat at the stairs end</td></tr>
+<tr><td>B15</td><td>1x4, 40 in, slat</td><td class="n">26</td><td>Cut ahead, two per board.</td><td>13 per bed</td></tr>
+<tr><td>B16</td><td>1x4, 90-1/2 in, outer board</td><td class="n">4</td><td>Cut ahead.</td><td>Outside the posts, on the slat ends, both beds</td></tr>
+<tr><td>B17</td><td>1x4, 90-1/2 in, guardrail</td><td class="n">4</td><td>Cut ahead.</td><td>Top bed sides, two per side</td></tr>
+<tr><td>B18</td><td>1x4, 90-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, lower board</td></tr>
+<tr><td>B19</td><td>1x4, 60-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, upper board from the headboard end</td></tr>
+<tr><td>B20</td><td>1x4, 13 in, half rail upright</td><td class="n">1</td><td>Cut ahead.</td><td>Outside the half rail at the open end of B19</td></tr>
+<tr><td>B21</td><td>1x4, 20-1/2 in, top end board</td><td class="n">4</td><td>Cut ahead.</td><td>Top bunk ends, right post to the middle</td></tr>
+<tr class="grp"><td colspan="5">Regular twin shelf</td></tr>
+<tr><td>H1</td><td>1x4, 38 in</td><td class="n">7</td><td>Cut ahead.</td><td>Front, back and side boards of the shelf box</td></tr>
+<tr><td>H2</td><td>1x4, 36-1/2 in</td><td class="n">2</td><td>Cut long, trim to fit between the ends.</td><td>Hinged shelf board and the hiding spot's bottom</td></tr>
+<tr><td>H3</td><td>1x4, 14 in</td><td class="n">2</td><td>Cut ahead.</td><td>Box ends</td></tr>
+<tr class="grp"><td colspan="5">Stairs</td></tr>
+<tr><td>S1</td><td>2x4, 71-1/2 in, top frame post</td><td class="n">2</td><td>Cut ahead. Mark at 1-3/4 and 48-11/16 in from the bottom, and the front one at 61-1/2 in too.</td><td>Top end frame, against the bed</td></tr>
+<tr><td>S2</td><td>2x4, 11 in, rung</td><td class="n">11</td><td>Cut ahead.</td><td>Two in the top end frame, one across the top of each unit</td></tr>
+<tr><td>S3</td><td>2x4, 12-1/16 in, unit post</td><td class="n">18</td><td>Cut ahead. Mark 10-5/16 in up from the bottom.</td><td>Two per unit, 9 units</td></tr>
+<tr><td>S4</td><td>2x4, about 68 in, lower diagonal</td><td class="n">2</td><td>Cut long. Cut the foot level at 45 degrees, mark from its long point, trim the top end in place.</td><td>Front and back, from the floor board to the top end post</td></tr>
+<tr><td>S5</td><td>2x4, about 78 in, front upper diagonal</td><td class="n">1</td><td>Cut long. Cut the low end plumb, mark from its bottom corner, trim the top in place.</td><td>Front, across the top unit of each column</td></tr>
+<tr><td>S6</td><td>2x4, about 62 in, back upper diagonal</td><td class="n">1</td><td>Cut long. Same marks as S5. Top end cut level with the top step. A 5-9/16 in 2x4 offcut block, square to both diagonals, ties its top end to the lower diagonal.</td><td>Back, against the bed</td></tr>
+<tr><td>S7</td><td>2x4, 52-1/2 in, floor board</td><td class="n">2</td><td>Cut ahead. Mark at 3/4, 13-1/2, 26-1/4, 39 and 51-3/4 in from the front end.</td><td>On edge along the floor, front and back</td></tr>
+<tr><td>S8</td><td>2x4, 46-1/2, 50-1/8 and 25-1/2 in, handrail uprights</td><td class="n">3</td><td>Cut long. Top angle marked in place.</td><td>Front, at the bottom, middle and top end</td></tr>
+<tr><td>S9</td><td>AdvanTech, 18 × 51 in, step 1 and lower shelf</td><td class="n">1</td><td>Cut ahead. No notches.</td><td>Bottom step, running back as a shelf</td></tr>
+<tr><td>S10</td><td>AdvanTech, 18 × 38-1/4 in, step 2 and upper shelf</td><td class="n">1</td><td>Cut ahead. No notches.</td><td>Second step, running back as a shelf</td></tr>
+<tr><td>S11</td><td>AdvanTech, 18 × 14-1/4 in, steps 3 and 4</td><td class="n">2</td><td>Cut ahead. Step 4 gets a 1-1/2 × 3-1/2 in notch at each back corner.</td><td>Top two steps</td></tr>
+<tr><td>S12</td><td>2x2 spindles: 5 at 48-3/4 in, then 44-5/8, 40-7/8, 37-1/8, 33-3/8 and 29-5/8 in</td><td class="n">10</td><td>Cut long. Top angle marked in place.</td><td>Between the handrail uprights</td></tr>
+<tr><td>S13</td><td>2x2, about 39 in, sloped handrail</td><td class="n">1</td><td>Cut long, mark in place.</td><td>Along the stairs, 32 in above the step edges</td></tr>
+<tr><td>S14</td><td>2x2, about 27 in, flat handrail</td><td class="n">1</td><td>Cut long, mark in place.</td><td>Flat run at 71-1/2 in to the top frame</td></tr>
+<tr><td>S15</td><td>1x4, 22-1/2 in, landing guard</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the top end frame at 56, 63 and 70 in</td></tr>
+</tbody></table>
+<p><b>Checked against the model:</b> the boards on the shopping lists cover every cut above, with some to spare. The bed needs 28 of the 30 1x4s, the stairs 12 of the 14 2x4s and 6 of the 7 2x2s. The 4x4s are tight, with 2-1/2 to 6-1/2 in left on each, so trim only enough to square the ends.</p>
+<p><b>Bolt lengths:</b> each bolt is about 1/2 in longer than the wood it goes through, so only the washer, the nut and a thread or two show. Don't swap in longer ones, since the extra thread sticks out where people sleep.</p>
+<p><b>Not settled yet:</b> the diagonals, handrails, upright tops and spindle tops are only known to about an inch until they're held in place, which is why they're cut long. The marks on them are exact, so measure those carefully.</p>
+
+<h2>Cut list</h2>
+<p class="lead">Actual sizes used: 4x4 = 3.5 × 3.5, 2x4 = 1.5 × 3.5, 1x4 = 0.75 × 3.5. Lengths in inches.</p>
+<table class="stack" id="cuts"><thead><tr><th>Part</th><th>Board</th><th>Count</th><th>Length</th></tr></thead><tbody></tbody></table>
+<p style="margin-top:12px"><b>Rough buy list:</b> 4 × 8 ft 4x4, 25 × 8 ft 2x4 (13 of them for the stairs), 1 × 8 ft 2x6 for the two flat end boards, 31 × 8 ft 1x4, 7 × 8 ft 2x2, one 4 × 8 ft sheet of 23/32 in AdvanTech subfloor for the four steps and two shelves (ask the store to rip it into two 18 in strips, which also takes off the tongue-and-groove edge), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
+
+</details>
+<details class="sec"><summary>Where every bolt and screw goes<small>Each joint, its fastener and where it sits</small></summary>
+<h2>Where every bolt and screw goes</h2>
+<p class="lead">Tap <b>Bolts and screws</b> above the model to see them, and zoom in on a post. The posts turn see-through so you can see each bolt pass through, with its head on one side and its washer and nut on the other. Heights are from the floor.</p>
+<table class="stack"><thead><tr><th>Joint</th><th>Fastener</th><th>Count</th><th>Where</th></tr></thead><tbody>
+<tr><td>End 2x4 to post</td><td>3/8 × 5 bolt</td><td class="n">16</td><td>2 per joint. Bottom bed: 3.5 and 5 in. Top bed: side by side at 50.25 in, 1-1/4 in each side of the post's middle, to miss the dowel. Round head inside, on the end 2x4. The nuts end up under the rails, so sink them: drill a 1-1/4 in spade bit 1/2 in deep first, so the washer, nut and bolt end all sit below the surface.</td></tr>
+<tr><td>Side 2x4 to post</td><td>3/8 × 5-1/2 bolt</td><td class="n">16</td><td>2 per joint: 7 and 8.5 in, and 53 and 54.5 in. Round head on the outside of the post, nut inside, hidden under the slats.</td></tr>
+<tr><td>Rail to post and spacer</td><td>3/8 × 5-1/2 bolt</td><td class="n">25</td><td>Round head inside, toward the mattress; nut on the rail's outside face. 6 per rail: 14 and 17 in (bottom post), 28 and 41 in (spacer), 56 and 65.25 in (top post). On the headboard end, the right rail's bolts move to 11, 17, 24.5, 41, 56 and 65.25 in to miss the stair diagonals, and the left rail gets one more at 47 in. The ones at 11, 24.5 and 47 in are 3/8 × 7, so they also go through the back diagonals. The ones at 24.5 and 47 in sit 1-1/4 in off the post's center, toward the outside of the bed, so they miss the dowels.</td></tr>
+<tr><td>Outer 1x4 to post</td><td>3/8 × 5 bolt</td><td class="n">8</td><td>1 per post, at 12 and 58 in. Round head on the 1x4.</td></tr>
+<tr><td>Guardrail to post</td><td>2 in screw</td><td class="n">24</td><td>3 per post on each board, stacked about 1 in apart around 62.75 and 69.75 in, in pilot holes.</td></tr>
+<tr><td>Slats to side 2x4</td><td>2 in screw</td><td class="n">104</td><td>2 at each end of every slat.</td></tr>
+<tr><td>Rungs to rails</td><td>2-1/2 in structural screw</td><td class="n">20</td><td>2 wherever a rung crosses a rail, 1 in apart, driven from the rung side. The top and bottom rungs (11 and 47 in) cross all three rails; the middle ones (23 and 35 in) cross the left and center rails.</td></tr>
+<tr><td>Top end boards to posts</td><td>3 in screw</td><td class="n">8</td><td>2 into the right post for each board, 1 in above and below the board's middle, so they stay clear of the guardrail screws.</td></tr>
+<tr><td>Headboard end boards to block</td><td>3/8 × 5 bolt</td><td class="n">2</td><td>Round head on the board, inside the bed. 1 at 62.75 and 1 at 69.75 in, in the block's middle, through the board and the block.</td></tr>
+<tr><td>Headboard block to 2x6</td><td>3 in structural screw</td><td class="n">2</td><td>Up through the 2x6 into the bottom of the block.</td></tr>
+
+<tr><td>Stair diagonals to posts</td><td>6 in structural screw</td><td class="n">16</td><td>One wherever a diagonal crosses a post, at the diagonal's mark, which lands 10-5/16 in up the unit post (48-11/16 in on the top end post), between the two rung screws. At the bottom, middle and top end on the front, it also goes through the 2x4 upright. On the back side, drive them flush.</td></tr>
+<tr><td>Front upper diagonal to top end post</td><td>3/8 × 7 bolt</td><td class="n">1</td><td>At 61.5 in, through the upright, the diagonal and the post.</td></tr>
+<tr><td>Stair floor boards to posts</td><td>3/8 × 5-1/2 and 7 bolts</td><td class="n">6</td><td>At 1.75 in, through the floor board and the post of the top end frame and the two floor units. The front one at the low end is 3/8 × 7 and also goes through the 2x4 upright.</td></tr>
+<tr><td>Stair rungs to posts</td><td>6 in structural screw</td><td class="n">44</td><td>2 per rung end, through the post into the rung, driven flush so the diagonals lie flat.</td></tr>
+<tr><td>Back units to top end frame</td><td>3 in structural screw</td><td class="n">8</td><td>2 per post, through the unit post into the top end post.</td></tr>
+<tr><td>Ladder end boards to block and center rail</td><td>3/8 × 6-1/2 bolt</td><td class="n">2</td><td>Round head on the board, inside the bed. 1 at 62.75 and 1 at 69.75 in, in the block's middle, through the board, the 4x4 block and the center rail.</td></tr>
+<tr><td>4x4 block to center rail</td><td>3/8 × 5-1/2 bolt</td><td class="n">1</td><td>At 66.25 in, between the two boards.</td></tr>
+<tr><td>Half rail boards to posts</td><td>2 in screw</td><td class="n">8</td><td>Long board: 3 into each end post around 16 in. Short board: 2 into the headboard end post at 20.5 and 21.5 in, below the 22 in joint. All 3/4 in toward the middle of the bed from the post's center, to miss the bolts and dowel hole.</td></tr>
+<tr><td>Half rail upright</td><td>3/8 × 2 bolt</td><td class="n">3</td><td>At 12, 16 and 21.5 in, through the upright and each 1x4, with the round head on the mattress side.</td></tr>
+</tbody></table>
+</details>
+<details class="sec"><summary>All the steps as a list<small>The same build as the guide, written out</small></summary>
 <h2>Build it step by step</h2>
 <p>The bottom bed, the top bed, both ends and the stair units are each built on their own on the floor. The stairs start as two triangles against the top end frame, and the units and steps stack up inside them, and the 2x6s, blocks and end boards against the stacked bed. Each step's Show in 3D button opens the model at that step, and the model's caption gives the hole size and whether to countersink.</p>
 <p class="lead">Heights in the bolt map below are from the floor with the bed stacked. When you drill a top post on its own, take 48 in off, since it sits on 22 in of post and 26 in of spacer.</p>
@@ -313,30 +283,69 @@ small{color:var(--mut);font-size:13px}
 <li>Tighten every bolt, then push hard on the top bed and the handrail to check for wobble. Tighten again after the first week.</li>
 </ol>
 
-<h2>Where every bolt and screw goes</h2>
-<p class="lead">Tap <b>Bolts and screws</b> above the model to see them, and zoom in on a post. The posts turn see-through so you can see each bolt pass through, with its head on one side and its washer and nut on the other. Heights are from the floor.</p>
-<table class="stack"><thead><tr><th>Joint</th><th>Fastener</th><th>Count</th><th>Where</th></tr></thead><tbody>
-<tr><td>End 2x4 to post</td><td>3/8 × 5 bolt</td><td class="n">16</td><td>2 per joint. Bottom bed: 3.5 and 5 in. Top bed: side by side at 50.25 in, 1-1/4 in each side of the post's middle, to miss the dowel. Round head inside, on the end 2x4. The nuts end up under the rails, so sink them: drill a 1-1/4 in spade bit 1/2 in deep first, so the washer, nut and bolt end all sit below the surface.</td></tr>
-<tr><td>Side 2x4 to post</td><td>3/8 × 5-1/2 bolt</td><td class="n">16</td><td>2 per joint: 7 and 8.5 in, and 53 and 54.5 in. Round head on the outside of the post, nut inside, hidden under the slats.</td></tr>
-<tr><td>Rail to post and spacer</td><td>3/8 × 5-1/2 bolt</td><td class="n">25</td><td>Round head inside, toward the mattress; nut on the rail's outside face. 6 per rail: 14 and 17 in (bottom post), 28 and 41 in (spacer), 56 and 65.25 in (top post). On the headboard end, the right rail's bolts move to 11, 17, 24.5, 41, 56 and 65.25 in to miss the stair diagonals, and the left rail gets one more at 47 in. The ones at 11, 24.5 and 47 in are 3/8 × 7, so they also go through the back diagonals. The ones at 24.5 and 47 in sit 1-1/4 in off the post's center, toward the outside of the bed, so they miss the dowels.</td></tr>
-<tr><td>Outer 1x4 to post</td><td>3/8 × 5 bolt</td><td class="n">8</td><td>1 per post, at 12 and 58 in. Round head on the 1x4.</td></tr>
-<tr><td>Guardrail to post</td><td>2 in screw</td><td class="n">24</td><td>3 per post on each board, stacked about 1 in apart around 62.75 and 69.75 in, in pilot holes.</td></tr>
-<tr><td>Slats to side 2x4</td><td>2 in screw</td><td class="n">104</td><td>2 at each end of every slat.</td></tr>
-<tr><td>Rungs to rails</td><td>2-1/2 in structural screw</td><td class="n">20</td><td>2 wherever a rung crosses a rail, 1 in apart, driven from the rung side. The top and bottom rungs (11 and 47 in) cross all three rails; the middle ones (23 and 35 in) cross the left and center rails.</td></tr>
-<tr><td>Top end boards to posts</td><td>3 in screw</td><td class="n">8</td><td>2 into the right post for each board, 1 in above and below the board's middle, so they stay clear of the guardrail screws.</td></tr>
-<tr><td>Headboard end boards to block</td><td>3/8 × 5 bolt</td><td class="n">2</td><td>Round head on the board, inside the bed. 1 at 62.75 and 1 at 69.75 in, in the block's middle, through the board and the block.</td></tr>
-<tr><td>Headboard block to 2x6</td><td>3 in structural screw</td><td class="n">2</td><td>Up through the 2x6 into the bottom of the block.</td></tr>
+</details>
+<details class="sec"><summary>How it's designed<small>Sizes, safety features, the stairs and moving it</small></summary>
+<div class="facts">
+<div><b>52.5 × 117.5 in</b><span>footprint with the stairs, which stick out about 13 in past one side</span></div>
+<div><b>72 in</b><span>height at the posts and rails</span></div>
+<div><b>22 and 24 in</b><span>bottom and top bed heights when unstacked</span></div>
+<div><b>30 in</b><span>headroom over the bottom mattress</span></div>
+</div>
+<div class="two">
+<section>
+<h2>What's in it, from your drawing</h2>
+<ul>
+<li><b>4x4 posts:</b> one at each corner.</li>
+<li><b>Transverse 2x4:</b> at each end of each bed, bolted to the inside of the posts. The load sits on it. The bottom one is 2.5 in off the floor.</li>
+<li><b>Inner 2x4:</b> on the inside of the posts along each long side, sitting on the transverse 2x4s.</li>
+<li><b>1x4 slats:</b> on top of the inner 2x4s, running across to the outside of the posts. Thirteen per bed with 2-7/8 in gaps, under the 3 in many foam mattresses ask for. Cut a 2-7/8 in long block off a 2x4 and use it as the spacer between slats, starting 1/4 in in from each end.</li>
+<li><b>Outer 1x4:</b> along each long side, sitting on top of the slat ends, outside the posts, so the slats are sandwiched between it and the 2x4. It rises 3.5 in above the slats to keep the mattress in.</li>
+</ul>
+</section>
+<section>
+<h2>Added for safety or stacking</h2>
+<ul>
+<li><b>Bottom half rail:</b> on the open side of the bottom bunk, a full-length 1x4 just under the mattress top and a second 1x4 from the headboard end about three quarters of the way along, 60.5 in long, topping out 5 in above the mattress and leaving about 26 in at the ladder end to climb in. A short 1x4 upright on the outside, bolted through all three side 1x4s, holds the upper board's open end. The model shows it on one side; put it on whichever side faces the room.</li>
+<li><b>Guardrail:</b> two 1x4s on the outside of the top posts on both long sides, held by three wood screws at each post, reaching 7.25 in above the top mattress with no gap over 3.5 in. Your drawing's top 1x4 sat below the mattress top.</li>
+<li><b>4x4 spacer:</b> a 26 in 4x4 between the bottom post (22 in) and the top post (24 in) at each corner. A 3/4 in hardwood dowel, 6 in long, sits half in each piece at every joint, so the pieces drop onto each other and center themselves. The end rails bolt across each joint too.</li>
+<li><b>Ladder end:</b> the splints moved to the outside of the posts at one end and became ladder rails, 72 in long, from the floor to the top of the posts. Four 2x4 rungs, 12 in apart, on the outside of the rails, with the flat end 2x6 at the top as the last step. A third rail, the center rail, runs down the middle from the floor to the top. The top and bottom rungs run full width; the middle two run only from the left rail to the center rail. Everywhere a rung crosses a rail it gets two 2-1/2 in structural screws from the rung into the rail, 1 in apart, plus glue. Nothing comes out the back, so the rail lies flat on the post, and the whole ladder end still comes off as one piece. Each rung crosses two or three rails, so it can't twist.</li>
+<li><b>Ladder end 2x6:</b> a 2x6 laid flat between the top posts at the ladder end, on the inner 2x4s, to close the hole between the ladder and the mattress. It's one 31.5 in piece, with the extra width out toward the ladder and a 3-1/2 in wide, 2 in deep notch in its outer edge around the center rail. It sits 3/4 in above the slats, outside the mattress. Two 3 in screws at each end hold it, and it's strong enough to step on.</li>
+<li><b>Way in:</b> like the store stair beds, the two ladder end boards sit inside the posts, level with the side guardrails, and run from the right post to the middle, so there's a 14.5 in opening on the left to climb through, too narrow to roll out of. Their open ends bolt through a 4x4 block, which sits on the ladder end 2x6, into the center rail. The center rail is bolted to all four rungs, so that end is strong enough to grab and pull on. A metal grab handle on the left top post gives a handhold beside the opening.</li>
+<li><b>Headboard end:</b> the same two rails at the other end, with no rungs and no center rail. The stairs stand against this end.</li>
+<li><b>Way in from the stairs:</b> built the same as the ladder end. Two end boards run from the right post to the middle, level with the side guardrails, leaving the same 14.5 in opening on the same side as the ladder's, right above the top step. Their open ends bolt through a 4x4 block with 3/8 × 5 bolts, and two 3 in screws come up through the 2x6 into the bottom of the block.</li>
+<li><b>Headboard end 2x6:</b> a plain 2x6 laid flat at the headboard end, 31.5 in long, between the posts and the end rails. It reaches out past the posts to about 1 in from the top step, so there's no gap between the bed and the stairs. The 4x4 block sits on it.</li>
+<li><b>Top bunk end boards:</b> two 1x4s inside the top 4x4 posts at each end, level with the side guardrails, so no gap is over 3.5 in. They run from the right post to the middle, leaving the way in. Both 4x4 blocks reach the post tops, so everything up top lines up.</li>
+<li><b>Regular twin shelf:</b> for a regular 75 in twin mattress, a lift-out box fills the extra 5 in at the ladder end. It's a headboard shelf, 38 in wide, 5 in deep and 15 in tall, all 1x4s. On the mattress side, two 1x4s come up to the mattress top so the mattress can't slide in. Above them, a shelf level with the mattress top is open toward the pillow, for a book, a light or a water bottle. The shelf board is hinged along its back edge, so it lifts up to a secret hiding spot underneath, about 36 in long, 3.5 in wide and 6 in deep, with its own bottom board so nothing drops through the slats. Four 1x4s on the back and a top board close the ladder end's way in, and a clip-on lamp fits on the top. It sits loose on the slats, so it lifts out and fits either end of either bunk. Tap <b>Regular twin shelf</b> to hide it and see the twin XL mattress.</li>
+<li><b>Handles:</b> the rails stop flush with the post tops at 72 in. A metal grab handle, about 12 in long, screws to the inside face of the left top post at each end, beside the opening, so a child has something to hold while climbing in.</li>
+<li><b>Spacers:</b> shown in red with the rails, since they get glued and bolted to them for good.</li>
+<li><b>Bolting:</b> each rail has two bolts into the bottom post, two into the spacer and two into the top post. The spacer bolts stay in, so each end comes off as one piece: undo the post bolts and lift.</li>
+</ul>
+</section>
+</div>
+<h2>Stairs at the headboard end</h2>
+<ul>
+<li><b>Stairs:</b> four steps climb across the headboard end and stick out about 13 in past one side, the same layout as before. The top step is 51.2 in up, right below the way in.</li>
+<li><b>How it goes together:</b> each side starts as a triangle: a 2x4 floor board on edge, the full-height top end frame against the bed, and a lower diagonal from the floor board up to the top end post. Then 9 identical short units stack up inside, layer by layer, each standing on the floor or on the step below, only under the treads. Behind the treads the shelf space stays open, and the units over it hang on the diagonals. A unit is two 12-1/16 in 2x4 posts with an 11 in rung across their tops, two 6 in structural screws through each post into the rung end. The top end frame keeps its 71.5 in posts, with rungs topped at 7.5 and 50.45 in.</li>
+<li><b>Diagonals:</b> your red lines. Two 2x4s run up each side, front and back, at almost exactly 45 degrees, so a speed square marks every cut. The lower one closes the triangle and the upper one goes on last, across the top unit of each column. Wherever a diagonal crosses a post, it gets one 6 in structural screw at a measured mark, in the middle of the rung between the two rung screws. A bolt can't go there, because its nut would land inside the rung's end where you can't reach it. The back upper one is cut off level with the top step, so nothing sticks up where you climb into the bed.</li>
+<li><b>Marks:</b> every unit post gets one mark, 10-5/16 in up from its bottom, the middle of its rung. On the lower diagonals, measure from the long point of the foot along the top edge: 11-5/16, 29-3/8, 47-7/16 and 65-1/2 in. On the upper diagonals, measure from the bottom corner of the low end along the bottom edge: 2-13/16, 20-7/8, 38-15/16 and 57 in, plus 75-1/16 in on the front one. Square across at each tick and mark the middle of the board, 1-3/4 in from the edge. The marks are 18-1/16 in apart, so if one comes out different, recheck it.</li>
+<li><b>Floor boards:</b> a 2x4 on edge along the floor on each side, front and back, from the low end to the top end frame. It bolts at 1.75 in to the top end frame and to each of the two units standing on the floor, and the lower diagonal's foot is cut level and sits on it, held with two 3 in screws. With the diagonal and the top end post, it makes a triangle, so the bottom of the stairs can't slide out.</li>
+<li><b>Steps:</b> one piece of 23/32 in AdvanTech subfloor per step, 18 in wide, laid flat on the rungs with no notches. The only exception is the top step, which gets a 1-1/2 × 3-1/2 in notch at each back corner so it drops straight down around the top end posts. The top two steps are 14.25 in long. The bottom two run back to the top end frame as the shelves, 51 and 38.25 in long, held up at the back by two units screwed to the top end frame. Each gets 3 screws into each rung. It won't splinter like plywood. Sand the cut edges and fill them with wood filler before painting, since the chips show there.</li>
+<li><b>Tie to the bed:</b> the back diagonals sit against the headboard end rails and bolt through them into the bed's posts with 3/8 × 7 bolts: 11 and 24.5 in on the right rail, and 47 in on the left rail. The 24.5 and 47 in bolts go 1-1/4 in off the post's center, toward the outside of the bed, to miss the dowels. On the back side, sink the floor board bolt heads flush with a 1 in spade bit and drive the structural screws flush, since that side goes against the bed.</li>
+<li><b>Handrail:</b> a 2x2 rail 32 in above the step edges that turns flat at 71.5 in. Under it, three 2x4 uprights stand at the bottom, middle and top frames, flat against the outside of the front diagonals, with five 2x2 spindles between each pair, about 2-1/4 in apart, so no gap is over 3.5 in. The front screws and bolts at those three frames go through the upright too, so each upright is held by the same fasteners as the units behind it. The two bolts there, at the floor on the low end and at 61.5 in on the top end frame, are 3/8 × 7. The tops of the uprights and spindles are cut at the handrail's angle, so the rail sits flat on them and gets two screws down into each. The uprights only hold the handrail; the frames, diagonals and floor boards carry the stairs.</li>
+<li><b>Top landing guard:</b> three 1x4s across the outside of the top end frame, at 56, 63 and 70 in, close the outer end of the top step.</li>
+<li><b>Under the stairs:</b> open space under the two long steps, which are the shelves. On the floor it runs about 35 in from the second unit to the back unit, and on the first shelf about 22 in, both about 12 in tall.</li>
+<li><b>Putting it together:</b> stand the top end frame against the bed, bolt a floor board to it on each side, and lay in the lower diagonals to make the two triangles. Check 85 in corner to corner. Then stack the units and steps from the floor up, screwing each unit to a diagonal where it crosses one. Then the upper diagonals, the tie to the bed, the handrail and the landing guard.</li>
+</ul>
 
-<tr><td>Stair diagonals to posts</td><td>6 in structural screw</td><td class="n">16</td><td>One wherever a diagonal crosses a post, at the diagonal's mark, which lands 10-5/16 in up the unit post (48-11/16 in on the top end post), between the two rung screws. At the bottom, middle and top end on the front, it also goes through the 2x4 upright. On the back side, drive them flush.</td></tr>
-<tr><td>Front upper diagonal to top end post</td><td>3/8 × 7 bolt</td><td class="n">1</td><td>At 61.5 in, through the upright, the diagonal and the post.</td></tr>
-<tr><td>Stair floor boards to posts</td><td>3/8 × 5-1/2 and 7 bolts</td><td class="n">6</td><td>At 1.75 in, through the floor board and the post of the top end frame and the two floor units. The front one at the low end is 3/8 × 7 and also goes through the 2x4 upright.</td></tr>
-<tr><td>Stair rungs to posts</td><td>6 in structural screw</td><td class="n">44</td><td>2 per rung end, through the post into the rung, driven flush so the diagonals lie flat.</td></tr>
-<tr><td>Back units to top end frame</td><td>3 in structural screw</td><td class="n">8</td><td>2 per post, through the unit post into the top end post.</td></tr>
-<tr><td>Ladder end boards to block and center rail</td><td>3/8 × 6-1/2 bolt</td><td class="n">2</td><td>Round head on the board, inside the bed. 1 at 62.75 and 1 at 69.75 in, in the block's middle, through the board, the 4x4 block and the center rail.</td></tr>
-<tr><td>4x4 block to center rail</td><td>3/8 × 5-1/2 bolt</td><td class="n">1</td><td>At 66.25 in, between the two boards.</td></tr>
-<tr><td>Half rail boards to posts</td><td>2 in screw</td><td class="n">8</td><td>Long board: 3 into each end post around 16 in. Short board: 2 into the headboard end post at 20.5 and 21.5 in, below the 22 in joint. All 3/4 in toward the middle of the bed from the post's center, to miss the bolts and dowel hole.</td></tr>
-<tr><td>Half rail upright</td><td>3/8 × 2 bolt</td><td class="n">3</td><td>At 12, 16 and 21.5 in, through the upright and each 1x4, with the round head on the mattress side.</td></tr>
+<h2>Moving it one bed at a time</h2>
+<table class="stack"><thead><tr><th>Piece</th><th>Length</th><th>Width</th><th>Height</th></tr></thead><tbody>
+<tr><td>Bottom bed</td><td class="n">90.5 in</td><td class="n">40 in</td><td class="n">22 in</td></tr>
+<tr><td>Top bed</td><td class="n">90.5 in</td><td class="n">40 in</td><td class="n">24 in</td></tr>
+<tr><td>Ladder end, with spacers</td><td class="n">72 in</td><td class="n">38.5 in</td><td class="n">6.5 in</td></tr>
+<tr><td>Headboard end, with spacers</td><td class="n">72 in</td><td class="n">38.5 in</td><td class="n">6.5 in</td></tr>
 </tbody></table>
+<p style="margin-top:12px">Sizes are with the splints and spacers off. On its side, each bed needs about 24 in of clear opening, so both fit a standard 32 in door, which clears about 30 in.</p>
+
 <h2>Before you cut</h2>
 <ul>
 <li><b>Crossing bolts:</b> drill to the heights in the map above, so no two bolts meet inside a post.</li>
@@ -345,6 +354,7 @@ small{color:var(--mut);font-size:13px}
 <li><b>Lumber:</b> kiln-dried pine or SPF, not pressure-treated, for indoor use. Pick straight 4x4s and let them sit indoors about a week before cutting.</li>
 </ul>
 
+</details>
 <p><small>Draft model, made from hand sketches. Check every length against your own boards before cutting.</small></p>
 </main>
 
