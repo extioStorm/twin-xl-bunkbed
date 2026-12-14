@@ -46,7 +46,7 @@ small{color:var(--mut);font-size:13px}
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 99</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 100</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -850,7 +850,7 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   ['2x6',5.5,1.5,pack(items('2x6|b'),1,'2x6'),1],['1x4 for the bed',3.5,.75,pack(items('1x4|b'),30,'Bed 1x4'),5],['1x4 for the stairs',3.5,.75,pack(items('1x4|s'),1,'Stairs 1x4'),1],['2x2',1.5,1.5,pack(items('2x2|s'),7,'2x2'),4]];
  const wood=[new THREE.MeshLambertMaterial({color:0xe2bd84}),new THREE.MeshLambertMaterial({color:0xcfa266})],waste=new THREE.MeshLambertMaterial({color:0x8d8a84}),line=new THREE.MeshBasicMaterial({color:0x222222});
  let x=-30;
- const seg=(w,h,l,px,py,pz,m,info)=>{const ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m.clone());ms.position.set(px,py,pz);ms.userData.pile=info;pile.add(ms);return ms;};
+ const seg=(w,h,l,px,py,pz,m,info)=>{const ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),m.clone());ms.position.set(px,py,pz);ms.userData.pile=info;ms.userData.dim=[w,h,l];pile.add(ms);return ms;};
  const cutLine=(w,h,px,py,pz)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(w+.08,h+.08,.18),line);c.position.set(px,py,pz);pile.add(c);};
  for(const [gname,w,h,bs,cols] of groups){
   bs.forEach((b,i)=>{const cx=x-(i%cols)*(w+.4)-w/2,cy=Math.floor(i/cols)*(h+.15)+h/2;let z=-BL/2;
@@ -865,20 +865,39 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
    ps.forEach(([l,nm],j)=>{seg(.72,sw,l,sx,y+sw/2,z+l/2,wood[j%2],Object.assign({piece:nm+', 18 in wide',len:l},info0));z+=l;cutLine(.72,sw,sx,y+sw/2,z+SK/2);z+=SK;});
    seg(.72,sw,BL/2-z,sx,y+sw/2,(z+BL/2)/2,waste,Object.assign({piece:'Offcut, left over',len:BL/2-z},info0));
    if(k<2){const c=new THREE.Mesh(new THREE.BoxGeometry(.8,.18,BL),line);c.position.set(sx,y+sw,0);pile.add(c);}y+=sw;});}
- window.PILEX=x;}
+ window.PILEX=x;
+ // red dots: every bolt and dowel hole in the finished model, found by checking which bolts pass through which board, then copied onto the matching cut piece in the pile
+ {scene.updateMatrixWorld(true);const boards=[],holes=[],key=(a,b)=>a.toFixed(2)+'x'+b.toFixed(2);
+  scene.traverse(o=>{if(!o.isMesh||o.parent===pile)return;let q=o;while(q){if(q===pile)return;q=q.parent;}const g=o.geometry,p=g&&g.parameters;if(!p)return;
+   if(g.type=='BoxGeometry'){const s=o.getWorldScale(new THREE.Vector3()),d=[p.width*Math.abs(s.x),p.height*Math.abs(s.y),p.depth*Math.abs(s.z)],ix=[0,1,2].sort((a,b)=>d[a]-d[b]);
+    if(d[ix[2]]<5||d[ix[1]]>6)return;boards.push({o,d,ix,k:key(d[ix[0]],d[ix[1]]),len:d[ix[2]],used:false});}
+   else if(g.type=='CylinderGeometry'&&p.radiusTop&&(Math.abs(p.radiusTop-.19)<.01&&p.height>1||Math.abs(p.radiusTop-.375)<.01)){
+    const c=o.getWorldPosition(new THREE.Vector3()),dr=new THREE.Vector3(0,1,0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion()));holes.push({c,dr,hl:p.height/2,dowel:p.radiusTop>.3});}});
+  const inv=new THREE.Matrix4(),rq=new THREE.Quaternion(),red=new THREE.MeshBasicMaterial({color:0xe53935});
+  pile.children.slice().forEach(ms=>{const u=ms.userData.pile,dm=ms.userData.dim;if(!u||!dm||u.about||/Offcut|Spare|Step/.test(u.piece))return;
+   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),b=boards.find(b=>!b.used&&b.k==k&&Math.abs(b.len-dm[2])<.2);if(!b)return;b.used=true;
+   inv.copy(b.o.matrixWorld).invert();b.o.getWorldQuaternion(rq).invert();const [T,W,L]=b.ix,half=b.d.map(v=>v/2);let nb=0,nd=0;
+   const map=v=>{const a=[0,0,0];a[1]=v[T];a[0]=v[W];a[2]=v[L];if(dm[0]<dm[1]){const t=a[0];a[0]=a[1];a[1]=t;}return a;};   // board axes to pile axes (x width, y thickness, z length)
+   for(const h of holes){const c=h.c.clone().applyMatrix4(inv),dr=h.dr.clone().applyQuaternion(rq),cv=[c.x,c.y,c.z],dv=[dr.x,dr.y,dr.z].map(Math.abs),a=dv.indexOf(Math.max(...dv));
+    if([0,1,2].some(i=>i!=a&&Math.abs(cv[i])>half[i]-.05)||Math.abs(cv[a])-h.hl>half[a]-.05)continue;
+    const p=[...cv];let len,mid;if(h.dowel&&a==L){const sg=Math.sign(cv[a])||1;mid=sg*(half[a]-1.5625);len=3.125;}else{mid=0;len=b.d[a]+.12;}p[a]=mid;
+    const pp=map(p),ax=map([0,1,2].map(i=>i==a?1:0)).map(Math.abs);const m=new THREE.Mesh(new THREE.CylinderGeometry(h.dowel?.375:.24,h.dowel?.375:.24,len,12),red);
+    m.position.set(ms.position.x+pp[0],ms.position.y+pp[1],ms.position.z+pp[2]);if(ax[0])m.rotation.z=Math.PI/2;if(ax[2])m.rotation.x=Math.PI/2;m.userData.dot=ms;pile.add(m);h.dowel?nd++:nb++;}
+   u.holes=(nb?`${nb} bolt hole${nb>1?'s':''}, 3/8 in straight through`:'')+(nd?(nb?'; ':'')+`${nd} dowel hole${nd>1?'s':''}, 3/4 in, 3-1/8 in deep`:'');});}
+}
 const tip=document.createElement('div');tip.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.95);color:#222;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)';view.append(tip);
 let pickM=null;const ray=new THREE.Raycaster(),pv=new THREE.Vector2();let pd=null;
 renderer.domElement.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY];});
 renderer.domElement.addEventListener('pointerup',e=>{if(!pile.visible||!pd||Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>6)return;const r=renderer.domElement.getBoundingClientRect();
- pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pv,cam);const hit=ray.intersectObjects(pile.children).find(h=>h.object.userData.pile);
+ pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pv,cam);let hit=ray.intersectObjects(pile.children).find(h=>h.object.userData.pile||h.object.userData.dot);if(hit&&hit.object.userData.dot)hit={object:hit.object.userData.dot};
  if(pickM){pickM.material.emissive.setHex(0);pickM=null;}
  if(!hit){tip.style.display='none';render();return;}
  const u=hit.object.userData.pile;pickM=hit.object;pickM.material.emissive.setHex(0x7a3d00);
  const fl=v=>{const n=Math.round(v*16)/16,w0=Math.floor(n),q=Math.round((n-w0)*16);if(!q)return ''+w0;let a=q,d=16;while(a%2==0){a/=2;d/=2;}return (w0?w0+'-':'')+a+'/'+d;};
- tip.innerHTML=`<b>${u.piece}</b>${u.len&&!/Offcut|Spare/.test(u.piece)?(u.about?', about '+fl(u.len-2)+' in. Cut it a couple of inches long and trim it in place.':', cut to '+fl(u.len)+' in'):''}<br><small>${u.board}${u.spare?'':': '+u.list.join('; ')}${u.left!=null&&!u.spare?`. About ${Math.round(u.left)} in left over.`:''} Each dark line is a saw cut.</small>`;tip.style.display='block';render();});
+ tip.innerHTML=`<b>${u.piece}</b>${u.len&&!/Offcut|Spare/.test(u.piece)?(u.about?', about '+fl(u.len-2)+' in. Cut it a couple of inches long and trim it in place.':', cut to '+fl(u.len)+' in'):''}<br><small>${u.board}${u.spare?'':': '+u.list.join('; ')}${u.left!=null&&!u.spare?`. About ${Math.round(u.left)} in left over.`:''} Each dark line is a saw cut.</small>${u.holes?`<br><span style="color:#c62828">Red dots: ${u.holes}.</span>`:''}`;tip.style.display='block';render();});
 {const b=document.createElement('button');b.textContent='Lumber pile';b.setAttribute('aria-pressed','false');
  b.addEventListener('click',()=>{pile.visible=!pile.visible;b.setAttribute('aria-pressed',pile.visible);tip.style.display='none';
-  if(pile.visible){const cx=(window.PILEX-30)/2;cam.position.set(cx+70,75,105);ctl.target.set(cx,6,0);ctl.update();tip.innerHTML='Every board as you buy it, stacked beside the bed, with the AdvanTech sheet standing at the end. Dark lines are saw cuts; gray ends are leftovers. <b>Tap a piece</b> to see what it becomes.';tip.style.display='block';}
+  if(pile.visible){const cx=(window.PILEX-30)/2;cam.position.set(cx+70,75,105);ctl.target.set(cx,6,0);ctl.update();tip.innerHTML='Every board as you buy it, stacked beside the bed, with the AdvanTech sheet standing at the end. Dark lines are saw cuts, red dots are holes to drill, and gray ends are leftovers. <b>Tap a piece</b> to see what it becomes.';tip.style.display='block';}
   else setCam(-120,95,-150);render();});vEl.append(b);}
 let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;renderer.render(scene,cam);});}
 ctl.addEventListener('change',render);
