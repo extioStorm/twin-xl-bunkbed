@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 138</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 138">
+<title>Twin XL bunk bed, draft 139</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 139">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 138</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 139</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -531,8 +531,8 @@ for(const x of [-18.625,18.625])box(G.cubby,.75,14,3.5,x,63.25,37.75,C.one);    
 const fastB=new THREE.Group(),fastT=new THREE.Group(),fastR=new THREE.Group(),fastG=new THREE.Group(),badB=new THREE.Group(),badT=new THREE.Group();
 scene.add(fastB,fastR,badB);lift.add(fastT,fastG,badT);
 const BOLT=0x1d2229,SCREW=0xc9a227,BAD=0xff2d55;
-const B6=BOLT,B7=0x7b2cbf,B5=0x1565c0,B25=0x00897b,B35=0xc2185b,B65=0x6d4c41,S6=0x00acc1,S3=SCREW,S25=0xf57c00,S4=0x8bc34a,W2=0x9e9e9e,W1=0x795548;   // one color per kind of hardware, see the key
-const KEY=[[B6,'3/8 × 5-1/2 bolt'],[B65,'3/8 × 6-1/2 bolt'],[B7,'3/8 × 7 bolt'],[B5,'3/8 × 5 bolt'],[B25,'3/8 × 2 bolt'],[B35,'3/8 × 3-1/2 bolt'],[S6,'6 in structural screw'],[S4,'4 in structural screw'],[S3,'3 in structural screw'],[S25,'2-1/2 in structural screw'],[W2,'2 in wood screw'],[W1,'1-1/4 in wood screw']];
+const B6=BOLT,B7=0x7b2cbf,B5=0x1565c0,B25=0x00897b,B35=0xc2185b,B65=0x6d4c41,S6=0x00acc1,S3=SCREW,S25=0xf57c00,S4=0x8bc34a,W158=0x5d4037,W2=0x9e9e9e,W1=0x795548;   // one color per kind of hardware, see the key
+const KEY=[[B6,'3/8 × 5-1/2 bolt'],[B65,'3/8 × 6-1/2 bolt'],[B7,'3/8 × 7 bolt'],[B5,'3/8 × 5 bolt'],[B25,'3/8 × 2 bolt'],[B35,'3/8 × 3-1/2 bolt'],[S6,'6 in structural screw'],[S4,'4 in structural screw'],[S3,'3 in structural screw'],[S25,'2-1/2 in structural screw'],[W2,'2 in wood screw'],[W1,'1-1/4 in wood screw'],[W158,'1-5/8 in screw']];
 postM.forEach((m,i)=>m.userData.c=i%3==1?C.spacer:C.post);
 for(const sx of [-1,1])for(const sz of [-1,1]){
  const x=sx*PX,zc=sz*PZ;
@@ -657,7 +657,8 @@ for(let n=1;n<=N;n++){
  if(n<=3){const uc=34,x=ux(uc),y0=(n-1)*R,h=R-DK,o2=o-4,tier=['lower','middle','upper'][n-1],pn=`shelf support post, ${tier}`,bk=f16(N*TW-.75-(uc+.75));   // a plain 2x4 post at each edge under the middle of the long shelf, the upper pair right over the lower pair
   tg(box(G.stair,1.5,h,3.5,x,y0+h/2,FZ,C.two),o2,n==1?`Shelf posts under step 1: the shelf behind the back crossbar runs about 36 in, so a 2x4 post holds up each edge in the middle. Cut a post ${f16(h)} in long, the same as the top end frame's lowest rung top: stand it beside the frame and mark it flush with the rung's top. A hair short is fine; a hair long lifts the shelf. Stand it on the floor against the inside of the front floor board, its back face ${bk} in in front of the top end post, and drive two 2-1/2 in screws through the floor board into it. Do the same with a back post against the back floor board, ${bk} in in front of the back post.`:`Shelf posts under step ${n}: cut another ${f16(h)} in post, hold it on step ${n-1} beside the frame and mark it flush with the ${n==2?'second':'third'} rung's top, and stand it on step ${n-1} right over the front ${n==2?'lower':'middle'} post. Toe two 2-1/2 in screws through its foot into the step. Do the same with a back one, right over the back ${n==2?'lower':'middle'} post.`,pn);
   tg(box(G.stair,1.5,h,3.5,x,y0+h/2,BZ,C.two),o2+1,null,pn);
-  tg(box(G.stair,DK,12,18,ux(uc+.75+DK/2),y0+6,RZ,C.ply),o-2,`Brace panel under step ${n}: cut an 18 in piece from the 12 in AdvanTech strip. Stand it on ${n==1?'the floor':'step '+(n-1)} against the side of the two shelf posts toward the top end frame, its ends flush with the posts' outside faces, and drive four 1-5/8 in screws through it into each post. It holds the posts square so the stairs can't lean side to side.`,`brace panel, ${tier}`);}
+  tg(box(G.stair,DK,12,18,ux(uc+.75+DK/2),y0+6,RZ,C.ply),o-2,`Brace panel under step ${n}: cut an 18 in piece from the 12 in AdvanTech strip. Stand it on ${n==1?'the floor':'step '+(n-1)} against the side of the two shelf posts toward the top end frame, its ends flush with the posts' outside faces, and drive four 1-5/8 in screws through it into each post. It holds the posts square so the stairs can't lean side to side.`,`brace panel, ${tier}`);
+  for(const z of [FZ,BZ])for(const dy of [2,5,8,11])own(cyl(G.stair,.1,1.625,ux(35.5-.8125),y0+dy,z,W158,'x'),o-2);}   // four 1-5/8 in screws through the brace panel into each shelf post
  bar(f,o,`Front crossbar under step ${n}: cut a 2x4 21 in long. Brush wood glue on the walls and bottom of both slots, then stand it on edge and drop its ends into the ${n==1?'bottom slots, at the low ends of':'matching slots in'} both upper diagonals, its ends flush with the diagonals' outside faces. At each end, drive a 4 in structural screw level through the crossbar's front face into the diagonal, 3/4 in down from the crossbar's top, where it stands above the slot's front wall. The front of step ${n} lands on it.`);
  if(r)bar(r,o+1,`Back crossbar under step ${n}: cut it the same, glue its slots the same way and drop it into the ${['first','second','third'][n-1]} slots in both lower diagonals, with a 4 in structural screw level through its front face into each diagonal, the same way. The back of step ${n}'s tread lands on it.`);
  tg(box(G.stair,u1-u0,DK,nt?11:18,ux((u0+u1)/2),n*R-DK/2,RZ,C.ply),o+5,
@@ -665,6 +666,10 @@ for(let n=1;n<=N;n++){
   :n==3?`Step 3: notch the back corners of the 27 in sheet the same way and drop it in around the top end posts, its front edge flush with the front crossbar's front face and its back end on the third rung. It runs back over its back crossbar to the frame, so a foot that slips forward lands on wood. Three 1-5/8 in screws down into each crossbar, two into the top of each shelf post and three into the rung.`
   :`Step 4: notch the back corners of the 14-1/4 in sheet the same way and drop it in around the top end posts, its front on the crossbar and its back on the top rung. Three 1-5/8 in screws into the crossbar and three into the rung.`,pn);
  if(nt)for(const z of [FZ,BZ])box(G.stair,u1-u0-1.5,DK,3.5,ux(u0+(u1-u0-1.5)/2),n*R-DK/2,z,C.ply).userData.part=pn;   // notched around the top end posts, dropped in from above
+ {const sy=n*R-.8125,sd=(u,zs)=>zs.forEach(z=>own(cyl(G.stair,.1,1.625,ux(u),sy,z,W158),o+5));   // 1-5/8 in screws down through the step
+  sd(f.uf+.75,[RZ-6,RZ,RZ+6]);if(r)sd(r.uf+.75,[RZ-6,RZ,RZ+6]);   // three into each crossbar
+  if(n<=3)sd(34,[FZ-.9,FZ+.9,BZ-.9,BZ+.9]);   // two into the top of each shelf post
+  sd(N*TW,[RZ-4,RZ,RZ+4]);}   // three into the frame rung
 }
 [56,63,70].forEach((y,i)=>box(G.stair,.75,3.5,22.5,FL-1.125,y,(Z0-3+ZE+1.5)/2,C.one).userData.ord=900+i);       // top landing guard
 const yc=u=>Math.min(YT,s*u+R+32),uk=(YT-R-32)/s;
@@ -764,7 +769,7 @@ const STAGES=[   // same order as the written steps: ends go on the bottom bed b
 ];
 const ALLB=[...new Set(STAGES.flatMap(s=>s[1]))],H=new WeakMap(),O=new WeakMap(),FAST=[fastB,fastT,fastR,fastG];
 dressBolts();
-const HW=new Set([B6,B65,B7,B5,B25,B35,S6,S4,S3,S25,W2,W1,C.bolt].map(c=>mat(c)).concat([WSH,PKT]));   // hardware shows with the stage's bolts and screws step
+const HW=new Set([B6,B65,B7,B5,B25,B35,S6,S4,S3,S25,W2,W1,W158,C.bolt].map(c=>mat(c)).concat([WSH,PKT]));   // hardware shows with the stage's bolts and screws step
 const HWN=new Map(KEY.map(([c,t])=>[mat(c),t]));
 const fr=v=>{const n=Math.round(v*8)/8,w=Math.floor(n),t=['','1/8','1/4','3/8','1/2','5/8','3/4','7/8'][Math.round((n-w)*8)];return w?(t?w+'-'+t:''+w):(t||'0');};
 function nm(m,bx){const g=m.geometry,p=g.parameters||{};if(g.type==='CylinderGeometry')return `3/4 in dowel, ${fr(p.height)} in`;
@@ -1030,8 +1035,7 @@ STEPS.forEach((s,i)=>{const seen=new Set();s.objs.forEach(f=>{const p=f.geometry
  const hole=!stS(i)&&n==B7N;   // a 7 in bolt in a bed step goes through the headboard rail and a stair diagonal: bought with the stairs, and a 5-1/2 in spare from the bed list fills the hole when the stairs are off
  HREC.push({t:n,n:1,i,st:stS(i)||hole,alt:hole?B55N:null,drawn:true});});});
 {const fi=re=>STEPS.findIndex(s=>re.test(s.nm||'')),fs=re=>STEPS.map((s,i)=>re.test(s.nm||'')?i:-1).filter(i=>i>=0),add=(t,n,i,about,st)=>{if(i>=0)HREC.push({t,n,i,st:st==null?stS(i):st,alt:null,drawn:false,about:!!about});};
- [[/AdvanTech step 1/,13],[/AdvanTech step 2/,13],[/AdvanTech step 3/,13],[/AdvanTech step 4/,6]].forEach(([re,n])=>add('1-5/8 in screw',n,fi(re)));   // three into each crossbar or rung under the step
- const sh=STEPS.findIndex(s=>STAGES[s.si][0].startsWith('Shelf'));add('1-5/8 in screw',30,sh,true);fs(/^brace panel/).forEach(i=>add('1-5/8 in screw',8,i));                  // headboard shelf boards
+ const sh=STEPS.findIndex(s=>STAGES[s.si][0].startsWith('Shelf'));add('1-5/8 in screw',30,sh,true);                  // headboard shelf boards
  add('2-1/2 in construction screw',95,fi(/^2x2/),true);                                                                 // handrail, spindles, landing guard, toeing the legs, the block and the shelf posts
  fs(/^(lower|upper) diagonal/).forEach(i=>add('3 in construction screw',2,i));                                                  // diagonal feet onto the floor boards
  const bk=STEPS.findIndex(s=>STAGES[s.si][0].startsWith('Blocks'));add('grab handle',2,bk);add('wall bracket',1,bk);     // handles inside the left top posts, bracket from the top bed to a stud
