@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 118</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 118">
+<title>Twin XL bunk bed, draft 119</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 119">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 118</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 119</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -265,9 +265,9 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <li>With two or three people, lift the top bed onto the spacers' dowels and bolt the rails into the top posts. Each rail ends up with six bolts.</li>
 <li>At the ladder end, hold a 31.5 in 2x6 in place and mark where the center rail meets its outer edge. Cut a notch there 3-1/2 in wide and 2 in deep, then lay it flat between the top posts on the side 2x4s, extra width toward the ladder, with two 3 in screws at each end.</li>
 <li>At the headboard end, lay the 31.5 in 2x6 flat the same way, with the extra width sticking out toward the stairs. Two 3 in screws at each end.</li>
-<li>Set a 15 in 4x4 block on each flat end board. Put the two 20.5 in end boards inside the posts at each end, level with the guardrails, from the right post to the middle, with two 3 in screws into the right post. Ladder end: a 6-1/2 in bolt through the board, block and center rail at 62.75 and 69.75 in, and a 5-1/2 in bolt through the block into the center rail at 66.25 in. Headboard end: a 5 in bolt through the board and block at 62.75 and 69.75 in, and two 3 in screws up through the 2x6 into the block.</li>
+<li>Set a 15 in 4x4 block on each flat end board. Put the two 20.5 in end boards inside the posts at each end, level with the guardrails, from the right post to the middle, with two 3 in screws into the right post. Ladder end: a 6-1/2 in bolt through the board, block and center rail at 14-3/4 and 21-3/4 in up from the bottom end of the top post, and a 5-1/2 in bolt through the block into the center rail at 18-1/4 in. Headboard end: a 5 in bolt through the board and block at the same two heights, and two 3 in screws up through the 2x6 into the block.</li>
 <li>Screw a grab handle to the inside of the left top post at each end, beside the opening. Fasten the top bed to a wall stud with the bracket.</li>
-<li>If you use a regular twin mattress, build the headboard shelf from its 1x4s and set it at one end.</li>
+<li>If you use a regular twin mattress, build the headboard shelf box from its 1x4s standing on the floor, then set it on the slats at the ladder end and slide the mattress in against it.</li>
 </ol>
 <h3>Stairs</h3>
 <ol start="20">
@@ -712,7 +712,7 @@ const STAGES=[   // same order as the written steps: ends go on the bottom bed b
  ['Top bed, built on the floor, lifted onto the spacers and bolted to the rails (steps 9 and 14 to 16)',[G.top,slatT,fastT,fastR],m=>m.parent!==fastR||(m.position.y>=48&&Math.abs(m.position.x)>10)],
  ['Blocks, guardrails, top end boards and grab handles (steps 10, 17 and 18)',[G.splint,fastR,G.guard,fastG],m=>m.parent===G.splint?isBlk(m):m.parent===fastR?m.position.y>=48&&Math.abs(m.position.x)<=10:true],
  ['Stairs (steps 20 to 30)',[G.stair]],
- ['Shelf and mattresses (step 19)',[G.cubby,matB,matT]]
+ ['Shelf, built on the floor, and mattresses (step 19)',[G.cubby,matB,matT]]
 ];
 const ALLB=[...new Set(STAGES.flatMap(s=>s[1]))],H=new WeakMap(),O=new WeakMap(),FAST=[fastB,fastT,fastR,fastG];
 const HW=new Set([B6,B65,B7,B5,B25,S6,S3,S25,W2,C.bolt].map(c=>mat(c)));   // hardware shows with the stage's bolts and screws step
@@ -734,7 +734,7 @@ function hwTxt(a){const c=new Map(),seen=new Set();a.forEach(f=>{const p=f.geome
 const c3=b=>b.getCenter(new THREE.Vector3());
 const isV=b=>{const z=b.getSize(new THREE.Vector3());return z.y>6&&z.y>z.x&&z.y>z.z;};
 function meas(b,base,boxes,ref='the bottom end of the post',noEnd){const z=b.getSize(new THREE.Vector3()),a=z.x>z.z?'x':'z',o=a=='x'?'z':'x',bc=c3(b);let best=null,bd=1e9;   // height off the floor or post bottom, and where its end sits against the nearest post or upright
- if(isV(b))return b.min.y-base<.05?'Set its bottom on the floor.':`Set its bottom ${fr(b.min.y-base)} in off the floor.`;
+ if(isV(b))return b.min.y-base<.05?(ref=='the floor'?'Set its bottom on the floor.':`Set its bottom flush with ${ref}.`):(ref=='the floor'?`Set its bottom ${fr(b.min.y-base)} in off the floor.`:`Set its bottom ${fr(b.min.y-base)} in up from ${ref}.`);
  if(!noEnd)boxes.forEach(pb=>{const c=c3(pb),e=c[a]>bc[a]?b.max[a]:b.min[a],d=Math.abs(e-c[a])+Math.abs(c[o]-bc[o]);if(d<bd){bd=d;best=pb;}});
  let t=b.min.y-base<.05?'Set its bottom edge on the floor':`Measure ${fr(b.min.y-base)} in up from ${ref} to its bottom edge`;if(!best||bd>6)return t+'.';
  const pz=best.getSize(new THREE.Vector3()),w=Math.abs(pz.x-3.5)<.1&&Math.abs(pz.z-3.5)<.1?'post':'upright';
@@ -773,8 +773,11 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
     :r==6||r==7?`Set the ${s.nm} on top of the end 2x4s, inside the posts, where it rests on its own. ${ms}${fx}`
     :`Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${ms}${gp}${sq}${fx}`);}
   else if(!isBed&&s.nm!='mattress'&&!/dowel/.test(s.nm)){const fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`:` Fasten with ${h}.`)+drl(h):'',   // the bed stands assembled now, so measure from the floor
-   ups=(isSt?[]:BP).concat(STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)).map(q=>q.bx));
-   s.lbl=s.objs[0].userData.cap?`${s.stg}. ${s.objs[0].userData.cap}`+(h?` Fasteners here: ${h}.`+drl(h):''):`${s.stg}. Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${meas(s.bx,0,ups,'the floor',/diagonal|handrail|dowel/.test(s.nm))}${fx}`;}}
+   inC=q=>q.objs[0].parent===G.cubby,cb=inC(s),stB=/^Blocks/.test(s.stg),   // the shelf box is built standing on the floor, and the top bed's extras are measured from its own posts
+   ups=cb?STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)&&inC(q)).map(q=>q.bx):(isSt?[]:BP).concat(STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)).map(q=>q.bx)),
+   bse=cb?new THREE.Box3().setFromObject(G.cubby).min.y:stB?SPLIT2:0,rf=stB?'the bottom end of the top post':'the floor',
+   cF=cb&&!STEPS.slice(s0,i).some(inC)?'Build the shelf box upright on the floor first, then set it in the bed. ':'',onX=cb?[...t].filter(([nm])=>STEPS.slice(s0,i).some(q=>q.nm==nm&&inC(q))).map(([nm,c])=>(c>1?c+' × ':'')+nm).join(' and '):on,cL=cb&&!STEPS.slice(i+1).some(inC)?' The box is done. Carry it to the top bed, set it on the slats at the ladder end with its back against the end, and slide the mattress in against it.':'';
+   s.lbl=s.objs[0].userData.cap?`${s.stg}. ${s.objs[0].userData.cap}`+(h?` Fasteners here: ${h}.`+drl(h):''):`${s.stg}. ${cF}Add the ${s.nm}`+(onX?`, against the ${onX}`:'')+`. ${meas(s.bx,bse,ups,rf,cb||/diagonal|handrail|dowel/.test(s.nm))}${fx}${cL}`;}}
  const lt=hwTxt(left2);if(lt)STEPS.push({si,objs:left2,lbl:`${lbl}. Remaining fasteners: ${lt}.${drl(lt)}`});else if(STEPS.length>s0)STEPS[STEPS.length-1].objs.push(...left2);});
 function hl(g,on){g.traverse(m=>{if(!m.isMesh)return;const cur=m.material;
  if(on){if(O.has(cur))return;let h=H.get(cur);if(!h){h=cur.clone();h.emissive.setHex(0x7a4a00);H.set(cur,h);O.set(h,cur);}h.color.copy(cur.color);h.map=cur.map;h.opacity=cur.opacity;m.material=h;}
