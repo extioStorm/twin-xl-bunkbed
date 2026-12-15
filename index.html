@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 119</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 119">
+<title>Twin XL bunk bed, draft 120</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 120">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 119</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 120</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -267,7 +267,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <li>At the headboard end, lay the 31.5 in 2x6 flat the same way, with the extra width sticking out toward the stairs. Two 3 in screws at each end.</li>
 <li>Set a 15 in 4x4 block on each flat end board. Put the two 20.5 in end boards inside the posts at each end, level with the guardrails, from the right post to the middle, with two 3 in screws into the right post. Ladder end: a 6-1/2 in bolt through the board, block and center rail at 14-3/4 and 21-3/4 in up from the bottom end of the top post, and a 5-1/2 in bolt through the block into the center rail at 18-1/4 in. Headboard end: a 5 in bolt through the board and block at the same two heights, and two 3 in screws up through the 2x6 into the block.</li>
 <li>Screw a grab handle to the inside of the left top post at each end, beside the opening. Fasten the top bed to a wall stud with the bracket.</li>
-<li>If you use a regular twin mattress, build the headboard shelf box from its 1x4s standing on the floor, then set it on the slats at the ladder end and slide the mattress in against it.</li>
+<li>If you use a regular twin mattress, build the headboard shelf box from its 1x4s standing on the floor, then set it on the slats at the ladder end and slide the mattress in against it. If you're building the stairs at the same time, you can cut the box's back as one 38 × 14 in piece from the AdvanTech sheet's leftover and skip four 38 in 1x4s.</li>
 </ol>
 <h3>Stairs</h3>
 <ol start="20">
@@ -776,7 +776,7 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
    inC=q=>q.objs[0].parent===G.cubby,cb=inC(s),stB=/^Blocks/.test(s.stg),   // the shelf box is built standing on the floor, and the top bed's extras are measured from its own posts
    ups=cb?STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)&&inC(q)).map(q=>q.bx):(isSt?[]:BP).concat(STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)).map(q=>q.bx)),
    bse=cb?new THREE.Box3().setFromObject(G.cubby).min.y:stB?SPLIT2:0,rf=stB?'the bottom end of the top post':'the floor',
-   cF=cb&&!STEPS.slice(s0,i).some(inC)?'Build the shelf box upright on the floor first, then set it in the bed. ':'',onX=cb?[...t].filter(([nm])=>STEPS.slice(s0,i).some(q=>q.nm==nm&&inC(q))).map(([nm,c])=>(c>1?c+' × ':'')+nm).join(' and '):on,cL=cb&&!STEPS.slice(i+1).some(inC)?' The box is done. Carry it to the top bed, set it on the slats at the ladder end with its back against the end, and slide the mattress in against it.':'';
+   cF=cb&&!STEPS.slice(s0,i).some(inC)?'Build the shelf box upright on the floor first, then set it in the bed. ':'',nt0=cF?(s.note='Building the stairs at the same time? Skip the four 38 in back boards and cut one 38 × 14 in back from the AdvanTech sheet instead. Its second strip has about 18 × 54 in left after steps 3 and 4.'):'',onX=cb?[...t].filter(([nm])=>STEPS.slice(s0,i).some(q=>q.nm==nm&&inC(q))).map(([nm,c])=>(c>1?c+' × ':'')+nm).join(' and '):on,cL=cb&&!STEPS.slice(i+1).some(inC)?' The box is done. Carry it to the top bed, set it on the slats at the ladder end with its back against the end, and slide the mattress in against it.':'';
    s.lbl=s.objs[0].userData.cap?`${s.stg}. ${s.objs[0].userData.cap}`+(h?` Fasteners here: ${h}.`+drl(h):''):`${s.stg}. ${cF}Add the ${s.nm}`+(onX?`, against the ${onX}`:'')+`. ${meas(s.bx,bse,ups,rf,cb||/diagonal|handrail|dowel/.test(s.nm))}${fx}${cL}`;}}
  const lt=hwTxt(left2);if(lt)STEPS.push({si,objs:left2,lbl:`${lbl}. Remaining fasteners: ${lt}.${drl(lt)}`});else if(STEPS.length>s0)STEPS[STEPS.length-1].objs.push(...left2);});
 function hl(g,on){g.traverse(m=>{if(!m.isMesh)return;const cur=m.material;
@@ -809,12 +809,12 @@ body.guide #view{position:sticky;top:0;z-index:5;height:46vh;min-height:250px;ma
 #guide{display:none;padding-bottom:75vh}body.guide #guide{display:block}
 .gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;opacity:.5;cursor:pointer}
 .gcard.on{opacity:1;border:2px solid var(--pen)}.gcard h3{margin:0 0 6px;font-size:17px}.gcard ul{margin:0;padding-left:20px}.gcard li{margin-bottom:4px}
-.gcard .k{color:var(--mut);font-size:13px;font-weight:600}
+.gcard .k{color:var(--mut);font-size:13px;font-weight:600} .gnote,#gpop{background:#fff6d6;color:#141821;border:1px solid #e0b84a;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px} #gpop{display:none;position:absolute;left:8px;right:8px;bottom:8px;margin:0;opacity:.95;pointer-events:none} body:not(.guide) #gpop{display:none!important}
 body.nostairs .gcard.stair{display:none}
 #gbar{display:none;position:absolute;left:8px;right:8px;top:8px;gap:6px;align-items:flex-start;pointer-events:none}body.guide #gbar{display:flex}
 #gsz{flex:1;background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;opacity:.92}
 #gbar button{pointer-events:auto;min-height:38px;padding:6px 12px}`;document.head.append(GS);
-const gbar=document.createElement('div');gbar.id='gbar';gbar.innerHTML='<div id="gsz"></div>';view.append(gbar);
+const gbar=document.createElement('div');gbar.id='gbar';gbar.innerHTML='<div id="gsz"></div>';view.append(gbar);const gpop=document.createElement('div');gpop.id='gpop';view.append(gpop);   // a tip that pops up over the model on the steps that have one
 const gsz=gbar.firstChild,gNext=document.createElement('button'),gExit=document.createElement('button');gNext.textContent='Next';gExit.textContent='Exit';gbar.append(gNext,gExit);
 const guideEl=document.createElement('div');guideEl.id='guide';view.after(guideEl);
 let gCards=[],gOn=-1;
@@ -831,7 +831,7 @@ function guideBuild(){if(gCards.length)return;let si=-1;
   d.innerHTML=`<div class="k">Getting ready</div><h3>${name}</h3><ul><li><b>Pull these cut pieces from the floor:</b> ${[...c].map(([k,n])=>(n>1?n+' × ':'')+k).join('; ')}.</li>`+(st.some(x=>/diagonal|handrail/.test(x.nm||''))?`<li><b>Cut long:</b> the diagonals and the handrail. Leave them a few inches long and trim them in place when the steps say to.</li>`:'')+(hw?`<li><b>Hardware:</b> ${hw}, each bolt with a washer and nut.</li>`:'')+`<li><b>Tools:</b> ${toolsFor(hw)}</li></ul>`;
   guideEl.append(d);gCards.push(d);}
   const tx=s.lbl.slice(s.lbl.indexOf('. ')+2).replace(/against the ([^.]*)\./,(x,l)=>{const p=l.split(' and ');return 'against the '+(p.length>2?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:l)+'.';}).split(/(?<=\.)\s+(?=[A-Z0-9])/),d=document.createElement('div');d.className='gcard'+(STAGES[s.si][1].includes(G.stair)?' stair':'');d.dataset.i=i;
-  d.innerHTML=`<div class="k">Step ${i+1} of ${STEPS.length}</div><ul>${tx.map(t=>'<li>'+t+'</li>').join('')}</ul>`;guideEl.append(d);gCards.push(d);});
+  d.innerHTML=`<div class="k">Step ${i+1} of ${STEPS.length}</div><ul>${tx.map(t=>'<li>'+t+'</li>').join('')}</ul>`+(s.note?`<div class="gnote">${s.note}</div>`:'');guideEl.append(d);gCards.push(d);});
  gCards.forEach(d=>d.addEventListener('click',()=>gGo(d)));const sb=guideEl.querySelector('.gst');sb.addEventListener('click',e=>{e.stopPropagation();setStairs(!on[8]);});stairSync();}
 let nCut=0;function gVis(d){return on[8]||!d.classList.contains('stair');}
 function stairSync(){document.body.classList.toggle('nostairs',!on[8]);const sb=guideEl.querySelector('.gst');if(sb)sb.textContent=on[8]?'Stairs: included. Tap to build the bed only':'Bed only. Tap to add the stairs';
@@ -842,9 +842,9 @@ const gLine=()=>view.getBoundingClientRect().bottom+8;
 function gGo(d,sm=true){window.scrollBy({top:d.getBoundingClientRect().top-gLine(),behavior:sm?'smooth':'auto'});}
 function gSync(){if(!document.body.classList.contains('guide'))return;const L=gLine();let k=gCards.findIndex(d=>d.getBoundingClientRect().bottom>L+24);if(k<0)k=gCards.length-1;if(k===gOn)return;
  if(gOn>=0)gCards[gOn].classList.remove('on');gOn=k;const d=gCards[k];d.classList.add('on');
- if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:CUTS[c].bs.map(j=>BOARDS[j].g)});gsz.textContent=c<0?'Cut every board first':`Cut ${d.dataset.n} of ${nCut}: ${CUTS[c].b.gname}`;return;}
+ if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:CUTS[c].bs.map(j=>BOARDS[j].g)});gsz.textContent=c<0?'Cut every board first':`Cut ${d.dataset.n} of ${nCut}: ${CUTS[c].b.gname}`;gpop.style.display='none';return;}
  cutMode=false;pile.visible=true;setPile('done');const i=+d.dataset.i,isH=!!d.querySelector('h3'),s=STEPS[i];stage=i+1;applyVis();gFocus(d.querySelector('h3')?{objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)}:s);
- gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${d.dataset.n}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');pileStep(i,!isH);}
+ gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${d.dataset.n}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');gpop.textContent=s.note||'';gpop.style.display=s.note&&!isH?'block':'none';pileStep(i,!isH);}
 let gAnim=0;function gFocus(s){const b=new THREE.Box3();s.objs.forEach(o=>b.expandByObject(o));if(b.isEmpty())return;   // swing the camera to the piece this step adds, keeping the viewing angle
  const c=b.getCenter(new THREE.Vector3()),r=Math.max(b.getSize(new THREE.Vector3()).length(),30),dir=cam.position.clone().sub(ctl.target).normalize(),
  t0=ctl.target.clone(),p0=cam.position.clone(),p1=c.clone().add(dir.multiplyScalar(r*1.5+25)),st=performance.now();cancelAnimationFrame(gAnim);
@@ -866,7 +866,7 @@ const bNS=mk('Next stage',()=>{if(!stage)return;const i=STEPS.findIndex(s=>s.si>
 [bBack,bNext,bPS,bNS,bShot].forEach(b=>b.style.display='none');
 function buildVis(){ALLB.forEach(g=>g.visible=true);badB.visible=badT.visible=false;
  STEPS.forEach((s,i)=>s.objs.forEach(o=>{o.visible=i<stage;hl(o,false);}));STEPS[stage-1].objs.forEach(o=>hl(o,true));
- cap.textContent=`Step ${stage} of ${STEPS.length}: ${STEPS[stage-1].lbl}`;}
+ cap.textContent=`Step ${stage} of ${STEPS.length}: ${STEPS[stage-1].lbl}`+(STEPS[stage-1].note?` Tip: ${STEPS[stage-1].note}`:'');}
 function setCam(x,y,z){cam.position.set(x,y+20,z);ctl.target.set(0,34,0);ctl.update();render();}
 // lumber pile: every 8 ft board as bought, stacked beside the bed, with its cut lines; tap a piece to see what it becomes
 const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pile;const BOARDS=[],CUTS=[];var cutMode=false,pileOn=false;
