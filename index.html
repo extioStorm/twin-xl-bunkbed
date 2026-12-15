@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 111</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 111">
+<title>Twin XL bunk bed, draft 112</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 112">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 111</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 112</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -1000,6 +1000,19 @@ function tape(bi){while(tapeG.children.length)tapeG.remove(tapeG.children[0]);if
   const tx=mkTex(fq(p),'#fff59d');if(tx){const m=new THREE.Mesh(new THREE.PlaneGeometry(6,3),new THREE.MeshBasicMaterial({map:tx}));m.rotation.set(-Math.PI/2,0,Math.PI/2);m.position.set(x+3.6,y+.05,z0+p);tapeG.add(m);}p+=.125;});}
 // the label of the piece this build step adds, floating over it on the bed
 const labG=new THREE.Group();scene.add(labG);
+const shTx={};function shTex(l){if(shTx[l]!==undefined)return shTx[l];const cv=document.createElement('canvas');cv.width=128;cv.height=64;const c=cv.getContext&&cv.getContext('2d');if(!c)return shTx[l]=null;
+ c.fillStyle='#111';c.font='bold 46px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(l,64,34);return shTx[l]=new THREE.CanvasTexture(cv);}
+function sharpie(o,l){   // the part label written on the piece's wide faces, like the Sharpie label on the floor piece
+ const t=shTex(l),g=o.geometry;if(!t||!g)return;let X,Y,Z,C,len,wid,thk;
+ if(g.parameters&&g.parameters.width!=null&&g.type=='BoxGeometry'){const d=[[g.parameters.width,new THREE.Vector3(1,0,0)],[g.parameters.height,new THREE.Vector3(0,1,0)],[g.parameters.depth,new THREE.Vector3(0,0,1)]].sort((a,b)=>b[0]-a[0]);
+  [len,X]=d[0];[wid]=d[1];[thk,Z]=d[2];C=new THREE.Vector3();}
+ else if(g.type=='ExtrudeGeometry'){const a=g.attributes.position,P=[];for(let i=0;i<a.count;i++)if(Math.abs(a.getZ(i))<1e-3){const q=[a.getX(i),a.getY(i)];if(!P.some(r=>Math.hypot(r[0]-q[0],r[1]-q[1])<1e-3))P.push(q);}
+  if(P.length<3)return;let best=0,dir=null;P.forEach((p,i)=>{const q=P[(i+1)%P.length],d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d>best){best=d;dir=[(q[0]-p[0])/d,(q[1]-p[1])/d];}});
+  X=new THREE.Vector3(dir[0],dir[1],0);Z=new THREE.Vector3(0,0,1);len=best;wid=3.5;thk=1.5;C=new THREE.Vector3(P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length,.75);}else return;
+ const H=Math.min(wid*.85,6,len/2.4);if(H<1.2)return;o.updateWorldMatrix(true,false);const wq=new THREE.Quaternion();o.getWorldQuaternion(wq);
+ for(const sg of [1,-1]){const z=Z.clone().multiplyScalar(sg),y=z.clone().cross(X),m=new THREE.Mesh(new THREE.PlaneGeometry(H*2,H),new THREE.MeshBasicMaterial({map:t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,y,z));m.quaternion.copy(wq).multiply(q);m.position.copy(C.clone().add(z.clone().multiplyScalar(thk/2+.03)).applyMatrix4(o.matrixWorld));labG.add(m);}}
+
 const grM=new THREE.MeshBasicMaterial({color:0x9e9e9e,transparent:true,opacity:.2,depthWrite:false});
 const arrowG=new THREE.Group();scene.add(arrowG);const arM=new THREE.MeshBasicMaterial({color:0x4fc3f7,transparent:true,opacity:.3,depthWrite:false});
 function pileStep(k,draw){   // build steps: pieces already used leave the floor; this step's floor piece glows and a line arcs from it to its spot on the bed
@@ -1008,7 +1021,8 @@ function pileStep(k,draw){   // build steps: pieces already used leave the floor
   s.material.emissive.setHex(0x7a3d00);segs.push(s);const a=new THREE.Box3().setFromObject(s).getCenter(new THREE.Vector3()),b=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
   const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+35;const cv=new THREE.QuadraticBezierCurve3(a,m,b);arrowG.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.45,6),arM));
   const hd=new THREE.Mesh(new THREE.ConeGeometry(1.6,5,10),arM);hd.position.copy(cv.getPoint(.97));hd.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),cv.getTangent(.97));arrowG.add(hd);});
- while(labG.children.length)labG.remove(labG.children[0]);if(draw&&STEPS[k]&&STEPS[k].nm){const l=pid(STEPS[k]),tx=l&&mkTex(l,'#ffffff');if(tx){const bb=new THREE.Box3();STEPS[k].objs.forEach(o=>{if(o.isMesh)bb.expandByObject(o);});const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));sp.scale.set(8,4,1);sp.position.copy(bb.getCenter(new THREE.Vector3()));sp.position.y=bb.max.y+4;labG.add(sp);}}
+ while(labG.children.length)labG.remove(labG.children[0]);if(draw&&STEPS[k]&&STEPS[k].nm){const ms=STEPS[k].objs.filter(o=>o.isMesh&&o.userData.pileSeg&&o.userData.pileSeg.userData.pile&&o.userData.pileSeg.userData.pile.lab);
+  if(!ms.length){const l=pid(STEPS[k]);if(l&&!/,/.test(l)&&STEPS[k].objs[0].isMesh)sharpie(STEPS[k].objs[0],l);}else ms.forEach(o=>sharpie(o,o.userData.pileSeg.userData.pile.lab));}
  trays(k,draw,true);render();}
 const tip=document.createElement('div');tip.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.95);color:#222;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)';view.append(tip);
 let pickM=null;const ray=new THREE.Raycaster(),pv=new THREE.Vector2();let pd=null;
