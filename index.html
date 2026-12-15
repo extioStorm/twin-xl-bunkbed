@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 120</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 120">
+<title>Twin XL bunk bed, draft 121</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 121">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 120</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 121</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -809,12 +809,12 @@ body.guide #view{position:sticky;top:0;z-index:5;height:46vh;min-height:250px;ma
 #guide{display:none;padding-bottom:75vh}body.guide #guide{display:block}
 .gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;opacity:.5;cursor:pointer}
 .gcard.on{opacity:1;border:2px solid var(--pen)}.gcard h3{margin:0 0 6px;font-size:17px}.gcard ul{margin:0;padding-left:20px}.gcard li{margin-bottom:4px}
-.gcard .k{color:var(--mut);font-size:13px;font-weight:600} .gnote,#gpop{background:#fff6d6;color:#141821;border:1px solid #e0b84a;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px} #gpop{display:none;position:absolute;left:8px;right:8px;bottom:8px;margin:0;opacity:.95;pointer-events:none} body:not(.guide) #gpop{display:none!important}
+.gcard .k{color:var(--mut);font-size:13px;font-weight:600} .gnote,#gpop{background:#fff6d6;color:#141821;border:1px solid #e0b84a;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px} #gpop{display:none;position:absolute;left:8px;right:8px;bottom:8px;margin:0;opacity:.95;cursor:pointer} body:not(.guide) #gpop{display:none!important}
 body.nostairs .gcard.stair{display:none}
 #gbar{display:none;position:absolute;left:8px;right:8px;top:8px;gap:6px;align-items:flex-start;pointer-events:none}body.guide #gbar{display:flex}
 #gsz{flex:1;background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;opacity:.92}
 #gbar button{pointer-events:auto;min-height:38px;padding:6px 12px}`;document.head.append(GS);
-const gbar=document.createElement('div');gbar.id='gbar';gbar.innerHTML='<div id="gsz"></div>';view.append(gbar);const gpop=document.createElement('div');gpop.id='gpop';view.append(gpop);   // a tip that pops up over the model on the steps that have one
+const gbar=document.createElement('div');gbar.id='gbar';gbar.innerHTML='<div id="gsz"></div>';view.append(gbar);const gpop=document.createElement('div');gpop.id='gpop';view.append(gpop);document.addEventListener('pointerdown',()=>{gpop.style.display='none';},true);   // a tip that pops up over the model on the steps that have one
 const gsz=gbar.firstChild,gNext=document.createElement('button'),gExit=document.createElement('button');gNext.textContent='Next';gExit.textContent='Exit';gbar.append(gNext,gExit);
 const guideEl=document.createElement('div');guideEl.id='guide';view.after(guideEl);
 let gCards=[],gOn=-1;
