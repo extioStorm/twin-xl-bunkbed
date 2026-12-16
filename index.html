@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 152</title>
+<title>Twin XL bunk bed, draft 153</title>
 <meta property="og:title" content="Twin XL bunk bed, draft 152">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
@@ -1116,10 +1116,10 @@ function tapesFor(s,draw){const out=[],b=s.bx;if(!b)return out;const V=THREE.Vec
    tapeAt(o,dir,mk,n);});}
  return out;}
 function refsOf(i){const s=STEPS[i];if(!s.bx)return [];const b=s.bx.clone().expandByScalar(.1),r=[];for(let j=0;j<i;j++)if(STEPS[j].bx&&STEPS[j].bx.intersectsBox(b)&&(on[8]||!stS(j)))r.push(j);return r;}
-function stepParts(s,i,tx){const RB=/^Mark the bolt holes|[Mm]easure|off the floor|up from|down from| in from|stick out|short of|flush with|gap from|^Hook /,RC=/[Ff]asten|Clamp|[Dd]rill|bolt|screw|washer|pilot|countersink|[Gg]lue|Tighten/,P=[[],[],[]];
+function stepParts(s,i,tx){const RB=/^Mark the bolt holes|[Mm]easure|off the floor|up from|down from| in from|stick out|short of|flush with|gap from|^Hook /,RC=/[Ff]asten|Clamp|[Dd]rill|bolt|screw|washer|pilot|countersink|spade bit|[Gg]lue|Tighten/,P=[[],[],[]];
  tx.forEach(t=>P[RB.test(t)?1:RC.test(t)?2:0].push(t));
  const rn=[...new Set(refsOf(i).map(j=>STEPS[j].nm).filter(Boolean))];if(!P[0].length)P[0].push(`Put the ${s.nm||'fasteners'} in place, shown in orange.`);
- if(rn.length)P[0].push(`Line it up against the pieces shown in blue: ${rn.length>1?rn.slice(0,-1).join(', ')+' and '+rn[rn.length-1]:rn[0]}.`);
+ if(rn.length)P[0].push(`Line it up against the pieces shown in blue: ${rn.join('; ')}.`);
  P[1].push(...tapesFor(s,false));
  const h=hwTxt(s.hw&&s.hw.length?s.hw:s.nm?[]:s.objs);if(h)P[2].push(`The wood turns see-through so you can check that the ${/bolt/.test(h)?'bolts, washers and nuts':'screws'} sit like this once they are in.`);
  return P;}
