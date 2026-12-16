@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 156</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 156">
+<title>Twin XL bunk bed, draft 157</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 157">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,9 +49,9 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 156</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 157</span></h1>
 
-<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
+<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
 <div class="row" id="parts"></div>
 <div class="row" id="views"></div>
@@ -1197,13 +1197,14 @@ ctl.addEventListener('change',curSync);
 zbar.addEventListener('input',()=>{const d=fromS(1000-zbar.value),dir=cam.position.clone().sub(ctl.target).normalize();cam.position.copy(ctl.target).add(dir.multiplyScalar(d));ctl.update();render();});
 sbar.addEventListener('input',()=>{curSpd=fromS(1000-sbar.value);ctl.panSpeed=curSpd/cDist();});
 {const el=renderer.domElement;let t0=null;const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2],gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;
- el.addEventListener('touchstart',e=>{t0=e.touches.length==2?{m:mid(e.touches),g:gap(e.touches)}:null;},{passive:true});
+ el.addEventListener('touchstart',e=>{t0=e.touches.length==2?{m:mid(e.touches),g:gap(e.touches),m0:mid(e.touches),g0:gap(e.touches),lk:0}:null;},{passive:true});
  el.addEventListener('touchmove',e=>{if(e.touches.length!=2||!t0)return;e.preventDefault();const m=mid(e.touches),g=gap(e.touches),s=curSpd||cDist();
+  if(!t0.lk){const dg=Math.abs(g-t0.g0),dm=Math.hypot(m[0]-t0.m0[0],m[1]-t0.m0[1]);if(Math.max(dg,dm)<10)return;t0.lk=dg>dm?1:2;t0.m=m;t0.g=g;return;}   // the first motion picks push/pull (1) or sideways (2) until the fingers lift
   const fwd=ctl.target.clone().sub(cam.position).normalize(),k=2*s*Math.tan(cam.fov*Math.PI/360)/el.clientHeight,
    right=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),up=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1),
-   mv=right.multiplyScalar(-(m[0]-t0.m[0])*k).add(up.multiplyScalar((m[1]-t0.m[1])*k)).add(fwd.multiplyScalar(Math.log(g/t0.g)*s*1.2));
-  cam.position.add(mv);ctl.target.add(mv);t0={m,g};ctl.update();render();},{passive:false});
- el.addEventListener('touchend',e=>{t0=e.touches.length==2?{m:mid(e.touches),g:gap(e.touches)}:null;},{passive:true});}
+   mv=t0.lk==2?right.multiplyScalar(-(m[0]-t0.m[0])*k).add(up.multiplyScalar((m[1]-t0.m[1])*k)):fwd.multiplyScalar(Math.log(g/t0.g)*s*1.2);
+  cam.position.add(mv);ctl.target.add(mv);t0.m=m;t0.g=g;ctl.update();render();},{passive:false});
+ el.addEventListener('touchend',e=>{if(e.touches.length<2)t0=null;},{passive:true});}
 const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render();});
 ro.observe(view);
 applyVis();
