@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 160</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 160">
+<title>Twin XL bunk bed, draft 161</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 161">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 160</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 161</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -1187,20 +1187,22 @@ function cur3d(){const d=cDist(),cl=(a,b)=>Math.min(1,Math.max(0,Math.log(d/a)/M
 // guide rays: while you move the 3D cursor, six blue rays along the main directions and four yellow level diagonals run out to the first board they hit
 const RAYS=new THREE.Group();RAYS.visible=false;scene.add(RAYS);
 const rayRC=new THREE.Raycaster(),rayLast=new THREE.Vector3(),rayDotG=new THREE.SphereGeometry(1,12,8);let rayA=0,rayT=0,rayRaf=0,rayDown=0,raySeen=false;
-const RAYM=[0x1e88e5,0xffea00].map(c=>[new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.6,depthTest:false}),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,depthTest:false})]);
-const RL=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,0,1],[1,0,-1],[-1,0,1],[-1,0,-1]].map((v,i)=>{const m=RAYM[i<6?0:1],
+const RAYM=c=>[new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.6,depthTest:false}),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85,depthTest:false})];
+const RL=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,0,1],[1,0,-1],[-1,0,1],[-1,0,-1]].map((v,i)=>{const m=RAYM(i<6?0x1e88e5:0xffea00),
  l=new THREE.Line(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(6,3)),m[0]),dt=new THREE.Mesh(rayDotG,m[1]);
- l.frustumCulled=false;l.renderOrder=dt.renderOrder=1000;RAYS.add(l,dt);return {d:new THREE.Vector3(...v).normalize(),l,dt};});
+ l.frustumCulled=false;l.renderOrder=dt.renderOrder=1000;RAYS.add(l,dt);return {d:new THREE.Vector3(...v).normalize(),l,dt,m,f:1};});
 renderer.domElement.addEventListener('pointerdown',()=>{rayDown++;});
 addEventListener('pointerup',()=>{rayDown=Math.max(0,rayDown-1);rayTick();});addEventListener('pointercancel',()=>{rayDown=0;rayTick();});
 function rayCast(){const o=ctl.target,objs=scene.children.filter(c=>c!==CUR&&c!==RAYS&&c.visible),vis=x=>{for(;x;x=x.parent)if(!x.visible)return false;return true;},ds=CUR.scale.x*.3;
  const tc=cam.position.clone().sub(o);
- RL.forEach(r=>{const toCam=r.d.dot(tc);rayRC.set(o,r.d);rayRC.far=toCam>0?toCam*.8:120;   // a ray heading toward the camera stops well short of it
+ const vd=tc.clone().normalize();
+ RL.forEach(r=>{const toCam=r.d.dot(tc);r.f=Math.min(1,Math.max(0,(.95-Math.abs(r.d.dot(vd)))/.25));   // a ray lined up with your line of sight fades out, so you never look down its length
+ rayRC.set(o,r.d);rayRC.far=toCam>0?toCam*.8:120;   // a ray heading toward the camera stops well short of it
   const h=rayRC.intersectObjects(objs,true).find(h=>h.object.isMesh&&vis(h.object)),e=h?h.point:o.clone().addScaledVector(r.d,rayRC.far),p=r.l.geometry.attributes.position;
   p.setXYZ(0,o.x,o.y,o.z);p.setXYZ(1,e.x,e.y,e.z);p.needsUpdate=true;r.dt.visible=!!h;r.dt.position.copy(e);r.dt.scale.setScalar(ds);});}
 function rayCheck(){if(!raySeen){raySeen=true;rayLast.copy(ctl.target);return;}if(rayLast.distanceToSquared(ctl.target)<1e-8)return;rayLast.copy(ctl.target);if(!rayDown||!CUR.visible)return;rayCast();rayT=performance.now();if(!rayA){rayA=1;rayTick();}}
 function rayTick(){cancelAnimationFrame(rayRaf);const k=rayDown?0:(performance.now()-rayT-250)/400;rayA=rayA&&Math.max(0,Math.min(1,1-k));
- RAYM.forEach((m,j)=>{m[0].opacity=.6*rayA;m[1].opacity=.85*rayA;});RAYS.visible=rayA>0&&CUR.visible;render();if(rayA>0&&!rayDown)rayRaf=requestAnimationFrame(rayTick);}
+ RL.forEach(r=>{r.m[0].opacity=.6*rayA*r.f;r.m[1].opacity=.85*rayA*r.f;});RAYS.visible=rayA>0&&CUR.visible;render();if(rayA>0&&!rayDown)rayRaf=requestAnimationFrame(rayTick);}
 ctl.touches.TWO=-1;   // two fingers are handled below: spread pushes the cursor forward, pinch pulls it back, sideways drag moves it
 const ZMIN=8,ZMAX=900,toS=d=>Math.round(1000*Math.log(d/ZMIN)/Math.log(ZMAX/ZMIN)),fromS=s=>ZMIN*Math.pow(ZMAX/ZMIN,s/1000);
 const CS=document.createElement('style');CS.textContent=`#curbars{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:0;touch-action:none;opacity:.8}
