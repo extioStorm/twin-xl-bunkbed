@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 154</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 154">
+<title>Twin XL bunk bed, draft 155</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 155">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,9 +49,9 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 154</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 155</span></h1>
 
-<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. The Zoom bar on the right moves you closer or farther. The Speed bar sets how fast two fingers move the 3D cursor; moving the Zoom bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
+<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
 <div class="row" id="parts"></div>
 <div class="row" id="views"></div>
@@ -1178,18 +1178,18 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!pile.visible||!pd||Math
 let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;cur3d();renderer.render(scene,cam);});}
 ctl.addEventListener('change',render);
 // 3D cursor: a see-through ball at the point the view turns around, a zoom bar and a movement speed bar
-const CUR=new THREE.Group();scene.add(CUR);CUR.renderOrder=999;
-{const sg=new THREE.SphereGeometry(1,28,18),mk=(o,dt,c)=>{const m=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:c||0xff6d00,transparent:true,opacity:o,depthTest:dt,depthWrite:false}));m.renderOrder=999;CUR.add(m);return m;};
- mk(.15,false);mk(.15,true);mk(.6,false,0x6d2a00).scale.setScalar(.08);}
+const CUR=new THREE.Group();scene.add(CUR);   // a real ball in the room: boards in front of it hide it
+{const sg=new THREE.SphereGeometry(1,28,18),mk=(o,c)=>{const m=new THREE.Mesh(sg,new THREE.MeshLambertMaterial({color:c||0xff6d00,transparent:true,opacity:o,depthWrite:false}));m.renderOrder=999;CUR.add(m);return m;};
+ mk(.2);mk(.7,0x6d2a00).scale.setScalar(.1);}
 let curSpd=0,curDist=0;const cDist=()=>cam.position.distanceTo(ctl.target);
-function cur3d(){const d=cDist();CUR.position.copy(ctl.target);CUR.scale.setScalar(d*.03);}
+function cur3d(){const d=cDist(),k=Math.min(1,Math.max(0,Math.log(d/20)/Math.log(300/20)));CUR.position.copy(ctl.target);CUR.scale.setScalar(.5+k);}   // 1 in across zoomed in close, swelling to 3 in zoomed out
 ctl.touches.TWO=-1;   // two fingers are handled below: spread pushes the cursor forward, pinch pulls it back, sideways drag moves it
 const ZMIN=8,ZMAX=900,toS=d=>Math.round(1000*Math.log(d/ZMIN)/Math.log(ZMAX/ZMIN)),fromS=s=>ZMIN*Math.pow(ZMAX/ZMIN,s/1000);
-const CS=document.createElement('style');CS.textContent=`#curbars{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:4px;background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px 4px;touch-action:none}
-#curbars label{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);width:34px}
-#curbars input{writing-mode:vertical-lr;direction:rtl;width:30px;height:min(150px,26vh);margin:0;touch-action:none;accent-color:#ff6d00}`;document.head.append(CS);
+const CS=document.createElement('style');CS.textContent=`#curbars{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:0;touch-action:none;opacity:.8}
+#curbars label{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:var(--mut);width:20px}
+#curbars input{writing-mode:vertical-lr;direction:rtl;width:20px;height:min(110px,22vh);margin:0;touch-action:none;accent-color:#ff6d00}`;document.head.append(CS);
 const bars=document.createElement('div');bars.id='curbars';
-bars.innerHTML='<label title="Zoom: moves you closer to the 3D cursor or farther from it">+<input id="zbar" type="range" min="0" max="1000" aria-label="Zoom">−<span>Zoom</span></label><label title="Movement speed: how fast two fingers move the 3D cursor. Moving the zoom bar puts it back in line">slow<input id="sbar" type="range" min="0" max="1000" aria-label="Movement speed">fast<span>Speed</span></label>';
+bars.innerHTML='<label title="Zoom: moves you closer to the 3D cursor or farther from it"><input id="zbar" type="range" min="0" max="1000" aria-label="Zoom"><span>Z</span></label><label title="Movement speed: how fast two fingers move the 3D cursor. Moving the zoom bar puts it back in line"><input id="sbar" type="range" min="0" max="1000" aria-label="Movement speed"><span>S</span></label>';
 view.append(bars);const zbar=bars.querySelector('#zbar'),sbar=bars.querySelector('#sbar');
 function curSync(){const d=cDist();if(Math.abs(d-curDist)>d*1e-4){curDist=d;curSpd=d;zbar.value=1000-toS(d);sbar.value=1000-toS(d);}ctl.panSpeed=curSpd/d;}
 ctl.addEventListener('change',curSync);
