@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 157</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 157">
+<title>Twin XL bunk bed, draft 158</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 158">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,9 +49,9 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 157</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 158</span></h1>
 
-<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
+<div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. The small dot above the bars hides or shows the 3D cursor. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
 <div class="row" id="parts"></div>
 <div class="row" id="views"></div>
@@ -1188,9 +1188,12 @@ ctl.touches.TWO=-1;   // two fingers are handled below: spread pushes the cursor
 const ZMIN=8,ZMAX=900,toS=d=>Math.round(1000*Math.log(d/ZMIN)/Math.log(ZMAX/ZMIN)),fromS=s=>ZMIN*Math.pow(ZMAX/ZMIN,s/1000);
 const CS=document.createElement('style');CS.textContent=`#curbars{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:0;touch-action:none;opacity:.8}
 #curbars label{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:var(--mut);width:20px}
-#curbars input{writing-mode:vertical-lr;direction:rtl;width:20px;height:min(110px,22vh);margin:0;touch-action:none;accent-color:#ff6d00}`;document.head.append(CS);
+#curbars input{writing-mode:vertical-lr;direction:rtl;width:20px;height:min(110px,22vh);margin:0;touch-action:none;accent-color:#ff6d00}
+#curbtn{position:absolute;top:-26px;left:0;min-height:0;width:20px;height:20px;padding:0;border-radius:50%;justify-content:center;font-size:12px;line-height:1;color:#ff6d00}#curbtn[aria-pressed=true]{color:var(--mut);text-decoration:line-through}`;document.head.append(CS);
 const bars=document.createElement('div');bars.id='curbars';
 bars.innerHTML='<label title="Zoom: moves you closer to the 3D cursor or farther from it"><input id="zbar" type="range" min="0" max="1000" aria-label="Zoom"><span>Z</span></label><label title="Movement speed: how fast two fingers move the 3D cursor. Moving the zoom bar puts it back in line"><input id="sbar" type="range" min="0" max="1000" aria-label="Movement speed"><span>S</span></label>';
+{const b=document.createElement('button');b.id='curbtn';b.textContent='●';b.title='Hide or show the 3D cursor';b.setAttribute('aria-label','Hide the 3D cursor');b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',()=>{CUR.visible=!CUR.visible;b.setAttribute('aria-pressed',!CUR.visible);render();});bars.append(b);}
 view.append(bars);const zbar=bars.querySelector('#zbar'),sbar=bars.querySelector('#sbar');
 function curSync(){const d=cDist();if(Math.abs(d-curDist)>d*1e-4){curDist=d;curSpd=d;zbar.value=1000-toS(d);sbar.value=1000-toS(d);}ctl.panSpeed=curSpd/d;}
 ctl.addEventListener('change',curSync);
