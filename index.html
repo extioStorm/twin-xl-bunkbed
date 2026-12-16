@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 155</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 155">
+<title>Twin XL bunk bed, draft 156</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 156">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 155</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 156</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the orange see-through ball, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -1182,7 +1182,8 @@ const CUR=new THREE.Group();scene.add(CUR);   // a real ball in the room: boards
 {const sg=new THREE.SphereGeometry(1,28,18),mk=(o,c)=>{const m=new THREE.Mesh(sg,new THREE.MeshLambertMaterial({color:c||0xff6d00,transparent:true,opacity:o,depthWrite:false}));m.renderOrder=999;CUR.add(m);return m;};
  mk(.2);mk(.7,0x6d2a00).scale.setScalar(.1);}
 let curSpd=0,curDist=0;const cDist=()=>cam.position.distanceTo(ctl.target);
-function cur3d(){const d=cDist(),k=Math.min(1,Math.max(0,Math.log(d/20)/Math.log(300/20)));CUR.position.copy(ctl.target);CUR.scale.setScalar(.5+k);}   // 1 in across zoomed in close, swelling to 3 in zoomed out
+function cur3d(){const d=cDist(),cl=(a,b)=>Math.min(1,Math.max(0,Math.log(d/a)/Math.log(b/a))),k=cl(8,300),c=1-cl(8,80),dot=CUR.children[1];CUR.position.copy(ctl.target);CUR.scale.setScalar(.5+k);   // 1 in across at the closest zoom, swelling to 3 in zoomed out
+ dot.scale.setScalar(.1+.6*c);dot.material.opacity=.7-.5*c;}   // up close the inner ball grows and turns see-through
 ctl.touches.TWO=-1;   // two fingers are handled below: spread pushes the cursor forward, pinch pulls it back, sideways drag moves it
 const ZMIN=8,ZMAX=900,toS=d=>Math.round(1000*Math.log(d/ZMIN)/Math.log(ZMAX/ZMIN)),fromS=s=>ZMIN*Math.pow(ZMAX/ZMIN,s/1000);
 const CS=document.createElement('style');CS.textContent=`#curbars{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;display:flex;gap:0;touch-action:none;opacity:.8}
