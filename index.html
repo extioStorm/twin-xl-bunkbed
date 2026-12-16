@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 140</title>
-<meta property="og:title" content="Twin XL bunk bed, draft 140">
+<title>Twin XL bunk bed, draft 141</title>
+<meta property="og:title" content="Twin XL bunk bed, draft 141">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 140</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 141</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it, pinch to zoom, two fingers to move. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -781,13 +781,29 @@ function nm(m,bx){const g=m.geometry,p=g.parameters||{};if(g.type==='CylinderGeo
  if(m.material===mat(C.ply))return `AdvanTech piece, ${fr(d[1])} × ${fr(d[2])} in`;
  const t={'0.75x3.5':'1x4','1.5x3.5':'2x4','3.5x3.5':'4x4','1.5x5.5':'2x6','1.5x1.5':'2x2'}[d[0]+'x'+d[1]];
  return t?`${t}, ${fr(d[2])} in`:`2x4 diagonal, about ${fr(Math.round(Math.hypot(d[1],d[2])))} in`;}
-const DRL=[[/bolt/,'For the bolts, use a 3/8 in bit at least as long as the bolt; one 12 in installer or auger bit does every bolt hole here. Every bolt is a hex bolt with a 1-1/4 in fender washer under the head and another under the nut. Where the head lands on a 2x4, 2x6 or 4x4 (a dark ring in the model), first drill a 1-1/4 in spade bit 3/8 in deep (tape on the bit 3/8 in up from the flat shoulders) so the head and washer sit flush, then drill the 3/8 in hole through the dent its point leaves. On a 1x4, and on the rail and end 2x4 bolts, the head and washer sit on the surface. Drill straight through both pieces, square to the face (a speed square stood beside the bit helps). Push the bolt through, add the washer and nut, then hold the head with one wrench and turn the nut with the other. Tighten until the washers just start to press into the wood, not until they bend, and snug them again after a few weeks once the wood settles.'],
+const DRL=[[/bolt/,'For the bolts, use a 3/8 in bit at least as long as the bolt; one 12 in installer or auger bit does every bolt hole here. Every bolt is a hex bolt with a 1-1/4 in fender washer under the head and another under the nut. Where the head lands on a 2x4, 2x6 or 4x4, first drill a 1-1/4 in spade bit 3/8 in deep (tape on the bit 3/8 in up from the flat shoulders) so the head and washer sit flush, then drill the 3/8 in hole through the dent its point leaves. On a 1x4, and on the rail and end 2x4 bolts, the head and washer sit on the surface. Drill straight through both pieces, square to the face (a speed square stood beside the bit helps). Push the bolt through, add the washer and nut, then hold the head with one wrench and turn the nut with the other. Tighten until the washers just start to press into the wood, not until they bend, and snug them again after a few weeks once the wood settles.'],
  [/wood screw/,'For the wood screws, drill a 1/8 in pilot hole 2 in deep (wrap tape on the bit 2 in from its tip), then countersink until the head sits flush.'],
  [/structural screw/,'Structural screws need no pilot hole except within 2 in of a board end, where a 1/8 in pilot stops a split. No countersink.']];
-const DSH={bolt:'Drill 3/8 in straight through. Where the model shows a dark ring, sink the head 3/8 in with the 1-1/4 in spade bit first.','wood screw':'Pilot 1/8 in and countersink.','structural screw':'No pilot unless near a board end.'},dSeen=new Set();
+const DSH={bolt:'Drill 3/8 in straight through. Where the head lands on a 2x4, 2x6 or 4x4, sink it 3/8 in with the 1-1/4 in spade bit first.','wood screw':'Pilot 1/8 in and countersink.','structural screw':'No pilot unless near a board end.'},dSeen=new Set();
 const drl=h=>DRL.filter(([r])=>r.test(h)).map(([r,t])=>{const k=r.source;if(dSeen.has(k))return ' '+DSH[k];dSeen.add(k);return ' '+t;}).join('');
 function hwTxt(a){const c=new Map(),seen=new Set();a.forEach(f=>{const p=f.geometry.parameters;if(!p||p.radiusTop>=.5)return;let n=HWN.get(f.material);const k=n+f.position.toArray().map(v=>Math.round(v*10)).join();if(!n||seen.has(k))return;seen.add(k);if(n=='3/8 × 7 bolt'){let q=f;while(q&&q!==G.stair)q=q.parent;if(!q)n='3/8 × 7 bolt (a 5-1/2 bolt if you skip the stairs)';}c.set(n,(c.get(n)||0)+1);});
  return [...c].map(([n,k])=>`${k} × ${n}`).join(', ');}
+function holeTxt(hw,b){   // where to mark each bolt hole on the new board, measured from its ends and edges
+ const bs=hw.filter(f=>BM.has(f.material)&&f.geometry.parameters&&Math.abs(f.geometry.parameters.radiusTop-.19)<.01);if(!bs.length)return '';
+ const z=b.getSize(new THREE.Vector3()),ax=['x','y','z'],L=ax.reduce((a,k)=>z[k]>z[a]?k:a,'x'),EN={x:['wall-side','room-side'],z:['headboard','ladder']},ED={x:['wall-side','room-side'],y:['bottom','top'],z:['headboard-end','ladder-end']};
+ const pts=[],seen=new Set();bs.forEach(f=>{const p=f.getWorldPosition(new THREE.Vector3()),d=new THREE.Vector3(0,1,0).applyQuaternion(f.getWorldQuaternion(new THREE.Quaternion())),ba=ax.find(k=>Math.abs(d[k])>.9),cr=ax.find(k=>k!==L&&k!==ba);
+  const dm=p[L]-b.min[L],dM=b.max[L]-p[L];let ct='';if(cr){const c=p[cr]-b.min[cr],w=z[cr];ct=Math.abs(c-w/2)<.06?'C':(c<=w/2?cr+'0|'+fr(c):cr+'1|'+fr(w-c));}
+  const k=L=='y'?'Y|'+fr(dm):(dm<=dM?'0|':'1|')+fr(Math.min(dm,dM));if(seen.has(k+ct))return;seen.add(k+ct);pts.push({a:k,c:ct});});
+ if(L!='y')pts.forEach(q=>{const v=q.a.split('|')[1];if(pts.some(r=>r.c==q.c&&r.a.split('|')[1]==v&&r.a[0]!=q.a[0]))q.a='E|'+v;});
+ const ref=t=>t=='Y'?'up from its bottom end':t=='E'?'from each end':`from its ${EN[L][+t]} end`;
+ const cw=c=>{if(!c)return '';if(c=='C')return 'centered on its width';const [e,v]=c.split('|');return `${v} in ${e[0]=='y'?(e[1]=='0'?'up from its bottom edge':'down from its top edge'):'from its '+ED[e[0]][+e[1]]+' edge'}`;};
+ const jn=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+ const byA=new Map();pts.forEach(q=>{const [t,v]=q.a.split('|'),k=t;if(!byA.has(k))byA.set(k,new Map());const m=byA.get(k);if(!m.has(q.c))m.set(q.c,new Set());m.get(q.c).add(v);});
+ const ph=[];byA.forEach((m,t)=>{const g=new Map();m.forEach((vs,c)=>{const k=[...new Set(vs)].sort((a,b)=>parseFloat(a)-parseFloat(b)).join(',');if(!g.has(k))g.set(k,[]);g.get(k).push(c);});
+  g.forEach((cs,k)=>{const vs=k.split(','),cc=cs.map(cw).filter(Boolean),one=cs.length>1&&cs.every(c=>c&&c!='C'&&c.split('|')[0]==cs[0].split('|')[0]);
+   const ctext=one?jn(cs.map(c=>c.split('|')[1]+' in'))+' '+cw(cs[0]).replace(/^\S+ in /,''):jn(cc);
+   ph.push(`${jn(vs)} in ${ref(t)}`+(ctext?`, ${ctext}`:''));});});
+ return ` Mark the bolt holes on it: ${ph.join('; ')}.`;}
 const c3=b=>b.getCenter(new THREE.Vector3());
 const isV=b=>{const z=b.getSize(new THREE.Vector3());return z.y>6&&z.y>z.x&&z.y>z.z;};
 function meas(b,base,boxes,ref='the bottom end of the post',noEnd){const z=b.getSize(new THREE.Vector3()),a=z.x>z.z?'x':'z',o=a=='x'?'z':'x',bc=c3(b);let best=null,bd=1e9;   // height off the floor or post bottom, and where its end sits against the nearest post or upright
@@ -821,7 +837,7 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
   for(let j=0;j<i;j++)if(STEPS[j].bx&&STEPS[j].bx.intersectsBox(b))t.set(STEPS[j].nm,(t.get(STEPS[j].nm)||0)+1);
   const on=[...t].map(([n,c])=>(c>1?c+' × ':'')+n).join(' and '),h=hwTxt(s.hw);
   s.lbl=`${s.stg}. Add the ${s.nm}`+(on?`, against the ${on}`:'')+(h?`. Fasten with ${h}`:'')+'.';
-  if(isBed&&s.nm!='mattress'){const r=key.get(s.objs)[0],fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`:` Fasten with ${h}.`)+drl(h):'',ms=meas(s.bx,base,posts.map(p=>new THREE.Box3().setFromObject(p))),end=s.bx.max.z>0?'ladder':'stairs',pn=s.nm.replace(', ',' post, ')+',';
+  if(isBed&&s.nm!='mattress'){const r=key.get(s.objs)[0],fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`+holeTxt(s.hw,s.bx):` Fasten with ${h}.`)+drl(h):'',ms=meas(s.bx,base,posts.map(p=>new THREE.Box3().setFromObject(p))),end=s.bx.max.z>0?'ladder':'stairs',pn=s.nm.replace(', ',' post, ')+',';
    let gp='';const pv=STEPS.slice(s0,i).reverse().find(q=>q.nm==s.nm);if(pv){const g=Math.min(Math.abs(pv.bx.min.z-s.bx.max.z),Math.abs(s.bx.min.z-pv.bx.max.z));if(g<6)gp=` Leave a ${fr(g)} in gap from the last one.`;}
    const sq=/^1x4, 40/.test(s.nm)&&!pv?' Before you screw it down, measure the frame corner to corner both ways. When the two match, it is square.':'';
    s.lbl=`${s.stg}. `+(r==0||r==3?`Lay a ${pn} flat on the floor. This starts the ${end} end.`
@@ -829,7 +845,7 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
     :r==2||r==5?`Lay a second ${pn} at the other end of that 2x4 and square it with the speed square.${fx} The ${end} end is done.`+(r==5?' Stand both ends up, facing each other, about 90 in apart. Lean each one on a wall or a chair so it can\'t tip over until the long 2x4s are clamped on.':'')
     :r==6||r==7?`Set the ${s.nm} on top of the end 2x4s, inside the posts, where it rests on its own. ${ms}${fx}`
     :`Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${ms}${gp}${sq}${fx}`);}
-  else if(!isBed&&s.nm!='mattress'&&!/dowel/.test(s.nm)){const fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`:` Fasten with ${h}.`)+drl(h):'',   // the bed stands assembled now, so measure from the floor
+  else if(!isBed&&s.nm!='mattress'&&!/dowel/.test(s.nm)){const fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`+holeTxt(s.hw,s.bx):` Fasten with ${h}.`)+drl(h):'',   // the bed stands assembled now, so measure from the floor
    inC=q=>q.objs[0].parent===G.cubby,cb=inC(s),stB=/^Blocks/.test(s.stg),   // the shelf box is built standing on the floor, and the top bed's extras are measured from its own posts
    ups=cb?STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)&&inC(q)).map(q=>q.bx):(isSt?[]:BP).concat(STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)).map(q=>q.bx)),
    bse=cb?new THREE.Box3().setFromObject(G.cubby).min.y:stB?SPLIT2:0,rf=stB?'the bottom end of the top post':'the floor',
