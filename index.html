@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin XL bunk bed, draft 169</title>
+<title>Twin XL bunk bed, draft 173</title>
 <meta property="og:title" content="Twin XL bunk bed, draft 169">
 <meta property="og:description" content="Interactive 3D build guide for a DIY stackable twin XL bunk bed.">
 <meta name="claude:search" content="An interactive 3D model of a DIY stackable bunk bed for two twin XL mattresses, built from 4x4 posts, 2x4 rails and 1x4 slats. Drag to rotate, pinch to zoom, switch parts on or off, and lift the top bunk to see the dowel joint. Includes a cut list of every board and length, and the size of each bunk for carrying it through a door.">
@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 172</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 173</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -60,13 +60,14 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <details class="sec"><summary>What to buy<small>Shopping lists for the bed and stairs, hardware and paint</small></summary>
 <h2>Shopping list: the bed</h2>
 <p class="lead">Everything but the stairs. Every bolt is a hex bolt with an oversized 3/8 × 1-1/4 in fender washer under the head and another under the nut. Where the head lands on a 2x4, 2x6 or 4x4, it sinks 3/8 in into a 1-1/4 in spade bit pocket, shown as a dark ring. Bed and stairs together take <span data-nuts>82</span> nuts, <span data-washers>164</span> 1-1/4 in fender washers and <span data-bigw>18</span> 3/8 × 2 in fender washers. Each joint with only one bolt (end 2x4s, side 2x4s, middle posts and the left handle block) gets a 2 in washer on the side that sits flat on an inside face: under the head on the end 2x4s, under the nut on the side 2x4s, middle posts and left handle block. Its other end keeps the 1-1/4 in washer in its spade bit pocket.</p>
-<p><b>Estimated cost: about <span class="so">$485</span><span class="xo">$495</span></b><span class="xo"> (X brace on: the dowel ladder replaces the 2x4 ladder and its rails, so fewer bolts and screws, plus two 48 in hardwood dowels; the legs come out of the same 12 boards)</span> (about $270 lumber, $140 bolts with nuts and washers, counting a $28 100-pack of 2 in washers, $55 screws, $20 hinges, dowels and sanding discs). <small>These are estimates from Lowe's and Home Depot listings in fall 2026, not quotes. Prices in your store will differ.</small></p>
+<p><b>Estimated cost: about <span data-cost="b">$485</span></b><span class="xo"> (X brace on: the dowel ladder replaces the 2x4 ladder and its rails, so fewer bolts and screws, plus two 48 in hardwood dowels, and the X legs add two 2x4s)</span> (<span data-costline="b"></span>). <small>Worked out from the model: each kind of board and fastener has a hand-set price, times how many the model uses. The prices are estimates from Lowe's and Home Depot listings in fall 2026, not quotes. Prices in your store will differ.</small></p>
+<details class="cost"><summary style="cursor:pointer;font-weight:700">Price by item</summary><ul data-costlist="b"></ul></details>
 <table class="stack"><thead><tr><th>Item</th><th>Count</th><th>For</th></tr></thead><tbody>
 <tr class="grp"><td colspan="3">Lumber</td></tr>
-<tr><td>8 ft 4x4</td><td class="n">4</td><td>Bottom posts, spacers and top posts, one set per board.</td></tr>
-<tr><td>8 ft 2x6</td><td class="n">1</td><td>Both flat end boards, 31.5 in each.</td></tr>
-<tr><td>8 ft 2x4</td><td class="n">12</td><td>Side and end 2x4s, ladder and headboard rails, ladder center rail, rungs and the two middle posts. Offcuts make the short rungs and the slat spacer block.<span class="xo"> With the X brace on: the X legs and the two dowel ladder rails instead of the ladder's rungs, steps and center rail.</span></td></tr>
-<tr><td>8 ft 1x4</td><td class="n">30</td><td>Slats (two per board), outer boards, guardrails, half rail, top end boards, headboard shelf.</td></tr>
+<tr><td>8 ft 4x4</td><td class="n" data-lb="4x4">4</td><td>Bottom posts, spacers and top posts, one set per board.</td></tr>
+<tr><td>8 ft 2x6</td><td class="n" data-lb="2x6">1</td><td>Both flat end boards, 31.5 in each.</td></tr>
+<tr><td>8 ft 2x4</td><td class="n" data-lb="2x4 for the bed">12</td><td>Side and end 2x4s, ladder and headboard rails, ladder center rail, rungs and the two middle posts. Offcuts make the short rungs and the slat spacer block.<span class="xo"> With the X brace on: the X legs and the two dowel ladder rails instead of the ladder's rungs, steps and center rail.</span></td></tr>
+<tr><td>8 ft 1x4</td><td class="n" data-lb="1x4 for the bed">30</td><td>Slats (two per board), outer boards, guardrails, half rail, top end boards, headboard shelf.</td></tr>
 <tr class="grp"><td colspan="3">Bolts</td></tr>
 <tr><td>3/8 × 5-1/2 in hex bolts</td><td class="n" data-hw="b|3/8 × 5-1/2 bolt">41</td><td>End rails, side 2x4s, plus 3 for the stair holes when the stairs are off.</td></tr>
 <tr class="xo"><td>3/8 × 10 in hex bolt</td><td class="n" data-hw="b|3/8 × 10 bolt">1</td><td>The ladder end's middle post bolt, through the right dowel ladder rail's top.</td></tr>
@@ -94,13 +95,14 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <p style="margin-top:12px"><small>The headboard end rails have three bolt holes, at 10, 19 and 43.5 in, whose 7 in bolts are on the stairs list. Whenever the stairs are off, the three spare 5-1/2 in bolts counted above go in those holes.</small></p>
 
 <h2>Shopping list: the stairs</h2>
-<p><b>Estimated cost: about $285</b> (about $165 lumber, $80 screws, $20 bolts, $20 filler and spade bits). <small>The 6 in structural screws are cheapest by the 50-count box, about $60 online in fall 2026. Estimates, not quotes.</small></p>
+<p><b>Estimated cost: about <span data-cost="s">$285</span></b> (<span data-costline="s"></span>). <small>Worked out from the model the same way as the bed. Estimates, not quotes.</small></p>
+<details class="cost"><summary style="cursor:pointer;font-weight:700">Price by item</summary><ul data-costlist="s"></ul></details>
 <table class="stack"><thead><tr><th>Item</th><th>Count</th><th>For</th></tr></thead><tbody>
 <tr class="grp"><td colspan="3">Lumber</td></tr>
-<tr><td>8 ft 2x4</td><td class="n">9</td><td>Floor boards, top frame, crossbars, legs, block, shelf posts, handrail uprights. 8 are needed, 1 is a spare.</td></tr>
-<tr><td>8 ft 2x6</td><td class="n">4</td><td>The four diagonals, one board each.</td></tr>
-<tr><td>8 ft 2x2</td><td class="n">7</td><td>Handrail and spindles. 6 are needed, 1 is a spare.</td></tr>
-<tr><td>8 ft 1x4</td><td class="n">1</td><td>Top landing guard.</td></tr>
+<tr><td>8 ft 2x4</td><td class="n" data-lb="2x4 for the stairs">9</td><td>Floor boards, top frame, crossbars, legs, block, shelf posts, handrail uprights. 8 are needed, 1 is a spare.</td></tr>
+<tr><td>8 ft 2x6</td><td class="n" data-lb="2x6 for the stairs">4</td><td>The four diagonals, one board each.</td></tr>
+<tr><td>8 ft 2x2</td><td class="n" data-lb="2x2">7</td><td>Handrail and spindles. 6 are needed, 1 is a spare.</td></tr>
+<tr><td>8 ft 1x4</td><td class="n" data-lb="1x4 for the stairs">1</td><td>Top landing guard.</td></tr>
 <tr><td>4 × 8 ft sheet of 23/32 in AdvanTech</td><td class="n">1</td><td>Four steps, two shelves and three brace panels. Ask the store to rip it into two 18 in strips; the 12 in strip left over gives the brace panels.</td></tr>
 <tr class="grp"><td colspan="3">Bolts</td></tr>
 <tr><td>3/8 × 5-1/2 in hex bolts</td><td class="n" data-hw="s|3/8 × 5-1/2 bolt">5</td><td>Floor boards to the top end frame.</td></tr>
@@ -140,7 +142,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 
 <h2>Paint</h2>
 <p class="lead">The whole bed and stairs come to about 350 sq ft of wood that shows, counting all four faces of every board and leaving out the faces pressed against each other.</p>
-<p><b>Estimated cost: about $105.</b></p>
+<p><b>Estimated cost: about <span data-cost="p">$105</span>.</b></p>
 <table class="stack"><thead><tr><th>Item</th><th>Count</th><th>For</th></tr></thead><tbody>
 <tr><td>Stain-blocking primer</td><td class="n">1 gallon</td><td>One coat. Bare pine soaks it up and knots bleed through without it.</td></tr>
 <tr><td>Interior satin or semi-gloss enamel</td><td class="n">2 gallons</td><td>Two coats. These wipe clean. With two colors, split it by how much of each you'll paint.</td></tr>
@@ -149,7 +151,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <p style="margin-top:12px"><small>Leaving the slats bare saves about 60 sq ft, nearly half a gallon. Let the paint dry several days before anyone sleeps on it.</small></p>
 <p><b>Colors:</b> the Color button on the model cycles through gray, cherry stain, dark walnut stain and white with pink. Gray and the dark stains hide fingerprints and scuffs far better than white. For gray, use the paint list above in a mid gray, with darker posts if you like two tones.</p>
 <p><b>Staining instead of painting:</b> pine soaks up stain unevenly and turns blotchy, so wipe on a pre-stain wood conditioner first, then use a gel stain, which sits on top and stays even. Finish with two coats of water-based polyurethane in satin. Skip the primer and enamel. Rough estimate for the whole bed and stairs: 2 quarts of conditioner, 2 quarts of gel stain and about 1-1/2 gallons of polyurethane, about $150 to $180. <small>An estimate, not a quote. Try it on an offcut first, since stain on pine always comes out a bit different from the can.</small></p>
-<p><b>Estimated total:</b> bed about $520, stairs about $290, together about $810, or about $915 with paint. Tools you don't already own are extra. <small>All prices on this page are rough estimates, not quotes.</small></p>
+<p><b>Estimated total:</b> bed about <span data-cost="b">$485</span>, stairs about <span data-cost="s">$285</span>, together about <span data-cost="bs">$770</span>, or about <span data-cost="bsp">$875</span> with paint. Tools you don't already own are extra. <small>All prices on this page are rough estimates, not quotes.</small></p>
 
 </details>
 <details class="sec"><summary>Parts and cuts<small>Every piece, its label and how to cut it</small></summary>
@@ -1049,6 +1051,7 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
    sg(g,segs,sw,.72,BL/2-z,sx,(z+BL/2)/2,waste,Object.assign({piece:'Offcut, left over',len:BL/2-z},info0),[dx,.75]);
    if(k<2)ln(g,lines,.18,.8,BL,xo+sw,.36,0);xo+=sw;});
   BOARDS.push({g,whole,segs,lines,spare:false,gname:'AdvanTech sheet',list,left:null,stair:true,x0:cx});}
+ LB=new Map();BOARDS.forEach(b=>LB.set(b.gname,(LB.get(b.gname)||0)+1));document.querySelectorAll('[data-lb]').forEach(el=>el.textContent=LB.get(el.dataset.lb)||0);priceFill();
  // red dots: every bolt and dowel hole in the finished model, found by checking which bolts pass through which board, then copied onto the matching cut piece in the pile
  {scene.updateMatrixWorld(true);const boards=[],wide=[],holes=[],key=(a,b)=>a.toFixed(2)+'x'+b.toFixed(2);
   scene.traverse(o=>{if(!o.isMesh||o.parent===pile)return;let q=o;while(q){if(q===pile)return;q=q.parent;}const g=o.geometry,p=g&&g.parameters;if(!p)return;
@@ -1121,13 +1124,37 @@ STEPS.forEach((s,i)=>{const seen=new Set();s.objs.forEach(f=>{const p=f.geometry
  fs(/^(lower|upper) diagonal/).forEach(i=>add('3 in construction screw',2,i));                                                  // diagonal feet onto the floor boards
  const bk=STEPS.findIndex(s=>STAGES[s.si][0].startsWith('Middle posts'));add('wall bracket',1,bk);     // handles inside the left top posts, bracket from the top bed to a stud
  add('small hinge',2,sh);}
+// Price: a hand-set price for each kind of board and fastener, times the counts the model and the cut pile give. Estimates, fall 2026, Mobile Lowe's and Home Depot.
+var LB;const PAINT=105;
+const PRL=[['4x4','8 ft 4x4',12,'b'],['2x4 for the bed','8 ft 2x4',4.25,'b'],['2x6','8 ft 2x6',7,'b'],['1x4 for the bed','8 ft 1x4',5.5,'b'],
+ ['2x4 for the stairs','8 ft 2x4',4.25,'s'],['2x6 for the stairs','8 ft 2x6',7,'s'],['2x2','8 ft 2x2',3.25,'s'],['1x4 for the stairs','8 ft 1x4',5.5,'s'],['AdvanTech sheet','4 × 8 ft AdvanTech sheet',45,'s']];
+const PRH={'3/8 × 2 bolt':.6,'3/8 × 3-1/2 bolt':.9,'3/8 × 5 bolt':1.15,'3/8 × 5-1/2 bolt':1.25,'3/8 × 6-1/2 bolt':1.6,'3/8 × 7 bolt':1.75,'3/8 × 8 bolt':2.1,'3/8 × 10 bolt':3.2,   // hex bolts, sold singly
+ '2-1/2 in structural screw':.44,'3 in structural screw':.52,'6 in structural screw':1.2,'3 in deck screw':.15,'2 in wood screw':.09,'1-1/4 in wood screw':.07,'1-5/8 in screw':.06,   // screws: the box price split per screw
+ '2-1/2 in construction screw':.09,'3 in construction screw':.13,'small hinge':3,'wall bracket':6};
+const PRN=.16,PRW=.28,PRBW=.45;   // 3/8 nut, 3/8 × 1-1/4 fender washer, 3/8 × 2 fender washer
+const PRD=[[/3\/4/,'3/4 in hardwood dowel rod, 36 in',36,4],[/1-1\/4/,'1-1/4 in hardwood dowel, 48 in',48,11]];   // dowels bought by the rod, enough length for the cut list's pieces
+const PRX={b:[['1-1/4 in closet rod for the handle rods',10],['1-1/4 in spade bit',8],['Sanding discs, 80 and 120 grit',16]],s:[['Wood filler',8],['Wood glue, 8 oz',5]]};   // not counted from the model
+function priceFill(){if(!HREC||!LB)return;const {b,s}=hwBuy(),r5=v=>Math.round(v/5)*5,d=v=>'$'+Math.round(v),T={};
+ for(const w of ['b','s']){const L=[],m=w=='b'?b:s,cat={l:0,h:0,f:0,d:0,x:0};
+  PRL.filter(x=>x[3]==w).forEach(([k,nm,p])=>{const n=LB.get(k)||0;if(n){cat.l+=n*p;L.push(`${nm}: ${n} × $${p.toFixed(2)} = ${d(n*p)}`);}});
+  let nb=0;m.forEach((e,t)=>{const p=PRH[t];if(p==null)return;if(/bolt$/.test(t))nb+=e.n;cat[/bolt$/.test(t)?'h':'f']+=e.n*p;L.push(`${t}: ${e.a?'about ':''}${e.n} × $${p.toFixed(2)} = ${d(e.n*p)}`);});
+  const bw=w=='b'?NBW:0,nw=2*nb-bw;cat.h+=nb*PRN+nw*PRW+bw*PRBW;
+  L.push(`3/8 nuts: ${nb} × $${PRN.toFixed(2)} = ${d(nb*PRN)}`,`3/8 × 1-1/4 fender washers: ${nw} × $${PRW.toFixed(2)} = ${d(nw*PRW)}`);if(bw)L.push(`3/8 × 2 fender washers: ${bw} × $${PRBW.toFixed(2)} = ${d(bw*PRBW)}`);
+  PRD.forEach(([re,nm,len,p])=>{let tot=0,cur='';cuts.forEach(r=>{if(r.length==1){cur=r[0];return;}if(r[1]=='dowel'&&re.test(r[0])&&(cur=='Stairs')==(w=='s'))tot+=r[2]*parseFloat(r[3]);});
+   const n=Math.ceil(tot/len-.01);if(n){cat.d+=n*p;L.push(`${nm}: ${n} × $${p.toFixed(2)} = ${d(n*p)}`);}});
+  PRX[w].forEach(([nm,p])=>{cat.x+=p;L.push(`${nm}: ${d(p)} (not counted from the model)`);});
+  T[w]=cat.l+cat.h+cat.f+cat.d+cat.x;
+  const line=`about ${d(r5(cat.l))} lumber, ${d(r5(cat.h))} bolts with nuts and washers, ${d(r5(cat.f))} screws${w=='b'?', hinges and the wall bracket':''}`+(cat.d?`, ${d(r5(cat.d))} dowels`:'')+`, ${d(r5(cat.x))} for things the model doesn't count: `+PRX[w].map(x=>x[0].replace(/,.*$/,'').toLowerCase()).join(', ');
+  document.querySelectorAll(`[data-costline="${w}"]`).forEach(el=>el.textContent=line);
+  document.querySelectorAll(`[data-costlist="${w}"]`).forEach(el=>{el.innerHTML='';L.forEach(t=>{const li=document.createElement('li');li.textContent=t;el.append(li);});});}
+ const V={b:T.b,s:T.s,p:PAINT,bs:T.b+T.s,bsp:T.b+T.s+PAINT};document.querySelectorAll('[data-cost]').forEach(el=>el.textContent=d(r5(V[el.dataset.cost])));}
 function hwBuy(){const b=new Map(),s=new Map(),ad=(m,t,n,a)=>{const e=m.get(t)||{n:0,a:false};e.n+=n;e.a=e.a||!!a;m.set(t,e);};
  HREC.forEach(r=>{ad(r.st?s:b,r.t,r.n,r.about);if(r.alt)ad(b,r.alt,r.n);});return {b,s};}
 function hwUse(){const u=new Map();HREC.forEach(r=>{if(r.st&&!r.alt&&!on[8])return;const t=r.alt&&!on[8]?r.alt:r.t;u.set(t,(u.get(t)||0)+r.n);});return u;}
 function hwFill(){if(!HREC)return;const {b,s}=hwBuy(),u=hwUse(),all=new Map();[b,s].forEach(m=>m.forEach((e,t)=>{const a=all.get(t)||{n:0,a:false};a.n+=e.n;a.a=a.a||e.a;all.set(t,a);}));
  document.querySelectorAll('[data-hw]').forEach(el=>{const [w,t]=el.dataset.hw.split('|'),m=w=='b'?b:w=='s'?s:all,e=m.get(t);el.textContent=e?(e.a?'about ':'')+e.n:'0';});
  let nb=0;all.forEach((e,t)=>{if(/bolt$/.test(t))nb+=e.n;});document.querySelectorAll('[data-nuts]').forEach(el=>el.textContent=nb);document.querySelectorAll('[data-washers]').forEach(el=>el.textContent=2*nb-NBW);document.querySelectorAll('[data-bigw]').forEach(el=>el.textContent=NBW);
- document.querySelectorAll('[data-key]').forEach(el=>el.textContent='('+(u.get(el.dataset.key)||0)+')');}
+ document.querySelectorAll('[data-key]').forEach(el=>el.textContent='('+(u.get(el.dataset.key)||0)+')');priceFill();}
 function trays(k,draw,lines){const used=new Map(),tot=new Map();HREC.forEach(r=>{if(!r.drawn||(r.st&&!r.alt&&!on[8]))return;const n=r.alt&&!on[8]?r.alt:r.t;tot.set(n,(tot.get(n)||0)+r.n);if(k>=0&&(r.i<k||(draw&&r.i==k)))used.set(n,(used.get(n)||0)+r.n);});
  TR.forEach(T=>{const tt=tot.get(T.t)||0,left=tt-(used.get(T.t)||0);T.g.visible=tt>0;if(!T.ctx||T.shown===left)return;T.shown=left;const c=T.ctx;c.clearRect(0,0,256,128);c.fillStyle='#2b2f36';c.textAlign='center';
   c.font='bold 26px sans-serif';c.fillText(T.t.replace('structural screw','structural').replace('wood screw','wood screw'),128,44);c.font='bold 40px sans-serif';c.fillText(left+' left',128,98);T.tex.needsUpdate=true;});
