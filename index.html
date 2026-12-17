@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 184</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 185</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -1059,10 +1059,11 @@ const tapeG=new THREE.Group();pile.add(tapeG);const tapeY=new THREE.MeshLambertM
 // the one tape measure used everywhere: in its own frame the blade runs along +z from the hook at 0 to the case at L, face up (+y);
 // the steel hook lip hangs down (-y) over the end it is hooked on, and the square case sits at the far end
 const tapeM=new THREE.MeshLambertMaterial({color:0x9e9e9e}),tapeC=new THREE.MeshLambertMaterial({color:0x333333});
-function tapeAsset(L){const g=new THREE.Group(),bx=(sx,sy,sz,px,py,pz,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(px,py,pz);g.add(o);};
+function tapeAsset(L,nc){   // nc: blade, ticks and hook only, no case
+const g=new THREE.Group(),bx=(sx,sy,sz,px,py,pz,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(px,py,pz);g.add(o);};
  bx(2,.1,L,0,0,L/2,tapeY);for(let i=1;i<L;i++)bx(i%12?.5:1.2,.12,.08,-(i%12?.75:.4),.02,i,tapeK);
  bx(2.2,.06,.9,0,.08,.4,tapeM);bx(2.2,1.4,.12,0,-.66,-.06,tapeM);   // hook: rivet plate on the blade, lip bent down over the end
- bx(3.4,3.4,3.4,0,1.2,L+1.6,tapeY);bx(3.5,1,3.5,0,1.9,L+1.6,tapeC);bx(1.2,.6,.6,0,2.95,L+1.2,tapeC);   // square case, dark band, lock button
+ if(!nc){bx(3.4,3.4,3.4,0,1.2,L+1.6,tapeY);bx(3.5,1,3.5,0,1.9,L+1.6,tapeC);bx(1.2,.6,.6,0,2.95,L+1.2,tapeC);}   // square case, dark band, lock button
  return g;}
 function tape(bi){while(tapeG.children.length)tapeG.remove(tapeG.children[0]);if(bi==null)return;if(/AdvanTech/.test(BOARDS[bi].gname))return sheetTape(BOARDS[bi]);const b=BOARDS[bi],d=b.segs[0].userData.dim,w=d[0],h=d[1],x=b.g.position.x+w/2+1.6,y=h+.4,z0=b.g.position.z-48;
  const bx=(sx,sy,sz,px,py,pz,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(px,py,pz);tapeG.add(o);};
@@ -1083,31 +1084,44 @@ var tTx={};function tTex(s){if(tTx[s]!==undefined)return tTx[s];const cv=documen
 function tLab(s,h){const t=tTex(s);if(!t)return null;const m=new THREE.Mesh(new THREE.PlaneGeometry(h*8/3,h),new THREE.MeshBasicMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-2}));
  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,1,0)));return m;}
 // place a row of flat labels beside a tape (local x across, z along); a label that would overlap the one before it moves one column further out
-function tLabs(list,g,x0,y){let lz=-1e9,lh=0,col=0;list.forEach(([s,z,h])=>{const m=tLab(s,h);if(!m)return;const w=h*8/3;col=(z-h/2<lz+lh/2+.2)?col+1:0;
- m.position.set(x0+w/2+col*(1.6*8/3+.3),y,z);g.add(m);lz=z;lh=h;});}
+function tLabs(list,g,x0,y,sg=1){const bxs=[];let lz=-1e9,lh=0,col=0;list.forEach(([s,z,h])=>{const w=h*8/3;col=(z-h/2<lz+lh/2+.2)?col+1:0;const cx=sg*(x0+w/2+col*(1.6*8/3+.3));
+ bxs.push([[cx-w/2,y-.2,z-h/2],[cx+w/2,y+.2,z+h/2]]);lz=z;lh=h;if(!g)return;const m=tLab(s,h);if(m){m.position.set(cx,y,z);g.add(m);}});return bxs;}   // returns each label's box, so a tape can check where its numbers land
 // assembly steps in three parts: A puts the piece in place against the pieces already there (blue),
 // B lays the same yellow tape on the model from the point to measure from, C turns the wood see-through to show the bolts and screws
 var mG=new THREE.Group();scene.add(mG);
 function clearM(){if(!mG)return;while(mG.children.length)mG.remove(mG.children[0]);}
-function tapeAt(o,dir,marks,nrm){   // hooked at o, running along dir, a red mark and number at each distance
- const g=new THREE.Group(),bx=(sx,sy,sz,px,py,pz,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);q.position.set(px,py,pz);g.add(q);},L=Math.max(Math.ceil(marks[marks.length-1])+3,6);
- g.add(tapeAsset(L));   // the shared tape measure: blade, ticks, hook and case
- marks.forEach(p=>bx(2.6,.16,.15,0,.04,p,tapeR));tLabs(marks.map(p=>[fr(p),p,1.6]),g,1.3,.12);
- const Z=dir.clone().normalize(),Y=nrm.clone().normalize(),X=Y.clone().cross(Z);g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));g.position.copy(o);mG.add(g);}
-function tapesFor(s,draw){const out=[],b=s.bx;if(!b)return out;const V=THREE.Vector3,c=c3(b),z=b.getSize(new V()),sd=v=>v>=0?1:-1;
+function tapeAt(o,dir,marks,nrm,alt,multi,PB,TB){   // hooked at o, running along dir, a red mark and number at each distance
+ const L=Math.max(Math.ceil(marks[marks.length-1])+3,6),V=THREE.Vector3,PB0=PB||[],TB0=TB||[],LL=marks.map(p=>[fr(p),p,1.6]);
+ const mx=(o,n)=>{const Z=dir.clone().normalize(),Y=n.clone().normalize(),X=Y.clone().cross(Z);return new THREE.Matrix4().makeBasis(X,Y,Z).setPosition(o);};
+ const wb=(m,a,b)=>{const B=new THREE.Box3();for(const x of [a[0],b[0]])for(const y of [a[1],b[1]])for(const z of [a[2],b[2]])B.expandByPoint(new V(x,y,z).applyMatrix4(m));return B;};
+ const hits=B=>{const q=B.clone().expandByScalar(-.1);return PB0.concat(TB0).some(b=>b.intersectsBox(q));};
+ const blade=m=>wb(m,[-1.4,-.1,.5],[1.4,.3,L]),cs=m=>wb(m,[-1.75,-.5,L-.1],[1.75,3,L+3.4]),labs=(m,sg)=>tLabs(LL,null,1.3,.12,sg).map(([a,b])=>wb(m,a,b));
+ // every side beside the part: the tape on either face, its numbers on either side of the blade; best facing the camera first, first one with nothing in the way wins
+ const C=[[o,nrm]].concat(alt?[alt]:[]).flatMap(([oo,nn])=>[0,1.4,-1.4].flatMap(sh=>[1,-1].map(sg=>{const m0=mx(oo,nn),X=new V().setFromMatrixColumn(m0,0),m=mx(oo.clone().addScaledVector(X,sh),nn),f=cam.position.clone().sub(oo).normalize().dot(nn.clone().normalize());return {m,sg,f,sh:Math.abs(sh)};}))).sort((a,b)=>b.f-a.f||a.sh-b.sh);   // slid to either edge too, in case the blade overhangs onto a neighbor
+ let pick=C.find(c=>!hits(blade(c.m))&&!labs(c.m,c.sg).some(hits));if(!pick){pick=C[0];(window.__tapeFallback=window.__tapeFallback||new Set()).add(window.__tapeStep);}
+ const M=pick.m,nc=!!multi||hits(cs(M));   // more than one tape, or the case would sit in something: just the flat blade
+ const g=new THREE.Group(),bx=(sx,sy,sz,px,py,pz,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);q.position.set(px,py,pz);g.add(q);};
+ g.add(tapeAsset(L,nc));
+ marks.forEach(p=>bx(2.6,.16,.15,0,.04,p,tapeR));tLabs(LL,g,1.3,.12,pick.sg);
+ M.decompose(g.position,g.quaternion,g.scale);mG.add(g);TB0.push(blade(M),...labs(M,pick.sg));if(!nc)TB0.push(cs(M));}
+function tapesFor(s,draw){const out=[],TQ=[],b=s.bx;if(!b)return out;const V=THREE.Vector3,c=c3(b),z=b.getSize(new V()),sd=v=>v>=0?1:-1;
  if(s.mb&&!s.mb.no){const d=b.min.y-s.mb.y;if(d>.05){const cap=!!s.objs[0].userData.cap,mk=cap?[d,b.max.y-s.mb.y]:[d];
   out.push(`On the model, the yellow tape hooks on ${s.mb.ref} and runs straight up beside the piece. The red mark at ${fr(d)} in is its bottom edge`+(cap?`, and the one at ${fr(mk[1])} in is its top edge.`:'.'));
   if(draw){const o=new V(),n=new V();o.y=s.mb.y;
-   if(isV(b)){const sx=sd(c.x);o.x=sx>0?b.max.x+1.2:b.min.x-1.2;o.z=c.z;n.x=sx;}
-   else{const a=z.x>z.z?'x':'z',q=a=='x'?'z':'x',sq=sd(c[q]);o[a]=Math.abs(b.max[a])>Math.abs(b.min[a])?b.max[a]-1:b.min[a]+1;o[q]=sq>0?b.max[q]+1.2:b.min[q]-1.2;n[q]=sq;}
-   tapeAt(o,new V(0,1,0),mk,n);}}}
+   const o2=new V(),n2=new V();o2.y=s.mb.y;
+   if(isV(b)){const sx=sd(c.x);o.x=sx>0?b.max.x+1.2:b.min.x-1.2;o.z=c.z;n.x=sx;o2.x=sx>0?b.min.x-1.2:b.max.x+1.2;o2.z=c.z;n2.x=-sx;}
+   else{const a=z.x>z.z?'x':'z',q=a=='x'?'z':'x',sq=sd(c[q]);o[a]=o2[a]=Math.abs(b.max[a])>Math.abs(b.min[a])?b.max[a]-1:b.min[a]+1;o[q]=sq>0?b.max[q]+1.2:b.min[q]-1.2;n[q]=sq;o2[q]=sq>0?b.min[q]-1.2:b.max[q]+1.2;n2[q]=-sq;}
+   TQ.push([o,new V(0,1,0),mk,n,[o2,n2]]);}}}
  const bs=(s.hw||[]).filter(f=>{const p=f.geometry&&f.geometry.parameters;return p&&BM.has(O.get(f.material)||f.material)&&Math.abs(p.radiusTop-.19)<.01;});
  if(bs.length){const L=['x','y','z'].reduce((a,k)=>z[k]>z[a]?k:a,'x'),EN={x:['wall-side','room-side'],z:['headboard','ladder'],y:['bottom','top']}[L],lo=new Set(),hi=new Set();
   bs.forEach(f=>{const p=f.getWorldPosition(new V()),dm=p[L]-b.min[L],dM=b.max[L]-p[L];if(L=='y'||dm<=dM)lo.add(Math.round(dm*8)/8);else hi.add(Math.round(dM*8)/8);});
   [[lo,1],[hi,-1]].forEach(([S,sg])=>{if(!S.size)return;const mk=[...S].sort((a,b)=>a-b);out.push(`The tape on the board hooks on its ${EN[sg>0?0:1]} end. Each red mark is a bolt hole: ${mk.map(fr).join(', ')} in.`);
    if(!draw)return;const o=c.clone(),dir=new V(),n=new V();dir[L]=sg;o[L]=sg>0?b.min[L]:b.max[L];
-   if(L=='y'){const sz=sd(c.z);o.z=sz>0?b.max.z+1.2:b.min.z-1.2;n.z=sz;}else{o.y=b.max.y+.3;n.y=1;}
-   tapeAt(o,dir,mk,n);});}
+   const o2=o.clone(),n2=new V();
+   if(L=='y'){const sz=sd(c.z);o.z=sz>0?b.max.z+1.2:b.min.z-1.2;n.z=sz;o2.z=sz>0?b.min.z-1.2:b.max.z+1.2;n2.z=-sz;}else{o.y=b.max.y+.3;n.y=1;o2.y=b.min.y-.3;n2.y=-1;}
+   TQ.push([o,dir,mk,n,[o2,n2]]);});}
+ if(draw&&TQ.length){const i=STEPS.indexOf(s),PB=[],TB=[];for(let j=0;j<=i;j++)if(STEPS[j].bx&&(on[8]||!stS(j)))PB.push(STEPS[j].bx);window.__tapeStep=i;   // pieces in place, this one included
+  TQ.forEach(q=>tapeAt(q[0],q[1],q[2],q[3],q[4],TQ.length>1,PB,TB));}
  return out;}
 function refsOf(i){const s=STEPS[i];if(!s.bx)return [];const b=s.bx.clone().expandByScalar(.1),r=[];for(let j=0;j<i;j++)if(STEPS[j].bx&&STEPS[j].bx.intersectsBox(b)&&(on[8]||!stS(j)))r.push(j);return r;}
 function stepParts(s,i,tx){const RB=/^Mark the bolt holes|[Mm]easure|off the floor|up from|down from| in from|stick out|short of|flush with|gap from|^Hook /,RC=/[Ff]asten|Clamp|[Dd]rill|bolt|screw|washer|pilot|countersink|spade bit|[Gg]lue|Tighten/,P=[[],[],[]];
