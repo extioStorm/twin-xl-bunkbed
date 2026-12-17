@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 186</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 187</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -1131,6 +1131,8 @@ function stepParts(s,i,tx){const RB=/^Mark the bolt holes|[Mm]easure|off the flo
  if(rn.length)P[0].push(`Line it up against the pieces shown in blue: ${rn.join('; ')}.`);
  P[1].push(...tapesFor(s,false));
  const h=hwTxt(s.hw&&s.hw.length?s.hw:s.nm?[]:s.objs);if(h)P[2].push(`The wood turns see-through so you can check that the ${/bolt/.test(h)?'bolts, washers and nuts':'screws'} sit like this once they are in.`);
+ if(tx.some(t=>/[Dd]rill/.test(t))){const g=[];if(P[1].length)g.push('to find the spot, see B · Measure');if(P[2].length)g.push((DW?'to see how it sits inside':'for the drilling and how it sits inside')+', see C · X-ray');   // drilling steps point to the other tabs
+  const t=(DW?'Drill the holes first.':'')+(g.length?(DW?' ':'')+g.join('; ').replace(/^t/,'T').replace(/^f/,'F')+'.':'');if(t&&g.length)P[0].unshift(t);}
  return P;}
 var OV=[],TN=new WeakMap(),GH=new WeakMap();
 function ovClear(){if(!OV)return;while(OV.length){const [o,k,v]=OV.pop();o[k]=v;}}
