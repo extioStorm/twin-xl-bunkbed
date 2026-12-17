@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 205</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 206</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -227,7 +227,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 const XB=/[?&]x=1/.test(location.search),SN=[1.5,3.5];   // SN: the notch in each back corner of an AdvanTech step, along and across
 document.documentElement.classList.toggle('xb',XB);{const st=document.createElement('style');st.textContent='html:not(.xb) .xo{display:none!important}html.xb .so{display:none!important}';document.head.append(st);}   // Try: X brace ends
 const W=38.5,L=80.5,SPLIT=22,SPLIT2=48,TOP=72,Y0B=2.5,Y0T=48.5;
-const C={post:0x9c6a3c,spacer:0xe6261f,two:0xd9a866,one:0xeccb8f,dowel:0x6b3f1d,splint:0xe6261f,bolt:0x2b2f36,mat:0x7d97d6,ply:0x5fa36b};
+const C={post:0x9c6a3c,spacer:0x9c6a3c,two:0xd9a866,one:0xeccb8f,dowel:0x6b3f1d,splint:0xd9a866,bolt:0x2b2f36,mat:0x7d97d6,ply:0x5fa36b};
 
 const cuts=[
  ['Posts'],
@@ -304,6 +304,7 @@ floor.rotation.x=-Math.PI/2;scene.add(floor);
 
 const mats={};
 const mat=(c,o)=>{const k=c+'_'+(o||1);return mats[k]||(mats[k]=new THREE.MeshLambertMaterial({color:c,transparent:!!o,opacity:o||1}));};
+const SEE=.2,HLC=0x7a4a00;   // one see-through level and one highlight color, used everywhere
 const edgeM=new THREE.LineBasicMaterial({color:0x3a2a1a,transparent:true,opacity:.35});
 const G={};
 ['bottom','top','guard','splint','dowel','stair','cubby'].forEach(n=>{G[n]=new THREE.Group();});
@@ -595,10 +596,11 @@ function applyVis(){ovClear();
  vis.forEach((v,g)=>g.visible=v);
  const tm=matT.children[0];tm.scale.z=on[9]?75/80:1;tm.position.z=on[9]?(shelfHead?2.5:-2.5):0;G.cubby.scale.z=shelfHead?-1:1;   // regular twin with the cubby, twin XL without
  if(lifted){G.splint.visible=false;fastR.visible=false;badB.visible=false;}
- const xr=on[6]||on[7]||stage>0;
- postM.forEach(m=>{m.material=mat(m.userData.c,(xr||lifted)?.4:0);});
- {const see=on[6]&&stage==0&&!cutMode,rev=new Map(Object.entries(mats).map(([k,v])=>[v,+k.split('_')[0]])),WD=new Set([C.two,C.one,C.splint,C.ply]);   // with Bolts and screws on, every board turns see-through so the screws inside show
-  scene.traverse(o=>{if(!o.isMesh||postM.includes(o))return;if(see){if(o.userData.m0)return;const c=rev.get(o.material);if(WD.has(c)&&!o.material.transparent){o.userData.m0=o.material;o.material=mat(c,.35);}}else if(o.userData.m0){o.material=o.userData.m0;delete o.userData.m0;}});}
+
+ const see=on[6]&&!cutMode;   // see-through: Bolts and screws on (or C · X-ray in the guide), the same everywhere
+ postM.forEach(m=>{m.material=mat(m.userData.c,(see||lifted)?SEE:0);});
+ {rev=new Map(Object.entries(mats).map(([k,v])=>[v,+k.split('_')[0]])),WD=new Set([C.two,C.one,C.splint,C.ply]);   // with Bolts and screws on, every board turns see-through so the screws inside show
+  scene.traverse(o=>{if(!o.isMesh||postM.includes(o))return;if(see){if(o.userData.m0)return;const b=O.get(o.material)||o.material,c=rev.get(b);if(WD.has(c)&&!b.transparent){o.userData.m0=b;o.material=mat(c,SEE);}}else if(o.userData.m0){o.material=o.userData.m0;delete o.userData.m0;}});}
  applyPaint();if(stage>0)buildVis();else{ALLB.forEach(g=>hl(g,false));STEPS.forEach(s=>s.objs.forEach(o=>o.visible=true));}
  if(cutMode)ALLB.forEach(g=>g.visible=false);
  if(!on[8])G.stair.visible=false;
@@ -734,7 +736,7 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
    s.lbl=s.objs[0].userData.cap?`${s.stg}. ${s.objs[0].userData.cap}`+(h?` Fasteners here: ${h}.`+drl(h):''):`${s.stg}. ${cF}Add the ${s.nm}`+(onX?`, against the ${onX}`:'')+`. ${meas(s.bx,bse,ups,rf,cb||/diagonal|handrail|dowel/.test(s.nm))}${fx}${cL}`;s.mb={y:bse,ref:cb?'the bottom of the shelf box':rf,no:/diagonal|handrail|dowel/.test(s.nm)};}}
  const lt=hwTxt(left2);if(lt)STEPS.push({si,objs:left2,lbl:`${lbl}. Remaining fasteners: ${lt}.${drl(lt)}`});else if(STEPS.length>s0)STEPS[STEPS.length-1].objs.push(...left2);});
 function hl(g,on){g.traverse(m=>{if(!m.isMesh)return;const cur=m.material;
- if(on){if(O.has(cur))return;let h=H.get(cur);if(!h){h=cur.clone();h.emissive.setHex(0x7a4a00);H.set(cur,h);O.set(h,cur);}h.color.copy(cur.color);h.map=cur.map;h.opacity=cur.opacity;m.material=h;}
+ if(on){if(O.has(cur))return;let h=H.get(cur);if(!h){h=cur.clone();h.emissive.setHex(HLC);H.set(cur,h);O.set(h,cur);}h.color.copy(cur.color);h.map=cur.map;h.opacity=cur.opacity;m.material=h;}
  else if(O.has(cur))m.material=O.get(cur);});}
 const bRow=document.createElement('div');bRow.className='row';
 const cap=document.createElement('p');cap.style.cssText='font-weight:600;margin:10px 0 0;display:none';
@@ -957,7 +959,7 @@ function setPile(mode,k){   // all: every board marked; cut: boards before card 
  const cur=new Set(mode=='cut'&&k>=0?CUTS[k].bs:[]),bef=new Set(mode=='cut'?CUTS.slice(0,Math.max(0,k)).flatMap(c=>c.bs):[]);
  pile.children.forEach(c=>{if(c.userData.stair!=null)c.visible=on[8]||!c.userData.stair;});BOARDS.forEach(b=>b.g.visible=on[8]||!b.stair);
  BOARDS.forEach((b,i)=>{const st=b.spare?0:mode=='all'?1:mode=='done'?2:cur.has(i)?1:bef.has(i)?2:0;
-  b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});trays(-1,false,false);const tb=mode=='cut'&&k>=0?CUTS[k].bs[0]:null;
+  b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?HLC:0);});});trays(-1,false,false);const tb=mode=='cut'&&k>=0?CUTS[k].bs[0]:null;
  BOARDS.forEach(b=>{if(b.x0!=null)b.g.position.x=b.x0;});if(tb!=null&&!/AdvanTech/.test(BOARDS[tb].gname)){const cb=BOARDS[tb];BOARDS.forEach(b=>{if(b!==cb&&b.x0!=null&&b.g.position.z==cb.g.position.z&&b.x0>cb.x0)b.g.position.x+=12;if(cb.segs.some(s=>s.userData.feat))BOARDS.forEach(b=>{if(b!==cb&&b.x0!=null&&b.g.position.z==cb.g.position.z&&b.x0<cb.x0)b.g.position.x-=14;});});}   // slide the boards beside it over so the tape and its numbers have room
  tape(tb);render();}
 // hardware trays: one per bolt length and screw type in a row in front of the bed; each step takes its fasteners and draws a faint gray line
@@ -1120,12 +1122,12 @@ var OV=[],TN=new WeakMap(),GH=new WeakMap();
 function ovClear(){if(!OV)return;while(OV.length){const [o,k,v]=OV.pop();o[k]=v;}}
 function ovSet(o,k,v){OV.push([o,k,o[k]]);o[k]=v;}
 function tint(m){let t=TN.get(m);if(!t){t=m.clone();if(t.emissive)t.emissive.setHex(0x0d3f8a);TN.set(m,t);}return t;}
-function ghost(m){let t=GH.get(m);if(!t){t=m.clone();t.transparent=true;t.opacity=.13;t.depthWrite=false;GH.set(m,t);}return t;}
+function ghost(m){let t=GH.get(m);if(!t){t=m.clone();t.transparent=true;t.opacity=SEE;t.depthWrite=false;GH.set(m,t);}return t;}
 function xray(s){const keep=new Set(s.objs);ALLB.forEach(g=>g.traverse(o=>{if(!o.visible)return;if(o.isMesh){if(!HW.has(O.get(o.material)||o.material))ovSet(o,'material',ghost(o.material));}else if(o.isLineSegments&&!keep.has(o))ovSet(o,'visible',false);}));}
 function partUI(d,p){d.dataset.pt=p;d.querySelectorAll('.gab button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p==p));d.querySelectorAll('.gp').forEach(u=>u.hidden=+u.dataset.p!=p);}
 function partView(d,p,mv){   // mv: arriving at a new step, the only time the view moves; switching A, B and C keeps it
 const i=+d.dataset.i,s=STEPS[i];if(!s)return;const bt=d.querySelector(`.gab button[data-p="${p}"]`);if(bt&&bt.disabled)p=0;partUI(d,p);ovClear();clearM();
- if(p==0)refsOf(i).forEach(j=>STEPS[j].objs.forEach(o=>{if(o.isMesh&&!HW.has(O.get(o.material)||o.material))ovSet(o,'material',tint(o.material));}));else if(p==1)tapesFor(s,true);else xray(s);
+ if(p==1)tapesFor(s,true);else xray(s);
  gsz.textContent=(d.dataset.gt||'')+' · '+['A: place it','B: measure','C: X-ray'][p];
  if(mv)gFocus(s);render();}
 
@@ -1149,7 +1151,7 @@ const arrowG=new THREE.Group();scene.add(arrowG);const arM=new THREE.MeshBasicMa
 function pileStep(k,draw){   // build steps: pieces already used leave the floor; this step's floor piece glows and a line arcs from it to its spot on the bed
  while(arrowG.children.length)arrowG.remove(arrowG.children[0]);const segs=[];
  for(let j=0;j<=k&&j<STEPS.length;j++)STEPS[j].objs.forEach(o=>{const s=o.userData.pileSeg;if(!s)return;if(j<k){s.visible=false;return;}if(!draw)return;
-  s.material.emissive.setHex(0x7a3d00);segs.push(s);const a=new THREE.Box3().setFromObject(s).getCenter(new THREE.Vector3()),b=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+  s.material.emissive.setHex(HLC);segs.push(s);const a=new THREE.Box3().setFromObject(s).getCenter(new THREE.Vector3()),b=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
   const m=a.clone().lerp(b,.5);m.y=Math.max(a.y,b.y)+35;const cv=new THREE.QuadraticBezierCurve3(a,m,b);arrowG.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.45,6),arM));
   const hd=new THREE.Mesh(new THREE.ConeGeometry(1.6,5,10),arM);hd.position.copy(cv.getPoint(.97));hd.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),cv.getTangent(.97));arrowG.add(hd);});
  while(labG.children.length)labG.remove(labG.children[0]);if(draw&&STEPS[k]&&STEPS[k].nm){const ms=STEPS[k].objs.filter(o=>o.isMesh&&o.userData.pileSeg&&o.userData.pileSeg.userData.pile&&o.userData.pileSeg.userData.pile.lab);
@@ -1162,7 +1164,7 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!pile.visible||!pd||Math
  pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pv,cam);const sh=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};let hit=ray.intersectObjects(pile.children,true).find(h=>sh(h.object)&&(h.object.userData.pile||h.object.userData.dot));if(hit&&hit.object.userData.dot)hit={object:hit.object.userData.dot};
  if(pickM){pickM.material.emissive.setHex(0);pickM=null;}
  if(!hit){tip.style.display='none';render();return;}
- const u=hit.object.userData.pile;pickM=hit.object;pickM.material.emissive.setHex(0x7a3d00);
+ const u=hit.object.userData.pile;pickM=hit.object;pickM.material.emissive.setHex(HLC);
  const fl=v=>{const n=Math.round(v*16)/16,w0=Math.floor(n),q=Math.round((n-w0)*16);if(!q)return ''+w0;let a=q,d=16;while(a%2==0){a/=2;d/=2;}return (w0?w0+'-':'')+a+'/'+d;};
  tip.innerHTML=`<b>${u.piece}</b>${u.lab?` (write <b>${u.lab}</b> on it)`:''}${u.len&&!/Offcut|Spare/.test(u.piece)?(u.about?', about '+fl(u.len-2)+' in. Cut it a couple of inches long and trim it in place.':', cut to '+fl(u.len)+' in'):''}<br><small>${u.board}${u.spare?'':': '+u.list.join('; ')}${u.left!=null&&!u.spare?`. About ${Math.round(u.left)} in left over.`:''} Each dark line is a saw cut.</small>${u.holes?`<br><span style="color:#c62828">Red dots: ${u.holes}.</span>`:''}`;tip.style.display='block';render();});
 {const b=document.createElement('button');b.textContent='Lumber pile';b.setAttribute('aria-pressed','false');
