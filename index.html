@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 206</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 207</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -597,7 +597,7 @@ function applyVis(){ovClear();
  const tm=matT.children[0];tm.scale.z=on[9]?75/80:1;tm.position.z=on[9]?(shelfHead?2.5:-2.5):0;G.cubby.scale.z=shelfHead?-1:1;   // regular twin with the cubby, twin XL without
  if(lifted){G.splint.visible=false;fastR.visible=false;badB.visible=false;}
 
- const see=on[6]&&!cutMode;   // see-through: Bolts and screws on (or C · X-ray in the guide), the same everywhere
+ const see=on[6]&&stage==0&&!cutMode;   // see-through: Bolts and screws in the normal view; in the guide only C · X-ray
  postM.forEach(m=>{m.material=mat(m.userData.c,(see||lifted)?SEE:0);});
  {rev=new Map(Object.entries(mats).map(([k,v])=>[v,+k.split('_')[0]])),WD=new Set([C.two,C.one,C.splint,C.ply]);   // with Bolts and screws on, every board turns see-through so the screws inside show
   scene.traverse(o=>{if(!o.isMesh||postM.includes(o))return;if(see){if(o.userData.m0)return;const b=O.get(o.material)||o.material,c=rev.get(b);if(WD.has(c)&&!b.transparent){o.userData.m0=b;o.material=mat(c,SEE);}}else if(o.userData.m0){o.material=o.userData.m0;delete o.userData.m0;}});}
@@ -1062,7 +1062,7 @@ function tLab(s,h){const t=tTex(s);if(!t)return null;const m=new THREE.Mesh(new 
 // place a row of flat labels beside a tape (local x across, z along); a label that would overlap the one before it moves one column further out
 function tLabs(list,g,x0,y,sg=1){const bxs=[];let lz=-1e9,lh=0,col=0;list.forEach(([s,z,h])=>{const w=h*8/3;col=(z-h/2<lz+lh/2+.2)?col+1:0;const cx=sg*(x0+w/2+col*(1.6*8/3+.3));
  bxs.push([[cx-w/2,y-.2,z-h/2],[cx+w/2,y+.2,z+h/2]]);lz=z;lh=h;if(!g)return;const m=tLab(s,h);if(m){m.position.set(cx,y,z);g.add(m);}});return bxs;}   // returns each label's box, so a tape can check where its numbers land
-// assembly steps in three parts: A puts the piece in place against the pieces already there (blue),
+// assembly steps in three parts: A puts the piece in place against the pieces already there,
 // B lays the same yellow tape on the model from the point to measure from, C turns the wood see-through to show the bolts and screws
 var mG=new THREE.Group();scene.add(mG);
 function clearM(){if(!mG)return;while(mG.children.length)mG.remove(mG.children[0]);}
@@ -1112,7 +1112,7 @@ function stepParts(s,i,tx){const RB=/^Mark the bolt holes|[Mm]easure|off the flo
  const DW=/dowel/.test(s.nm||'');   // dowel holes get drilled before the dowel goes in, so the whole how-to stays in A, in order
  tx.forEach(t=>P[DW?0:RB.test(t)?1:RC.test(t)?2:0].push(t));
  const rn=[...new Set(refsOf(i).map(j=>STEPS[j].nm).filter(Boolean))];if(!P[0].length)P[0].push(`Put the ${s.nm||'fasteners'} in place, shown in orange.`);
- if(rn.length)P[0].push(`Line it up against the pieces shown in blue: ${rn.join('; ')}.`);
+ if(rn.length)P[0].push(`Line it up against the ${rn.join('; ')}.`);
  P[1].push(...tapesFor(s,false));
  const h=hwTxt(s.hw&&s.hw.length?s.hw:s.nm?[]:s.objs);if(h)P[2].push(`The wood turns see-through so you can check that the ${/bolt/.test(h)?'bolts, washers and nuts':'screws'} sit like this once they are in.`);
  if(tx.some(t=>/[Dd]rill/.test(t))){const g=[];if(P[1].length)g.push('to find the spot, see B · Measure');if(P[2].length)g.push((DW?'to see how it sits inside':'for the drilling and how it sits inside')+', see C · X-ray');   // drilling steps point to the other tabs
