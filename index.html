@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 181</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 182</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -103,7 +103,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>8 ft 2x6</td><td class="n" data-lb="2x6 for the stairs">4</td><td>The four diagonals, one board each.</td></tr>
 <tr><td>8 ft 2x2</td><td class="n" data-lb="2x2">7</td><td>Handrail and spindles. 6 are needed, 1 is a spare.</td></tr>
 <tr><td>8 ft 1x4</td><td class="n" data-lb="1x4 for the stairs">1</td><td>Top landing guard.</td></tr>
-<tr><td>4 × 8 ft sheet of 23/32 in AdvanTech</td><td class="n">1</td><td>Four steps, two shelves and three brace panels. Rip it into two 18 in strips yourself at home (some stores will cut it if you ask); the 12 in strip left over gives the brace panels.</td></tr>
+<tr><td>4 × 8 ft sheet of 23/32 in AdvanTech</td><td class="n" data-lb="AdvanTech sheet">1</td><td>Four steps, two shelves and three brace panels. Rip it into two 18 in strips yourself at home (some stores will cut it if you ask); the 12 in strip left over gives the brace panels.</td></tr>
 <tr class="grp"><td colspan="3">Bolts</td></tr>
 <tr><td>3/8 × 5-1/2 in hex bolts</td><td class="n" data-hw="s|3/8 × 5-1/2 bolt">5</td><td>Floor boards to the top end frame.</td></tr>
 <tr><td>3/8 × 7 in hex bolts</td><td class="n" data-hw="s|3/8 × 7 bolt">5</td><td>Through the bed's rails into the back diagonals (3), and through the top upright and the front upper diagonal into the top end post (1).</td></tr>
@@ -220,7 +220,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <h2>Cut list</h2>
 <p class="lead">Actual sizes used: 4x4 = 3.5 × 3.5, 2x4 = 1.5 × 3.5, 1x4 = 0.75 × 3.5. Lengths in inches.</p>
 <table class="stack" id="cuts"><thead><tr><th>Part</th><th>Board</th><th>Count</th><th>Length</th></tr></thead><tbody></tbody></table>
-<p style="margin-top:12px"><b>Rough buy list:</b> 4 × 8 ft 4x4, 21 × 8 ft 2x4 (9 of them for the stairs), 5 × 8 ft 2x6 (1 for the two flat end boards, 4 for the stair diagonals), 31 × 8 ft 1x4, 7 × 8 ft 2x2, one 4 × 8 ft sheet of 23/32 in AdvanTech subfloor for the four steps, two shelves and three brace panels (you rip it into two 18 in strips at home; some stores will cut it if you ask), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
+<p style="margin-top:12px"><b>Rough buy list:</b> <span data-lb="4x4">4</span> × 8 ft 4x4, <span data-lb="2x4 for the bed|2x4 for the stairs">21</span> × 8 ft 2x4 (<span data-lb="2x4 for the stairs">9</span> of them for the stairs), <span data-lb="2x6|2x6 for the stairs">5</span> × 8 ft 2x6 (<span data-lb="2x6">1</span> for the two flat end boards, <span data-lb="2x6 for the stairs">4</span> for the stair diagonals), <span data-lb="1x4 for the bed|1x4 for the stairs">31</span> × 8 ft 1x4, <span data-lb="2x2">7</span> × 8 ft 2x2, <span data-lb="AdvanTech sheet">1</span> sheet of 4 × 8 ft 23/32 in AdvanTech subfloor for the four steps, two shelves and three brace panels (you rip it into two 18 in strips at home; some stores will cut it if you ask), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
 
 </details>
 <details class="sec"><summary>Where every bolt and screw goes<small>Each joint, its fastener and where it sits</small></summary>
@@ -936,6 +936,10 @@ const PID={'4x4, 22 in':'B1','4x4, 26 in':'B2','4x4, 24 in':'B3','2x4, 23-1/2 in
  '1x4, 38 in':'H1','1x4, 36-1/2 in':'H2','1x4, 14 in':'H3','top frame post, front':'S1','top frame post, back':'S1','2x4, 11 in':'S2','floor board, front':'S7','floor board, back':'S7','lower diagonal, front':'S4','lower diagonal, back':'S4','2x4, 21 in':'S16','2x4, 39-3/16 in':'S17','upper diagonal, front':'S5','diagonal block, back':'S3','shelf support post, lower':'S18','shelf support post, middle':'S18','shelf support post, upper':'S18','brace panel, lower':'S20','brace panel, middle':'S20','brace panel, upper':'S20','upper diagonal, back':'S6',
  '2x4, 46-1/2 in':'S8','2x4, 52-5/8 in':'S8','2x4, 28-1/8 in':'S8','AdvanTech step 1, 18 × 52-1/2 in':'S9','AdvanTech step 2, 18 × 39-3/4 in':'S10','AdvanTech step 3, 18 × 27 in':'S19','AdvanTech step 4, 18 × 14-1/4 in':'S11',
  'sloped handrail, 2x2, about 39 in':'S13','flat handrail, 2x2, about 27 in':'S14','1x4, 22-1/2 in':'S15'};
+// the parts table's lengths come from the model: each ID's pieces give the length in their names, written into the row when they all agree
+function tieParts(){const RX=/, (?:[\d\-\/]+ × )?([\d\-\/]+) in\b/;document.querySelectorAll('table.stack tr').forEach(tr=>{const td=tr.children;if(td.length<2||!/^[BSH]\d+$/.test(td[0].textContent))return;
+ const L=new Set(STEPS.filter(s=>{try{return pid(s)==td[0].textContent;}catch(e){return false;}}).map(s=>(RX.exec(s.nm||'')||[])[1]).filter(Boolean));if(L.size!=1||!RX.test(td[1].textContent))return;
+ const v=[...L][0];td[1].textContent=td[1].textContent.replace(RX,m=>m.replace(RX.exec(m)[1]+' in',v+' in'));});}
 function pid(s){const n=s.nm||'';if(/ladder rail block/.test(n))return 'B30';if(/plywood scrap/.test(n))return 'B31';if(/^2x4, 55-1\/2/.test(n))return 'B28';if(/hardwood dowel, 20/.test(n))return 'B29';if(/X brace leg/.test(n))return 'B26';if(/X brace pad/.test(n))return 'B27';if(PID[n])return PID[n];if(/^ladder end 2x6/.test(n))return 'B13';if(/^headboard end 2x6/.test(n))return 'B14';if(/^handle rod/.test(n))return 'B25';if(/^2x2, (47-3|43-5|39-7|36-1|32-3|28-5)/.test(n))return 'S12';
  if(n=='2x4, 38-1/2 in')return s.si==1?'B10':'B6';if(n=='2x4, 72 in')return Math.abs(c3(s.bx).x)<5?'B9':'B8';
  if(n=='1x4, 90-1/2 in')return s.si==3?'B17':c3(s.bx).y>14&&s.si==0?'B18':'B16';return '';}
@@ -1055,7 +1059,7 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
    sg(g,segs,sw,.72,BL/2-z,sx,(z+BL/2)/2,waste,Object.assign({piece:'Offcut, left over',len:BL/2-z},info0),[dx,.75]);
    if(k<2)ln(g,lines,.18,.8,BL,xo+sw,.36,0);xo+=sw;});
   BOARDS.push({g,whole,segs,lines,spare:false,gname:'AdvanTech sheet',list,left:null,stair:true,x0:cx});}
- LB=new Map();BOARDS.forEach(b=>LB.set(b.gname,(LB.get(b.gname)||0)+1));document.querySelectorAll('[data-lb]').forEach(el=>el.textContent=LB.get(el.dataset.lb)||0);priceFill();
+ LB=new Map();BOARDS.forEach(b=>LB.set(b.gname,(LB.get(b.gname)||0)+1));document.querySelectorAll('[data-lb]').forEach(el=>el.textContent=el.dataset.lb.split('|').reduce((a,k)=>a+(LB.get(k)||0),0));priceFill();tieParts();
  // red dots: every bolt and dowel hole in the finished model, found by checking which bolts pass through which board, then copied onto the matching cut piece in the pile
  {scene.updateMatrixWorld(true);const boards=[],wide=[],holes=[],key=(a,b)=>a.toFixed(2)+'x'+b.toFixed(2);
   scene.traverse(o=>{if(!o.isMesh||o.parent===pile)return;let q=o;while(q){if(q===pile)return;q=q.parent;}const g=o.geometry,p=g&&g.parameters;if(!p)return;
