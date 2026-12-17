@@ -641,7 +641,7 @@ let shelfHead=false;   // regular twin shelf at the ladder end, or flipped to th
  b.addEventListener('click',()=>{shelfHead=!shelfHead;b.setAttribute('aria-pressed',shelfHead);applyVis();});vEl.append(b);}
 {const b=document.createElement('button');const lab=()=>b.textContent='Color: '+SCHEMES[scheme][0];lab();b.title='Tap to try the next color';
  b.addEventListener('click',()=>{scheme=(scheme+1)%SCHEMES.length;lab();b.setAttribute('aria-pressed',scheme>0);applyVis();});vEl.append(b);}
-{const b=document.createElement('button');b.textContent='Try: X brace at the headboard';b.title='Switch between the plain model and one with an X brace between the headboard end posts in place of that end's rails. The ladder end stays the same. The page reloads.';b.setAttribute('aria-pressed',XB);
+{const b=document.createElement('button');b.textContent='Try: X brace at the headboard';b.title='Switch between the plain model and one with an X brace between the headboard end posts in place of that end\'s rails. The ladder end stays the same. The page reloads.';b.setAttribute('aria-pressed',XB);
  b.addEventListener('click',()=>{location.search=XB?'':'?x=1';});vEl.append(b);}
 // build it step by step: each stage adds its pieces, the new ones glow orange
 let stage=0;
