@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 179</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 180</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -103,7 +103,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>8 ft 2x6</td><td class="n" data-lb="2x6 for the stairs">4</td><td>The four diagonals, one board each.</td></tr>
 <tr><td>8 ft 2x2</td><td class="n" data-lb="2x2">7</td><td>Handrail and spindles. 6 are needed, 1 is a spare.</td></tr>
 <tr><td>8 ft 1x4</td><td class="n" data-lb="1x4 for the stairs">1</td><td>Top landing guard.</td></tr>
-<tr><td>4 × 8 ft sheet of 23/32 in AdvanTech</td><td class="n">1</td><td>Four steps, two shelves and three brace panels. Ask the store to rip it into two 18 in strips; the 12 in strip left over gives the brace panels.</td></tr>
+<tr><td>4 × 8 ft sheet of 23/32 in AdvanTech</td><td class="n">1</td><td>Four steps, two shelves and three brace panels. Rip it into two 18 in strips yourself at home (some stores will cut it if you ask); the 12 in strip left over gives the brace panels.</td></tr>
 <tr class="grp"><td colspan="3">Bolts</td></tr>
 <tr><td>3/8 × 5-1/2 in hex bolts</td><td class="n" data-hw="s|3/8 × 5-1/2 bolt">5</td><td>Floor boards to the top end frame.</td></tr>
 <tr><td>3/8 × 7 in hex bolts</td><td class="n" data-hw="s|3/8 × 7 bolt">5</td><td>Through the bed's rails into the back diagonals (3), and through the top upright and the front upper diagonal into the top end post (1).</td></tr>
@@ -220,7 +220,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <h2>Cut list</h2>
 <p class="lead">Actual sizes used: 4x4 = 3.5 × 3.5, 2x4 = 1.5 × 3.5, 1x4 = 0.75 × 3.5. Lengths in inches.</p>
 <table class="stack" id="cuts"><thead><tr><th>Part</th><th>Board</th><th>Count</th><th>Length</th></tr></thead><tbody></tbody></table>
-<p style="margin-top:12px"><b>Rough buy list:</b> 4 × 8 ft 4x4, 21 × 8 ft 2x4 (9 of them for the stairs), 5 × 8 ft 2x6 (1 for the two flat end boards, 4 for the stair diagonals), 31 × 8 ft 1x4, 7 × 8 ft 2x2, one 4 × 8 ft sheet of 23/32 in AdvanTech subfloor for the four steps, two shelves and three brace panels (ask the store to rip it into two 18 in strips, which also takes off the tongue-and-groove edge), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
+<p style="margin-top:12px"><b>Rough buy list:</b> 4 × 8 ft 4x4, 21 × 8 ft 2x4 (9 of them for the stairs), 5 × 8 ft 2x6 (1 for the two flat end boards, 4 for the stair diagonals), 31 × 8 ft 1x4, 7 × 8 ft 2x2, one 4 × 8 ft sheet of 23/32 in AdvanTech subfloor for the four steps, two shelves and three brace panels (you rip it into two 18 in strips at home; some stores will cut it if you ask), and the hardware below. <small>Buy a couple of spare boards for bad ones.</small></p>
 
 </details>
 <details class="sec"><summary>Where every bolt and screw goes<small>Each joint, its fastener and where it sits</small></summary>
@@ -1044,9 +1044,9 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
    if(!b.spare&&BL/2-z>.2)sg(g,segs,w,h,BL/2-z,0,(z+BL/2)/2,waste,Object.assign({piece:'Offcut, left over',len:BL/2-z},info0),[0,(n-1)/2*.75]);
    BOARDS.push({g,whole,segs,lines,spare:!!b.spare,gname,list,left,stair:/stairs|2x2|AdvanTech/.test(gname),x0:cx});});
   flush();zp+=6;}
- // AdvanTech sheet laid flat: ripped into two 18 in strips, steps cut from them
+ // AdvanTech sheet laid flat: you rip it into two 18 in strips, then cut the steps from them
  {if(ZW[zi]-zp<48&&zi<3){zi++;zp=0;}const [cx,cz]=place(48),g=new THREE.Group();g.position.set(cx,0,cz);pile.add(g);label('AdvanTech sheet',cx,cz+Math.sign(cz)*56,48);
-  const list=['Have the store rip it into two 18 in strips','step 1, 51 in and step 2, 38-1/4 in from the first strip','step 3, 27 in and step 4, 14-1/4 in from the second strip','three brace panels, 18 in each, from the 12 in strip'],info0={board:'AdvanTech sheet, 4 × 8 ft',group:'sheet',list,left:null};
+  const list=['rip it into two 18 in strips: hook the tape on one long edge, mark 18 and 36-1/8 in at both ends, snap a chalk line through the marks and cut along it with a circular saw (some stores will rip it if you ask)','step 1, 51 in and step 2, 38-1/4 in from the first strip','step 3, 27 in and step 4, 14-1/4 in from the second strip','three brace panels, 18 in each, from the 12 in strip'],info0={board:'AdvanTech sheet, 4 × 8 ft',group:'sheet',list,left:null};
   const whole=new THREE.Mesh(new THREE.BoxGeometry(48,.72,BL),wood[0].clone());whole.position.y=.36;whole.userData.pile=Object.assign({piece:'Uncut AdvanTech sheet'},info0);g.add(whole);
   const segs=[],lines=[];let xo=-24;
   [[18,[[51,'Step 1'],[38.25,'Step 2']]],[18,[[27,'Step 3'],[14.25,'Step 4']]],[12,[[18,'Brace 1'],[18,'Brace 2'],[18,'Brace 3']]]].forEach(([sw,ps],k)=>{const sx=xo+sw/2,dx=(k-1)*1.5;let z=-BL/2;
@@ -1102,8 +1102,8 @@ function setPile(mode,k){   // all: every board marked; cut: boards before card 
  const cur=new Set(mode=='cut'&&k>=0?CUTS[k].bs:[]),bef=new Set(mode=='cut'?CUTS.slice(0,Math.max(0,k)).flatMap(c=>c.bs):[]);
  pile.children.forEach(c=>{if(c.userData.stair!=null)c.visible=on[8]||!c.userData.stair;});BOARDS.forEach(b=>b.g.visible=on[8]||!b.stair);
  BOARDS.forEach((b,i)=>{const st=b.spare?0:mode=='all'?1:mode=='done'?2:cur.has(i)?1:bef.has(i)?2:0;
-  b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});trays(-1,false,false);const tb=mode=='cut'&&k>=0&&!/AdvanTech/.test(CUTS[k].b.gname)?CUTS[k].bs[0]:null;
- BOARDS.forEach(b=>{if(b.x0!=null)b.g.position.x=b.x0;});if(tb!=null){const cb=BOARDS[tb];BOARDS.forEach(b=>{if(b!==cb&&b.x0!=null&&b.g.position.z==cb.g.position.z&&b.x0>cb.x0)b.g.position.x+=12;});}   // slide the boards beside it over so the tape and its numbers have room
+  b.whole.visible=st==0;b.lines.forEach(l=>l.visible=st==1);b.segs.forEach(s=>{const u=s.userData;s.visible=st>0;s.position.x=u.x0+(st==2?u.sp[0]:0);s.position.z=u.z0+(st==2?u.sp[1]:0);s.material.emissive.setHex(cur.has(i)?0x7a3d00:0);});});trays(-1,false,false);const tb=mode=='cut'&&k>=0?CUTS[k].bs[0]:null;
+ BOARDS.forEach(b=>{if(b.x0!=null)b.g.position.x=b.x0;});if(tb!=null&&!/AdvanTech/.test(BOARDS[tb].gname)){const cb=BOARDS[tb];BOARDS.forEach(b=>{if(b!==cb&&b.x0!=null&&b.g.position.z==cb.g.position.z&&b.x0>cb.x0)b.g.position.x+=12;});}   // slide the boards beside it over so the tape and its numbers have room
  tape(tb);render();}
 // hardware trays: one per bolt length and screw type in a row in front of the bed; each step takes its fasteners and draws a faint gray line
 const TR=[],SHW=STEPS.map(s=>{const m=new Map(),seen=new Set();s.objs.forEach(f=>{const p=f.geometry&&f.geometry.parameters,n=HWN.get(f.material);if(!n||!p||p.radiusTop>=.5)return;const w=f.getWorldPosition(new THREE.Vector3()),k=n+w.toArray().map(v=>Math.round(v*10)).join();if(seen.has(k))return;seen.add(k);
@@ -1176,11 +1176,17 @@ function tapeAsset(L){const g=new THREE.Group(),bx=(sx,sy,sz,px,py,pz,m)=>{const
  bx(2.2,.06,.9,0,.08,.4,tapeM);bx(2.2,1.4,.12,0,-.66,-.06,tapeM);   // hook: rivet plate on the blade, lip bent down over the end
  bx(3.4,3.4,3.4,0,1.2,L+1.6,tapeY);bx(3.5,1,3.5,0,1.9,L+1.6,tapeC);bx(1.2,.6,.6,0,2.95,L+1.2,tapeC);   // square case, dark band, lock button
  return g;}
-function tape(bi){while(tapeG.children.length)tapeG.remove(tapeG.children[0]);if(bi==null)return;const b=BOARDS[bi],d=b.segs[0].userData.dim,w=d[0],h=d[1],x=b.g.position.x+w/2+1.6,y=h+.4,z0=b.g.position.z-48;
+function tape(bi){while(tapeG.children.length)tapeG.remove(tapeG.children[0]);if(bi==null)return;if(/AdvanTech/.test(BOARDS[bi].gname))return sheetTape(BOARDS[bi]);const b=BOARDS[bi],d=b.segs[0].userData.dim,w=d[0],h=d[1],x=b.g.position.x+w/2+1.6,y=h+.4,z0=b.g.position.z-48;
  const bx=(sx,sy,sz,px,py,pz,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(px,py,pz);tapeG.add(o);};
  {const t=tapeAsset(96);t.position.set(x,y,z0);tapeG.add(t);}
  let p=0;const L=[];b.segs.forEach(s=>{const u=s.userData.pile;if(/Offcut/.test(u.piece))return;p+=s.userData.dim[2];bx(2.6,.16,.15,x,y+.04,z0+p,tapeR);
   L.push([fq(p),z0+p,1.6]);p+=.125;});tLabs(L,tapeG,x+1.3,y+.08);}
+// the AdvanTech sheet: one tape across the far end for the two rips, and one tape down each strip for its cuts, all hooked on the edge they measure from
+function sheetTape(b){const g=b.g,y=.78,T=(ox,oz,rot,marks)=>{const t=new THREE.Group(),L=Math.max(Math.ceil(marks[marks.length-1])+3,6);t.add(tapeAsset(L));
+  marks.forEach(p=>{const r=new THREE.Mesh(new THREE.BoxGeometry(2.6,.16,.15),tapeR);r.position.set(0,.04,p);t.add(r);});tLabs(marks.map(p=>[fq(p),p,1.6]),t,1.3,.12);
+  t.position.set(g.position.x+ox,y,g.position.z+oz);t.rotation.y=rot;tapeG.add(t);};
+ T(-24,45,Math.PI/2,[18,36.125]);   // rips, measured from the long edge
+ let xo=-24;[[18,[51,38.25]],[18,[27,14.25]],[12,[18,18,18]]].forEach(([sw,ps])=>{let p=0;const mk=ps.map(l=>{p+=l;const m=p;p+=.125;return m;});T(xo+1.6,-48,0,mk);xo+=sw;});}
 // tape numbers: a yellow tag drawn on a canvas
 var tTx={};function tTex(s){if(tTx[s]!==undefined)return tTx[s];const cv=document.createElement('canvas');cv.width=256;cv.height=96;const c=cv.getContext&&cv.getContext('2d');if(!c)return tTx[s]=null;
  c.fillStyle='#fff59d';c.fillRect(0,0,256,96);c.strokeStyle='#d32f2f';c.lineWidth=6;c.strokeRect(3,3,250,90);c.fillStyle='#111';let f=64;c.font=`bold ${f}px sans-serif`;while(c.measureText(s).width>236&&f>20){f-=4;c.font=`bold ${f}px sans-serif`;}
