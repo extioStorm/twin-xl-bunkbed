@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 199</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 200</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -200,7 +200,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>B18</td><td>1x4, 90-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, lower board</td></tr>
 <tr><td>B19</td><td>1x4, 59-3/4 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, upper board from the headboard end</td></tr>
 <tr><td>B20</td><td>1x4, 13 in, half rail uprights, from offcuts</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the half rail: one at the open end of B19, two at 18 and 37-1/8 in from the headboard post, each centered on a slat</td></tr>
-<tr><td>B32</td><td>1x4, 10-1/2 in, guardrail uprights, from offcuts</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the top bed's room-side guardrail, lined up with the half rail uprights below</td></tr>
+<tr><td>B32</td><td>1x4, 10-1/2 in, guardrail uprights, from offcuts</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the top bed's room-side guardrail, centered at 25, 50 and 75% of the opening between the posts</td></tr>
 <tr><td>B21</td><td>1x4, 20-1/2 in, top end board</td><td class="n">4</td><td>Cut ahead.</td><td>Top bunk ends, right post to the middle</td></tr>
 <tr><td>B22</td><td>2x4, 94-1/2 in, side 2x4</td><td class="n">2</td><td>Cut ahead.</td><td>Long sides of the top bed, running out 2 in past each end so the end 2x6s sit on them all the way</td></tr>
 <tr class="grp"><td colspan="5">Regular twin shelf</td></tr>
@@ -444,7 +444,8 @@ for(const y of [62.75,69.75])box(G.guard,20.5,3.5,.75,9,y,-(PZ-2.125),C.one); //
                   // headboard center rail, floor to top, bolted to the stairs' back rails
  // gap filler, flat between the top posts beside the end 2x4
 for(const yc of [62.75,69.75])for(const s of [-1,1])box(G.guard,.75,3.5,2*OZ,s*(W/2+.375),yc,0,C.one);
-for(const uz of [12.75,-6.375,-25.5])box(G.guard,.75,10.5,3.5,W/2+1.125,66.25,uz,C.one);       // room-side guardrail uprights, lined up with the bottom half rail's, so the two boards come off together or not at all
+const GUZ=[-.5,0,.5].map(f=>f*(PZ-1.75));   // room-side guardrail uprights centered at 25, 50 and 75% of the opening between the posts' inside faces
+for(const uz of GUZ)box(G.guard,.75,10.5,3.5,W/2+1.125,66.25,uz,C.one);       // tie the two boards so they come off together or not at all
 // regular twin headboard shelf at the ladder end: lift-out 1x4 box, 38 wide, 5 deep, 15 tall, solid below the mattress top, open toward the pillow above
 for(let i=0;i<4;i++)box(G.cubby,38,3.5,.75,0,58+i*3.5,39.875,C.one);                            // back, four 1x4s
 for(let i=0;i<2;i++)box(G.cubby,38,3.5,.75,0,58+i*3.5,35.625,C.one);                            // front, two 1x4s up to the mattress top
@@ -512,7 +513,7 @@ box(G.bottom,.75,3.5,59.75,W/2+.375,21.5,-15.375,C.one);      // short upper boa
 for(const uz of [12.75,-6.375,-25.5]){box(G.bottom,.75,13,3.5,W/2+1.125,16.75,uz,C.one);       // short 1x4 uprights on the outside: one holding the upper board's end, two more 18 and 37-1/8 in from the headboard post
  cyl(fastB,.19,2.5,20,12,uz,B25,'x');                                                          // one bolt through each upright into the outer 1x4, the joint that gets pulled
  for(const by of [16,21.5])for(const d of [-.9,.9])cyl(fastB,.1,1.25,20.125,by,uz+d,W1,'x');}  // two 1-1/4 in screws into each rail board; a push only presses the boards against the upright
-for(const uz of [12.75,-6.375,-25.5])for(const by of [62.75,69.75])for(const d of [-.9,.9])cyl(fastG,.1,1.25,20.125,by,uz+d,W1,'x');  // two 1-1/4 in screws through each top guardrail upright into each guardrail board
+for(const uz of GUZ)for(const by of [62.75,69.75])for(const d of [-.9,.9])cyl(fastG,.1,1.25,20.125,by,uz+d,W1,'x');  // two 1-1/4 in screws through each top guardrail upright into each guardrail board
 for(const zc of [-PZ,PZ])cyl(fastB,.19,5,17.6,16,zc-Math.sign(zc)*.75,B5,'x').userData.hout=true; // lower board bolted to each end post
 cyl(fastB,.19,5,17.6,20.5,-PZ+.75,B5,'x').userData.hout=true;                                                // upper board bolted to the headboard end post, below the joint
 for(const s of [-1,1])for(const d of [-.9,.9])cyl(fastT,.1,2,s*RX,Y0T+6.75,-PZ+d,S3);                  // gap filler to the top end 2x4
