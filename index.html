@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 178</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 179</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -979,7 +979,7 @@ function gSync(){if(!document.body.classList.contains('guide'))return;const L=gL
  if(gOn>=0){gCards[gOn].classList.remove('on');partUI(gCards[gOn],0);}gOn=k;const d=gCards[k];d.classList.add('on');clearM();
  if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:CUTS[c].bs.map(j=>BOARDS[j].g).concat(tapeG.children.length?[tapeG]:[])});gsz.textContent=c<0?'Cut every board first':`Cut ${d.dataset.n} of ${nCut}: ${CUTS[c].b.gname}`;gpop.style.display='none';return;}
  cutMode=false;pile.visible=true;setPile('done');const i=+d.dataset.i,isH=!!d.querySelector('h3'),s=STEPS[i];stage=i+1;applyVis();if(isH)gFocus({objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)});
- gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${d.dataset.n}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');gpop.textContent=s.note||'';gpop.style.display=s.note&&!isH?'block':'none';pileStep(i,!isH);if(!isH){d.dataset.gt=gsz.textContent;partView(d,+(d.dataset.want||0));delete d.dataset.want;}}
+ gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${d.dataset.n}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');gpop.textContent=s.note||'';gpop.style.display=s.note&&!isH?'block':'none';pileStep(i,!isH);if(!isH){d.dataset.gt=gsz.textContent;partView(d,+(d.dataset.want||0),true);delete d.dataset.want;}}
 let gAnim=0,gFit=false,gC=null;function gFocus(s){const b=new THREE.Box3();s.objs.forEach(o=>b.expandByObject(o));if(b.isEmpty())return;   // slide the view to the piece this step adds, keeping the viewing angle, your zoom and your speed
  const c=b.getCenter(new THREE.Vector3()),t0=ctl.target.clone(),p0=cam.position.clone(),st=performance.now(),sp=curSpd;let t1,p1;
  const r=Math.max(b.getSize(new THREE.Vector3()).length(),30),u=p0.clone().sub(t0);let z=u.length();
@@ -1230,10 +1230,11 @@ function tint(m){let t=TN.get(m);if(!t){t=m.clone();if(t.emissive)t.emissive.set
 function ghost(m){let t=GH.get(m);if(!t){t=m.clone();t.transparent=true;t.opacity=.13;t.depthWrite=false;GH.set(m,t);}return t;}
 function xray(s){const keep=new Set(s.objs);ALLB.forEach(g=>g.traverse(o=>{if(!o.visible)return;if(o.isMesh){if(!HW.has(O.get(o.material)||o.material))ovSet(o,'material',ghost(o.material));}else if(o.isLineSegments&&!keep.has(o))ovSet(o,'visible',false);}));}
 function partUI(d,p){d.dataset.pt=p;d.querySelectorAll('.gab button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p==p));d.querySelectorAll('.gp').forEach(u=>u.hidden=+u.dataset.p!=p);}
-function partView(d,p){const i=+d.dataset.i,s=STEPS[i];if(!s)return;const bt=d.querySelector(`.gab button[data-p="${p}"]`);if(bt&&bt.disabled)p=0;partUI(d,p);ovClear();clearM();
+function partView(d,p,mv){   // mv: arriving at a new step, the only time the view moves; switching A, B and C keeps it
+const i=+d.dataset.i,s=STEPS[i];if(!s)return;const bt=d.querySelector(`.gab button[data-p="${p}"]`);if(bt&&bt.disabled)p=0;partUI(d,p);ovClear();clearM();
  if(p==0)refsOf(i).forEach(j=>STEPS[j].objs.forEach(o=>{if(o.isMesh&&!HW.has(O.get(o.material)||o.material))ovSet(o,'material',tint(o.material));}));else if(p==1)tapesFor(s,true);else xray(s);
  gsz.textContent=(d.dataset.gt||'')+' · '+['A: place it','B: measure','C: X-ray'][p];
- gFocus(p==1&&mG.children.length?{objs:s.objs.concat([mG])}:p==2&&s.hw&&s.hw.length?{objs:s.hw}:s);render();}
+ if(mv)gFocus(s);render();}
 
 // the label of the piece this build step adds, floating over it on the bed
 const labG=new THREE.Group();scene.add(labG);
