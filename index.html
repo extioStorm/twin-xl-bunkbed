@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 200</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 201</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -801,7 +801,7 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
     :r==1||r==4?`Lay the ${s.nm} across that post. ${ms} Square it to the post with the speed square.${fx}`
     :r==2||r==5?`Lay a second ${pn} at the other end of that 2x4 and square it with the speed square.${fx} The ${end} end is done.`+(r==5?' Stand both ends up, facing each other, about 90 in apart. Lean each one on a wall or a chair so it can\'t tip over until the long 2x4s are clamped on.':'')
     :r==6||r==7?`Set the ${s.nm} on top of the end 2x4s, inside the posts, where it rests on its own. ${ms}${fx}`
-    :`Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${ms}${gp}${sq}${fx}`);}
+    :`Add the ${s.nm}`+(on?`, against the ${on}`:'')+`. ${ms}${gp}${sq}${fx}`+(/^1x4, 90-1\/2/.test(s.nm)&&[12,58].includes(Math.round(s.objs[0].position.y))?' Before you set it down, put a dab of wood glue on each slat end it covers, so the slats help hold it.':''));}
   else if(!isBed&&s.nm!='mattress'&&!/dowel/.test(s.nm)){const fx=h?(/bolt/.test(h)?` Clamp it, drill through both pieces, and fasten with ${h}.`+holeTxt(s.hw,s.bx):` Fasten with ${h}.`)+drl(h):'',   // the bed stands assembled now, so measure from the floor
    inC=q=>q.objs[0].parent===G.cubby,cb=inC(s),stB=/^Blocks/.test(s.stg),   // the shelf box is built standing on the floor, and the top bed's extras are measured from its own posts
    ups=cb?STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)&&inC(q)).map(q=>q.bx):(isSt?[]:BP).concat(STEPS.slice(s0,i).filter(q=>q.bx&&isV(q.bx)).map(q=>q.bx)),
