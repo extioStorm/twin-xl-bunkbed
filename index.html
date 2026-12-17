@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 197</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 198</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -198,8 +198,8 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>B16</td><td>1x4, 90-1/2 in, outer board</td><td class="n">4</td><td>Cut ahead.</td><td>Outside the posts, on the slat ends, both beds</td></tr>
 <tr><td>B17</td><td>1x4, 90-1/2 in, guardrail</td><td class="n">4</td><td>Cut ahead.</td><td>Top bed sides, two per side</td></tr>
 <tr><td>B18</td><td>1x4, 90-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, lower board</td></tr>
-<tr><td>B19</td><td>1x4, 60-1/2 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, upper board from the headboard end</td></tr>
-<tr><td>B20</td><td>1x4, 13 in, half rail uprights, from offcuts</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the half rail: one at the open end of B19, two at 19 and 38 in from the headboard post</td></tr>
+<tr><td>B19</td><td>1x4, 59-3/4 in, half rail</td><td class="n">1</td><td>Cut ahead.</td><td>Bottom bunk, room side, upper board from the headboard end</td></tr>
+<tr><td>B20</td><td>1x4, 13 in, half rail uprights, from offcuts</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the half rail: one at the open end of B19, two at 18 and 37-1/8 in from the headboard post, each centered on a slat</td></tr>
 <tr><td>B32</td><td>1x4, 10-1/2 in, guardrail uprights, from offcuts</td><td class="n">3</td><td>Cut ahead.</td><td>Outside the top bed's room-side guardrail, lined up with the half rail uprights below</td></tr>
 <tr><td>B21</td><td>1x4, 20-1/2 in, top end board</td><td class="n">4</td><td>Cut ahead.</td><td>Top bunk ends, right post to the middle</td></tr>
 <tr><td>B22</td><td>2x4, 94-1/2 in, side 2x4</td><td class="n">2</td><td>Cut ahead.</td><td>Long sides of the top bed, running out 2 in past each end so the end 2x6s sit on them all the way</td></tr>
@@ -333,7 +333,7 @@ const cuts=[
  ['Outer 1x4s','1x4',4,90.5],
  ['Guardrail','1x4',4,90.5],
  ['Bottom half rail, long board','1x4',1,90.5],
- ['Bottom half rail, upper board','1x4',1,60.5],
+ ['Bottom half rail, upper board','1x4',1,59.75],
  ['Half rail uprights, from offcuts','1x4',3,13],
  ['Guardrail uprights, from offcuts','1x4',3,10.5],
  ['Top end boards, two at each end','1x4',4,20.5],
@@ -444,7 +444,7 @@ for(const y of [62.75,69.75])box(G.guard,20.5,3.5,.75,9,y,-(PZ-2.125),C.one); //
                   // headboard center rail, floor to top, bolted to the stairs' back rails
  // gap filler, flat between the top posts beside the end 2x4
 for(const yc of [62.75,69.75])for(const s of [-1,1])box(G.guard,.75,3.5,2*OZ,s*(W/2+.375),yc,0,C.one);
-for(const uz of [13.5,-5.5,-24.5]){box(G.guard,.75,10.5,3.5,W/2+1.125,66.25,uz,C.one);       // room-side guardrail uprights, lined up with the bottom half rail's, so the two boards come off together or not at all
+for(const uz of [12.75,-6.375,-25.5]){box(G.guard,.75,10.5,3.5,W/2+1.125,66.25,uz,C.one);       // room-side guardrail uprights, lined up with the bottom half rail's, so the two boards come off together or not at all
  for(const by of [62.75,69.75])for(const d of [-.9,.9])cyl(fastG,.1,1.25,20.125,by,uz+d,W1,'x');}  // two 1-1/4 in screws into each guardrail board
 // regular twin headboard shelf at the ladder end: lift-out 1x4 box, 38 wide, 5 deep, 15 tall, solid below the mattress top, open toward the pillow above
 for(let i=0;i<4;i++)box(G.cubby,38,3.5,.75,0,58+i*3.5,39.875,C.one);                            // back, four 1x4s
@@ -509,8 +509,8 @@ if(XB){   // Try: the dowel ladder, two 2x4s on edge facing each other with 1-1/
   for(const x of [-PX,.5])cyl(fastR,.1,2,x,y,PZ+4.25,W2,'z').userData.xs=1;}   // a 2 in screw through each rail's front edge into the rung
  for(const y of [16,36,66])Object.assign(cyl(fastR,.19,8,-PX,y,PZ+1.25,B8,'z').userData,{xs:1});}   // left rail through the left post   // the bolt where the legs cross
 box(G.bottom,.75,3.5,2*OZ,W/2+.375,16,0,C.one);          // bottom half rail: full length lower board
-box(G.bottom,.75,3.5,60.5,W/2+.375,21.5,-15,C.one);      // short upper board, from the headboard end post
-for(const uz of [13.5,-5.5,-24.5]){box(G.bottom,.75,13,3.5,W/2+1.125,16.75,uz,C.one);       // short 1x4 uprights on the outside: one holding the upper board's end, two more 19 and 38 in from the headboard post
+box(G.bottom,.75,3.5,59.75,W/2+.375,21.5,-15.375,C.one);      // short upper board, from the headboard end post
+for(const uz of [12.75,-6.375,-25.5]){box(G.bottom,.75,13,3.5,W/2+1.125,16.75,uz,C.one);       // short 1x4 uprights on the outside: one holding the upper board's end, two more 18 and 37-1/8 in from the headboard post
  cyl(fastB,.19,2.5,20,12,uz,B25,'x');                                                          // one bolt through each upright into the outer 1x4, the joint that gets pulled
  for(const by of [16,21.5])for(const d of [-.9,.9])cyl(fastB,.1,1.25,20.125,by,uz+d,W1,'x');}  // two 1-1/4 in screws into each rail board; a push only presses the boards against the upright
 for(const zc of [-PZ,PZ])cyl(fastB,.19,5,17.6,16,zc-Math.sign(zc)*.75,B5,'x').userData.hout=true; // lower board bolted to each end post
@@ -826,7 +826,7 @@ function showStep(n){const [si,t,k]=WMAP[n],l=STEPS.map((s,i)=>[s,i]).filter(([s
  guideOpen(e[1]);}
 const bTog=mk('Build it step by step',()=>{stage=stage?0:1;bTog.setAttribute('aria-pressed',stage>0);[bBack,bNext,bPS,bNS,bShot].forEach(b=>b.style.display=stage?'':'none');cap.style.display=stage?'':'none';if(!stage)shotImg.style.display=shotTip.style.display='none';applyVis();});bTog.setAttribute('aria-pressed','false');bTog.style.display='none';   // the old step mode, replaced by the guided build
 const bGuide=mk('Guided build',()=>guideOpen(-1));bRow.prepend(bGuide);bGuide.style.cssText='background:var(--pen);color:var(--bg);border-color:var(--pen);flex:1;min-height:48px;font-size:18px;font-weight:700';
-const PID={'4x4, 22 in':'B1','4x4, 26 in':'B2','4x4, 24 in':'B3','2x4, 23-1/2 in':'B4','2x4, 45-5/8 in':'B9','2x4, 3-1/2 in':'B24','3/4 in dowel, 6 in':'B5','2x4, 90-1/2 in':'B7','2x4, 94-1/2 in':'B22','2x4, 14-1/2 in':'B23','2x4, 21-1/2 in':'B11','2x6, 31-1/2 in':'B14','1x4, 40 in':'B15','1x4, 60-1/2 in':'B19','1x4, 13 in':'B20','1x4, 10-1/2 in':'B32','1x4, 20-1/2 in':'B21',
+const PID={'4x4, 22 in':'B1','4x4, 26 in':'B2','4x4, 24 in':'B3','2x4, 23-1/2 in':'B4','2x4, 45-5/8 in':'B9','2x4, 3-1/2 in':'B24','3/4 in dowel, 6 in':'B5','2x4, 90-1/2 in':'B7','2x4, 94-1/2 in':'B22','2x4, 14-1/2 in':'B23','2x4, 21-1/2 in':'B11','2x6, 31-1/2 in':'B14','1x4, 40 in':'B15','1x4, 59-3/4 in':'B19','1x4, 13 in':'B20','1x4, 10-1/2 in':'B32','1x4, 20-1/2 in':'B21',
  '1x4, 38 in':'H1','1x4, 36-1/2 in':'H2','1x4, 14 in':'H3','top frame post, front':'S1','top frame post, back':'S1','2x4, 11 in':'S2','floor board, front':'S7','floor board, back':'S7','lower diagonal, front':'S4','lower diagonal, back':'S4','2x4, 21 in':'S16','2x4, 39-3/16 in':'S17','upper diagonal, front':'S5','diagonal block, back':'S3','shelf support post, lower':'S18','shelf support post, middle':'S18','shelf support post, upper':'S18','brace panel, lower':'S20','brace panel, middle':'S20','brace panel, upper':'S20','upper diagonal, back':'S6',
  '2x4, 47-5/8 in':'S8','2x4, 52-5/8 in':'S8','2x4, 28-1/8 in':'S8','AdvanTech step 1, 18 × 52-1/2 in':'S9','AdvanTech step 2, 18 × 39-3/4 in':'S10','AdvanTech step 3, 18 × 27 in':'S19','AdvanTech step 4, 18 × 14-1/4 in':'S11',
  'sloped handrail, 2x2, about 37 in':'S13','flat handrail, 2x2, about 27 in':'S14','1x4, 22-1/2 in':'S15'};
