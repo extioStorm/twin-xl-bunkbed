@@ -49,7 +49,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 183</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 184</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -348,14 +348,14 @@ const cuts=[
  ['Crossbars under the front and back of the steps, on edge in the diagonals\' slots','2x4',7,21],
  ['Legs under the lower diagonals\' top ends, square ends','2x4',2,'39-3/16'],
  ['Block between the back diagonals, square ends','2x4',1,'3-9/16'],
- ['Steps, 18 wide, flat; each notched 1-1/2 × 3-1/2 at its back corners','AdvanTech',4,STL.map(v=>+v.toFixed(4)).join(', ').replace(/, ([^,]*)$/,' and $1')],
+ ['Steps, 18 wide, flat; each notched 1-1/2 × 3-1/2 at its back corners','AdvanTech',4,'52.5, 39.75, 27 and 14.25'],   // replaced by the modeled lengths once the stairs are built
  ['Brace panels across the shelf posts, from the 12 in strip, 12 wide','AdvanTech',3,18],
  ['Handrail: low end cut plumb at 45°, the two pieces joined at the top with a 22-1/2° cut on each','2x2',2,'about 39 and 27'],
  ['Handrail uprights, tops cut to the rail angle','2x4',3,'about 46.5, 52.75 and 28'],
  ['Spindles, tops cut to the rail angle','2x2',10,'about 28 to 47.5'],
  ['Top landing guard','1x4',3,22.5]
 ];
-document.querySelector('#cuts tbody').innerHTML=cuts.map(r=>r.length==1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]} in</td></tr>`).join('');
+function cutsTable(){document.querySelector('#cuts tbody').innerHTML=cuts.map(r=>r.length==1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]} in</td></tr>`).join('');}cutsTable();
 
 const view=document.getElementById('view');
 if(!window.THREE){document.getElementById('load').textContent='The 3D viewer could not load. The cut list below still applies.';}
@@ -616,6 +616,7 @@ for(let n=1;n<=N;n++){
   if(n<=3)sd(34,[FZ-.9,FZ+.9,BZ-.9,BZ+.9]);   // two into the top of each shelf post
   sd(N*TW,[RZ-4,RZ,RZ+4]);}   // three into the frame rung
 }
+{const r=cuts.find(r=>/^Steps, 18 wide/.test(r[0]));if(r){r[3]=STL.map(v=>+v.toFixed(4)).join(', ').replace(/, ([^,]*)$/,' and $1');cutsTable();}}   // steps' cut lengths from the model
 [56,63,70].forEach((y,i)=>box(G.stair,.75,3.5,22.5,FL-1.125,y,(Z0-3+ZE+1.5)/2,C.one).userData.ord=900+i);       // top landing guard
 const yc=u=>Math.min(YT,s*u+R+32),uk=(YT-R-32)/s;
 {const c=R+32,hv=.75*Math.hypot(1,s),ut2=(YT+.75-c-hv)/s,ubt=(YT-.75-c+hv)/s;   // low end cut plumb, flush with the bottom upright; mitered where it turns flat
