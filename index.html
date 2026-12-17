@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 204</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 205</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -801,9 +801,15 @@ const gLine=()=>view.getBoundingClientRect().bottom+8;
 function gGo(d,sm=true){window.scrollBy({top:d.getBoundingClientRect().top-gLine(),behavior:sm?'smooth':'auto'});}
 function gSync(){if(!document.body.classList.contains('guide'))return;const L=gLine();let k=gCards.findIndex(d=>d.getBoundingClientRect().bottom>L+24);if(k<0)k=gCards.length-1;if(k===gOn)return;
  if(gOn>=0){gCards[gOn].classList.remove('on');partUI(gCards[gOn],0);}gOn=k;const d=gCards[k];d.classList.add('on');clearM();
- if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:[BOARDS[CUTS[c].bs[0]].g].concat(tapeG.children.length?[tapeG]:[])});gsz.textContent=c<0?'Cut every board first':`Cut ${d.dataset.n} of ${nCut}: ${CUTS[c].b.gname}`;gpop.style.display='none';return;}
- cutMode=false;pile.visible=true;setPile('done');const i=+d.dataset.i,isH=!!d.querySelector('h3'),s=STEPS[i];stage=i+1;applyVis();if(isH)gFocus({objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)});
+ if(d.dataset.c!=null){const c=+d.dataset.c;cutMode=true;bedOutline(true);while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);stage=0;pile.visible=true;applyVis();setPile('cut',c);gFocus({objs:c<0?[pile]:[BOARDS[CUTS[c].bs[0]].g].concat(tapeG.children.length?[tapeG]:[])});gsz.textContent=c<0?'Cut every board first':`Cut ${d.dataset.n} of ${nCut}: ${CUTS[c].b.gname}`;gpop.style.display='none';return;}
+ cutMode=false;pile.visible=true;setPile('done');const i=+d.dataset.i,isH=!!d.querySelector('h3'),s=STEPS[i];bedOutline(isH);stage=i+1;applyVis();if(isH)gFocus({objs:STEPS.filter(x=>x.si==s.si).flatMap(x=>x.objs)});
  gsz.textContent=d.querySelector('h3')?'Get the parts ready':`Step ${d.dataset.n}: `+(s.nm?(pid(s)?pid(s)+' · ':'')+s.nm:'fasteners');gpop.textContent=s.note||'';gpop.style.display=s.note&&!isH?'block':'none';pileStep(i,!isH);if(!isH){d.dataset.gt=gsz.textContent;partView(d,+(d.dataset.want||0),true);delete d.dataset.want;}}
+let GHOST=null;function bedOutline(on){   // a faint outline of the finished bed where nothing is built yet, so the view isn't centered on empty space
+ if(!on){if(GHOST)GHOST.visible=false;return;}
+ if(!GHOST){GHOST=new THREE.Group();scene.updateMatrixWorld(true);const lm=new THREE.LineBasicMaterial({color:0x7f93a8,transparent:true,opacity:.35,depthWrite:false}),seen=new Set();
+  STEPS.forEach(x=>x.objs.forEach(o=>o.traverse(m=>{if(!m.isMesh||seen.has(m))return;seen.add(m);if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius<2)return;
+   const l=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,30),lm);l.applyMatrix4(m.matrixWorld);l.matrixAutoUpdate=false;l.updateMatrix();l.raycast=()=>{};GHOST.add(l);})));scene.add(GHOST);}
+ GHOST.visible=true;}
 var VMODE='orbit';   // close while the 3D cursor shows: cursor out in front at your zoom; orbit while it's hidden: centered on the step's piece, farther back, turning around it
 let gAnim=0,gFit=false,gC=null;function gFocus(s){const b=new THREE.Box3();s.objs.forEach(o=>b.expandByObject(o));if(b.isEmpty())return;   // slide the view to the piece this step adds, keeping the viewing angle, your zoom and your speed
  const c=b.getCenter(new THREE.Vector3()),t0=ctl.target.clone(),p0=cam.position.clone(),st=performance.now(),sp=curSpd;let t1,p1;
@@ -817,7 +823,7 @@ let gRaf=0;window.addEventListener('scroll',()=>{if(!gRaf)gRaf=requestAnimationF
 function guideOpen(i){guideBuild();zsDefault();document.body.classList.add('guide');gOn=-1;const d=i<0?gCards[0]:gCards.find(c=>c.dataset.c==null&&+c.dataset.i==i&&(i>0||c.querySelector('h3')))||gCards[0];
  requestAnimationFrame(()=>{window.scrollTo({top:view.offsetTop});requestAnimationFrame(()=>{gGo(d,false);gSync();});});}
 gNext.addEventListener('click',()=>{const d=gCards.slice(gOn+1).find(gVis);if(d)gGo(d);});
-gExit.addEventListener('click',()=>{document.body.classList.remove('guide');clearM();stage=0;cutMode=false;pile.visible=pileOn;if(pileOn)setPile('all');while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);tip.style.display='none';gOn=-1;gCards.forEach(c=>c.classList.remove('on'));applyVis();view.scrollIntoView({block:'start'});});
+gExit.addEventListener('click',()=>{bedOutline(false);document.body.classList.remove('guide');clearM();stage=0;cutMode=false;pile.visible=pileOn;if(pileOn)setPile('all');while(labG.children.length)labG.remove(labG.children[0]);while(arrowG.children.length)arrowG.remove(arrowG.children[0]);tip.style.display='none';gOn=-1;gCards.forEach(c=>c.classList.remove('on'));applyVis();view.scrollIntoView({block:'start'});});
 const bBack=mk('Back',()=>{if(stage>1){stage--;applyVis();}});
 const bNext=mk('Next',()=>{if(stage<STEPS.length){stage++;applyVis();}});
 const bShot=mk('Make picture',()=>{renderer.render(scene,cam);const src=renderer.domElement,w=src.width,h=src.height,pad=Math.round(h*.12);
