@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 243</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 244</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -957,10 +957,20 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   while(bs.length<n)bs.push({p:[],used:0,spare:true});return bs.map((b,i)=>Object.assign(b,{name:`${tag} ${i+1} of ${bs.length}`}));};
  const sec={};let cur='';cuts.forEach(r=>{if(r.length==1){cur=r[0];return;}(sec[r[1]+'|'+(cur=='Stairs'?'s':'b')]=sec[r[1]+'|'+(cur=='Stairs'?'s':'b')]||[]).push(r);});
  const items=k=>(sec[k]||[]).flatMap(r=>{const ls=longs(r);return ls.map((o,i)=>({l:o.l,about:o.about,rough:o.rough,nm:r[0].split(/[,:;]/)[0]+(ls.length>1?` (${i+1} of ${ls.length})`:'')}));});
+ // bed and stairs share boards: the bed is packed first (so a bed-only build buys the same boards), then stairs pieces go into the bed boards' leftover ends,
+ // each board filled with the set of stairs pieces that leaves the least waste, and only what's left gets boards of its own. A shared board counts toward the bed's price.
+ const share=(t,tb,ts)=>{const bb=pack(items(t+'|b'),0,tb),si=items(t+'|s'),alone=pack(si.slice(),0,ts);if(!bb.length||!si.length)return [bb,alone];
+  const q=si.slice().sort((a,b)=>b.l-a.l),C=96+SK;
+  for(const b of bb){const u0=b.p.reduce((s,p)=>s+p.l+SK,0);let best=[],bS=C-u0;const cur=[];let n=0;
+   const go=(i,s)=>{if(++n>20000)return;if(C-s<bS-1e-9){bS=C-s;best=cur.slice();}for(let j=i;j<q.length;j++){if(j>i&&q[j].l==q[j-1].l)continue;if(s+q[j].l+SK<=C+1e-9){cur.push(j);go(j+1,s+q[j].l+SK);cur.pop();}}};
+   go(0,u0);best.slice().reverse().forEach(j=>{const it=Object.assign({},q.splice(j,1)[0]);it.nm+=', for the stairs';b.used+=it.l+(b.p.length?SK:0);b.p.push(it);});}
+  const rest=pack(q,0,ts);if(rest.length>=alone.length)return [pack(items(t+'|b'),0,tb),alone];   // no board saved: keep them apart
+  return [bb,rest];};
+ const [B24,S24]=share('2x4','Bed 2x4','Stairs 2x4'),[B26,S26]=share('2x6','2x6','Stairs 2x6'),[B14,S14]=share('1x4','Bed 1x4','Stairs 1x4');
  const P4=[22,26,24].map((l,i)=>({l,nm:['Bottom post','Spacer','Top post'][i]}));
  const g4=[0,1,2,3].map(i=>({p:P4.concat([]),used:0,name:`4x4 ${i+1} of 4`}));
- const groups=[['4x4',3.5,3.5,g4,2],['2x4 for the bed',3.5,1.5,pack(items('2x4|b'),12,'Bed 2x4'),4],['2x4 for the stairs',3.5,1.5,pack(items('2x4|s'),9,'Stairs 2x4'),4],
-  ['2x6',5.5,1.5,pack(items('2x6|b'),1,'2x6'),1],['2x6 for the stairs',5.5,1.5,pack(items('2x6|s'),4,'Stairs 2x6'),1],['1x4 for the bed',3.5,.75,pack(items('1x4|b'),30,'Bed 1x4'),5],['1x4 for the stairs',3.5,.75,pack(items('1x4|s'),1,'Stairs 1x4'),1],['2x2',1.5,1.5,pack(items('2x2|s'),7,'2x2'),4],['1x2',1.5,.75,pack(items('1x2|b'),4,'1x2'),1],['10 ft 2x4',3.5,1.5,pack(items('2x4, 10 ft|b'),1,'10 ft 2x4',120),1,120]];
+ const groups=[['4x4',3.5,3.5,g4,2],['2x4 for the bed',3.5,1.5,B24,4],['2x4 for the stairs',3.5,1.5,S24,4],
+  ['2x6',5.5,1.5,B26,1],['2x6 for the stairs',5.5,1.5,S26,1],['1x4 for the bed',3.5,.75,B14,5],['1x4 for the stairs',3.5,.75,S14,1],['2x2',1.5,1.5,pack(items('2x2|s'),0,'2x2'),4],['1x2',1.5,.75,pack(items('1x2|b'),0,'1x2'),1],['10 ft 2x4',3.5,1.5,pack(items('2x4, 10 ft|b'),1,'10 ft 2x4',120),1,120]];
  const wood=[new THREE.MeshLambertMaterial({color:0xe2bd84}),new THREE.MeshLambertMaterial({color:0xcfa266})],waste=new THREE.MeshLambertMaterial({color:0x8d8a84}),line=new THREE.MeshBasicMaterial({color:0x222222});
  // lay every board flat on the floor, grouped by type, on both sides of the bed: two rows a side, a label at each row's outer end
  const ZN=[[-34,-1,-60],[-34,-1,60],[46,1,-60],[46,1,60]],ZW=[162,162,150,150];let zi=0,zp=0;
