@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 236</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 237</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -919,17 +919,22 @@ function setCam(x,y,z){cam.position.set(x,y+20,z);ctl.target.set(0,34,0);ctl.upd
 // lumber pile: every 8 ft board as bought, stacked beside the bed, with its cut lines; tap a piece to see what it becomes
 const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pile;const BOARDS=[],CUTS=[];var cutMode=false,pileOn=false;
 {const fr=s=>{s=String(s).replace('about ','');const m=s.match(/^(\d+)-(\d+)\/(\d+)$/);return m?+m[1]+m[2]/m[3]:parseFloat(s);};
+ const FILL=/^(Rung steps|Ladder center rail|Center rail filler|Half rail uprights|Guardrail uprights|Top end boards|Top end frame rungs|Shelf support posts|Legs under|Block between)/;
  const longs=(r)=>{const v=String(r[3]),about=/about/.test(v),n=r[2];let a;
   if(/ to /.test(v)){const [lo,hi]=v.replace('about ','').split(' to ').map(fr);a=[...Array(n)].map((_,i)=>lo+(hi-lo)*i/(n-1));}
   else if(/,| and /.test(v))a=v.replace('about ','').split(/, | and /).map(fr);else a=Array(n).fill(fr(v));
-  return a.map(x=>({l:Math.round((about?x+2:x)*16)/16,about}));};   // pieces cut long get 2 in extra
+  const rough=!about&&FILL.test(r[0])?.25:0;
+  return a.map(x=>({l:Math.round((about?x+2:x+rough)*16)/16,about,rough}));};   // pieces cut long get 2 in extra
+ // INTENTIONAL rough-cut allowance: fill pieces (ones fitted between parts already installed) are cut 1/4 in long on the
+ // boards and trimmed in place. Only the cut layout gets the extra 1/4 in; the 3D model, the cut list table and every
+ // clearance or fastener check keep the exact model length. Do not "fix" the cut layout back to the model length.
  const f16=v=>{const n=Math.round(v*16)/16,w=Math.floor(n),q=Math.round((n-w)*16);if(!q)return ''+w;let a=q,b=16;while(a%2==0){a/=2;b/=2;}return (w?w+'-':'')+a+'/'+b;};
  const SK=.125;
  const pack=(items,n,tag,BL=96)=>{items.sort((a,b)=>b.l-a.l);const bs=[];
   for(const it of items){let b=bs.find(b=>BL-b.used>=it.l+(b.p.length?SK:0));if(!b){b={p:[],used:0};bs.push(b);}b.used+=it.l+(b.p.length?SK:0);b.p.push(it);}
   while(bs.length<n)bs.push({p:[],used:0,spare:true});return bs.map((b,i)=>Object.assign(b,{name:`${tag} ${i+1} of ${bs.length}`}));};
  const sec={};let cur='';cuts.forEach(r=>{if(r.length==1){cur=r[0];return;}(sec[r[1]+'|'+(cur=='Stairs'?'s':'b')]=sec[r[1]+'|'+(cur=='Stairs'?'s':'b')]||[]).push(r);});
- const items=k=>(sec[k]||[]).flatMap(r=>{const ls=longs(r);return ls.map((o,i)=>({l:o.l,about:o.about,nm:r[0].split(/[,:;]/)[0]+(ls.length>1?` (${i+1} of ${ls.length})`:'')}));});
+ const items=k=>(sec[k]||[]).flatMap(r=>{const ls=longs(r);return ls.map((o,i)=>({l:o.l,about:o.about,rough:o.rough,nm:r[0].split(/[,:;]/)[0]+(ls.length>1?` (${i+1} of ${ls.length})`:'')}));});
  const P4=[22,26,24].map((l,i)=>({l,nm:['Bottom post','Spacer','Top post'][i]}));
  const g4=[0,1,2,3].map(i=>({p:P4.concat([]),used:0,name:`4x4 ${i+1} of 4`}));
  const groups=[['4x4',3.5,3.5,g4,2],['2x4 for the bed',3.5,1.5,pack(items('2x4|b'),12,'Bed 2x4'),4],['2x4 for the stairs',3.5,1.5,pack(items('2x4|s'),9,'Stairs 2x4'),4],
@@ -946,11 +951,11 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   let lz=-1,lx0=0,lx1=0;const flush=()=>{if(lz>=0)label(gname,(lx0+lx1)/2,ZN[lz][2]+Math.sign(ZN[lz][2])*56,Math.abs(lx1-lx0)+w);};
   bs.forEach(b=>{const [cx,cz]=place(w);if(zi!==lz){flush();lz=zi;lx0=cx;}lx1=cx;
    const g=new THREE.Group();g.position.set(cx,0,cz);pile.add(g);
-   const list=b.p.map(p=>`${p.nm}, ${p.about?'about '+f16(p.l-2)+' in, cut long':f16(p.l)+' in'}`),left=BL-b.p.reduce((s,p)=>s+p.l,0)-Math.max(0,b.p.length-1)*SK;
+   const list=b.p.map(p=>`${p.nm}, ${p.about?'about '+f16(p.l-2)+' in, cut long':p.rough?`LEAVE LONG: rough cut ${f16(p.l)} in, then mark it in place and trim to ${f16(p.l-p.rough)} in`:f16(p.l)+' in'}`),left=BL-b.p.reduce((s,p)=>s+p.l,0)-Math.max(0,b.p.length-1)*SK;
    const info0={board:b.name,group:gname,list,left:b.spare?null:left,spare:!!b.spare};
    const whole=new THREE.Mesh(new THREE.BoxGeometry(w,h,BL),wood[0].clone());whole.position.y=h/2;whole.userData.pile=Object.assign({piece:b.spare?'Spare board, not cut':(BL>96?'Uncut board, 10 ft':'Uncut board, 8 ft')},info0);g.add(whole);
    const segs=[],lines=[],n=b.p.length+1;let z=-BL/2;
-   b.p.forEach((p,j)=>{sg(g,segs,w,h,p.l,0,z+p.l/2,wood[j%2],Object.assign({piece:p.nm,len:p.l,about:p.about},info0),[0,(j-(n-1)/2)*.75]);z+=p.l;if(z<BL/2-.2){ln(g,lines,w+.08,h+.08,.18,0,h/2,z+SK/2);z+=SK;}});
+   b.p.forEach((p,j)=>{sg(g,segs,w,h,p.l,0,z+p.l/2,wood[j%2],Object.assign({piece:p.nm,len:p.l,about:p.about,rough:p.rough},info0),[0,(j-(n-1)/2)*.75]);z+=p.l;if(z<BL/2-.2){ln(g,lines,w+.08,h+.08,.18,0,h/2,z+SK/2);z+=SK;}});
    if(!b.spare&&BL/2-z>.2)sg(g,segs,w,h,BL/2-z,0,(z+BL/2)/2,waste,Object.assign({piece:'Offcut, left over',len:BL/2-z},info0),[0,(n-1)/2*.75]);
    BOARDS.push({g,whole,segs,lines,spare:!!b.spare,gname,list,left,stair:/stairs|2x2|AdvanTech/.test(gname),x0:cx});});
   flush();zp+=6;}
@@ -976,7 +981,7 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   const NL=[[/^Outer 1x4s/,'B16'],[/^Guardrail/,'B17'],[/^Bottom half rail/,'B18',90.5],[/^Ladder end 2x6/,'B13'],[/^Headboard end 2x6/,'B14'],[/^Transverse/,'B6'],[/^Ladder rungs/,'B10']];
   const inv=new THREE.Matrix4(),rq=new THREE.Quaternion(),red=new THREE.MeshBasicMaterial({color:0xe53935});
   BOARDS.flatMap(b=>b.segs).forEach(ms=>{const u=ms.userData.pile,dm=ms.userData.dim;if(!u||!dm||u.about||/Offcut|Spare|Step/.test(u.piece))return;
-   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),cand=boards.filter(b=>!b.used&&b.k==k&&Math.abs(b.len-dm[2])<.2&&!/end 2x6/.test(b.o.userData.part||'')),wl=(NL.find(([x,,l])=>x.test(u.piece)&&(!l||Math.abs(l-dm[2])<.2))||[])[1],b=wl?cand.find(b=>{const S=st.get(b.o);return S&&pid(S)==wl;}):cand[0];if(!b)return;b.used=true;ms.userData.src=b.o;b.o.userData.pileSeg=ms;
+   const k=key(Math.min(dm[0],dm[1]),Math.max(dm[0],dm[1])),dL=dm[2]-(u.rough||0),cand=boards.filter(b=>!b.used&&b.k==k&&Math.abs(b.len-dL)<.2&&!/end 2x6/.test(b.o.userData.part||'')),wl=(NL.find(([x,,l])=>x.test(u.piece)&&(!l||Math.abs(l-dL)<.2))||[])[1],b=wl?cand.find(b=>{const S=st.get(b.o);return S&&pid(S)==wl;}):cand[0];if(!b)return;b.used=true;ms.userData.src=b.o;b.o.userData.pileSeg=ms;
    inv.copy(b.o.matrixWorld).invert();b.o.getWorldQuaternion(rq).invert();const [T,W,L]=b.ix,half=b.d.map(v=>v/2);let nb=0,nd=0;
    const map=v=>{const a=[0,0,0];a[1]=v[T];a[0]=v[W];a[2]=v[L];if(dm[0]<dm[1]){const t=a[0];a[0]=a[1];a[1]=t;}return a;};   // board axes to pile axes (x width, y thickness, z length)
    for(const h of holes){const c=h.c.clone().applyMatrix4(inv),dr=h.dr.clone().applyQuaternion(rq),cv=[c.x,c.y,c.z],dv=[dr.x,dr.y,dr.z].map(Math.abs),a=dv.indexOf(Math.max(...dv));
