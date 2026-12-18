@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 231</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 232</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -205,7 +205,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>Inside block to back diagonals</td><td>2-1/2 in construction screw</td><td class="n">4</td><td>2 toed through each end, from the block's low side.</td></tr>
 <tr><td>Shelf support posts</td><td>2-1/2 in construction screw</td><td class="n">4</td><td>Lower: 2 through the back floor board. Upper: 2 toed through the foot into step 1.</td></tr>
 <tr><td>Spindles to front diagonals</td><td>2-1/2 in construction screw</td><td class="n">20</td><td>2 per spindle, straight through it, one into each diagonal.</td></tr>
-<tr><td>Spindles and uprights to handrail</td><td>2-1/2 in construction screw</td><td class="n">16</td><td>1 toed up through each spindle and 2 through each upright, from the high side.</td></tr>
+<tr><td>Handrail to spindles and uprights</td><td>2-1/2 in construction screw</td><td class="n">16</td><td>Down through the handrail, square to the sloped part and straight down on the flat part, tip in the middle of the piece: 1 into each spindle, 2 into the bottom and top uprights, and 1 from each rail into the middle upright.</td></tr>
 <tr><td>Landing guard boards</td><td>2 in wood screw</td><td class="n">16</td><td>2 into each top end frame post per board, and 2 per lower board into the top upright.</td></tr>
 <tr><td>Brace panels to top end frame posts</td><td>1-5/8 in screw</td><td class="n">24</td><td>4 per post for each panel.</td></tr>
 <tr><td>Steps down into crossbars, shelf posts and rungs</td><td>1-5/8 in screw</td><td class="n">37</td><td>3 per crossbar, 2 per shelf post top and 3 per rung.</td></tr>
@@ -605,8 +605,9 @@ for(const [y,o] of [[56,900],[62.75,901],[69.75,902]])for(const z of (o<902?[FZ,
 const HR=YT-2*TW*s-R;   // handrail height above the step edges, set so the miter where it turns flat is centered over the middle upright
 const yc=u=>Math.min(YT,s*u+R+HR),uk=(YT-R-HR)/s;
 {const c=R+HR,hv=.75*Math.hypot(1,s),ut2=(YT+.75-c-hv)/s,ubt=(YT-.75-c+hv)/s;   // low end cut plumb, flush with the bottom upright; mitered where it turns flat
- Object.assign(diag(HZ-.75,[[-.75,c-.75*s-hv],[ubt,YT-.75],[ut2,YT+.75],[-.75,c-.75*s+hv]]).userData,{part:'sloped handrail, 2x2, about 37 in',ord:880});
- Object.assign(diag(HZ-.75,[[ubt,YT-.75],[N*TW+1.5,YT-.75],[N*TW+1.5,YT+.75],[ut2,YT+.75]]).userData,{part:'flat handrail, 2x2, about 27 in',ord:881});}   // handrail, about 33 in above the step edges, mitered over the middle upright, then flat on the front post
+ Object.assign(diag(HZ-.75,[[-.75,c-.75*s-hv],[ubt,YT-.75],[ut2,YT+.75],[-.75,c-.75*s+hv]]).userData,{part:'sloped handrail, 2x2, about 37 in',ord:880,cap:`Sloped handrail: a 2x2 about 37 in long, its low end cut plumb and its top end cut to the miter. Lay it on the uprights and spindles, its low end flush with the bottom upright's outside face and the miter centered over the middle upright. Drive 2-1/2 in construction screws down through it, square to the rail, aimed so each tip lands in the middle of the piece under it: start each one about 1-3/4 in down the rail from that piece's middle. One into each spindle, one into the middle upright on its low side, and two into the bottom upright, started about 1/2 in from the rail's low end.`});
+ Object.assign(diag(HZ-.75,[[ubt,YT-.75],[N*TW+1.5,YT-.75],[N*TW+1.5,YT+.75],[ut2,YT+.75]]).userData,{part:'flat handrail, 2x2, about 27 in',ord:881,cap:`Flat handrail: a 2x2 about 27 in long, its low end cut to the miter. Lay it level on the top upright and the spindles, its miter tight to the sloped rail's and its other end 3/4 in past the top upright. Drive 2-1/2 in construction screws straight down through it, centered on each piece: one into each spindle, two into the top upright, and one into the middle upright on its high side, beside the miter.`});}   // handrail, about 33 in above the step edges, mitered over the middle upright, then flat on the front post
+const hs=(uc,z=HZ)=>{if(uc>ubend){scr([ux(uc),YT+.75,z],[ux(uc),YT-1.75,z],881);return;}const ey=rb(uc-s/hy)-1/hy;scr([ux(uc-2.5*s/hy),ey+2.5/hy,z],[ux(uc),ey,z],880);};   // a screw down through the handrail, its tip in the piece under it at uc: straight down on the flat rail, square to the sloped one
 const UC=[1,2*TW,N*TW-1];                                                            // 2x4 uprights at the bottom, middle and top, the end ones flush with the stairs' ends
 const rb=u=>Math.min(s*u+R+HR-.75*Math.hypot(1,s),YT-.75),ubend=(YT-.75-R-HR+.75*Math.hypot(1,s))/s;   // underside of the handrail
 UC.forEach((u,k)=>{const a=u-1.75,b=u+1.75,y0=k==0?0:k==1?Bl(b):LH,top=[[b,rb(b)]];if(ubend>a&&ubend<b)top.push([ubend,rb(ubend)]);top.push([a,rb(a)]);
@@ -617,12 +618,12 @@ UC.forEach((u,k)=>{const a=u-1.75,b=u+1.75,y0=k==0?0:k==1?Bl(b):LH,top=[[b,rb(b)
   `Top upright: cut it ${ln} in long at its long edge, top and bottom cut the same as the middle one. Hold it outside the front diagonals, flush with the top end of the stairs, its bottom cut flush with the lower diagonal's bottom edge. Drive a 6 in structural screw through it and the lower diagonal into the post at the ${ml} in mark. Then drill through it and the upper diagonal at the post's ${mu} in mark and bolt all three with a 3/8 × 7 bolt.`][k]);
  if(k==0){for(const d of [-.9,.9]){s25(u+d,1.75,800);s25(u+d,6,800);}}                                   // into the floor board and the upper diagonal's foot
  if(k==1){for(const d of [-.9,.9]){s25(u+d,Tl(u+d)-D6/2,801);s25(u+d,Tu(u+d)-D6/2,801);}}
- const ys=rb(b)-1.5;for(const z of [HZ-.4,HZ+.4])scr([ux(b),ys,z],[ux(b-tS),ys+tC,z],b-tS<ubend?880:881);});            // into both diagonals
+ if(k==0){hs(1.5,HZ-.4);hs(1.5,HZ+.4);}else if(k==1){hs((a+ubend)/2);hs((ubend+b)/2);}else{hs(u-.9);hs(u+.9);}});   // down through the handrail into the upright            // into both diagonals
 for(let k=0;k<UC.length-1;k++){const a=UC[k]+1.75,b=UC[k+1]-1.75,g=(b-a-7.5)/6;           // five 2x2 spindles between each pair of uprights
  for(let i=0;i<5;i++){const u=a+g*(i+1)+1.5*i+.75;const y0=Math.max(0,Tl(u)-1.75),a2=u-.75,b2=u+.75,top=[[b2,rb(b2)]];if(ubend>a2&&ubend<b2)top.push([ubend,rb(ubend)]);top.push([a2,rb(a2)]);
   const o=810+k*5+i;diag(HZ-.75,[[a2,y0],[b2,y0],...top]).userData.ord=o;
   for(const y of [Tl(u)-.875,Tu(u)-D6/2])scr([ux(u),y,HZ-.75],[ux(u),y,HZ+1.75],o);   // through the spindle into the lower and upper diagonals
-  const ys=rb(b2)-1.5;scr([ux(b2),ys,HZ],[ux(b2-tS),ys+tC,HZ],b2-tS<ubend?880:881);}}   // toed up into the handrail   // top cut to the handrail's angle
+  hs(u);}}   // down through the handrail into the spindle's middle   // top cut to the handrail's angle
 
 }
 const parts=[
