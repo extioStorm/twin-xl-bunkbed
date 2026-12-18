@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 240</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 241</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -96,6 +96,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr class="tot"><td><b>Total, about</b></td><td class="n"><b data-cost="bsp">$875</b></td></tr>
 </tbody></table>
 </details>
+<details class="sec"><summary>Weights<small>What each part weighs, added up from the model</small></summary><div id="wtb"><p>Loading…</p></div></details>
 <details class="sec"><summary>Parts and cuts<small>Every piece, its label and how to cut it</small></summary>
 <h2>Parts and cut list</h2>
 <p><small><b>Cut ahead:</b> before you start. <b>Cut long:</b> trim once it's held in place. <b>Mark in place:</b> mark it while it's held there.</small></p>
@@ -810,6 +811,18 @@ STAGES.forEach(([lbl,gs,ok],si)=>{const pcs=[],fast=[];gs.forEach(g=>{if(FAST.in
   for(const pat of [`Fasten with ${h}`,`fasten with ${h}`,`Fasteners here: ${h}`])if(L.includes(pat)){L=L.replace(pat,pat[0]=='f'?'fasten it. '+tx:tx);break;}
   if(L===s.lbl)L+=' '+tx+'.';s.lbl=L;});}
 STEPS[STEPS.length-1].note='Before the mattresses go in: sand any scuffs lightly with 220 grit, wipe off the dust, and brush one last coat of polyurethane over the whole bed and stairs. It seals the cut ends, screw heads and marks from building. Let the finish cure as long as the can says before anyone sleeps on it. Then, after one to two weeks, tighten every bolt again, since new lumber shrinks a little as it dries.';
+{const V3=THREE.Vector3;   // weights, added up from the model's own pieces every load, so they follow any design change
+ const LB_SYP=35/1728,LB_HARD=44/1728,LB_ADV=76/(48*96*.71875),SPF=26/35;   // ESTIMATES: southern yellow pine 35 lb/cu ft kiln dried, hardwood dowels 44 lb/cu ft, AdvanTech 23/32 sheet about 76 lb, SPF about 26 lb/cu ft
+ const LB_BOLT_IN=.031,LB_BOLT_SET=.125,LB_SCR={'6 in structural screw':.08,'3 in structural screw':.035,'2-1/2 in structural screw':.03,'2-1/2 in construction screw':.02,'3 in construction screw':.025,'3 in deck screw':.015,'2 in wood screw':.01,'1-5/8 in screw':.008,'1-1/4 in wood screw':.006,'small hinge':.1};   // ESTIMATES: bolt shank per inch, head + nut + two washers per bolt, each screw
+ const vol=o=>{const g=o.geometry,p=g.attributes.position,ix=g.index,m=o.matrixWorld,a=new V3(),b=new V3(),c=new V3(),n=ix?ix.count:p.count;let v=0;for(let i=0;i<n;i+=3){a.fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(m);b.fromBufferAttribute(p,ix?ix.getX(i+1):i+1).applyMatrix4(m);c.fromBufferAttribute(p,ix?ix.getX(i+2):i+2).applyMatrix4(m);v+=a.dot(b.clone().cross(c))/6;}return Math.abs(v);};
+ const W={st:0,top:0,bot:0,con:0,hw:0,adv:0},seen=new Set();scene.updateMatrixWorld(true);
+ STEPS.forEach(s=>s.objs.forEach(o=>{if(!o.isMesh||seen.has(o))return;seen.add(o);const n=HWN.get(o.material),p=o.geometry.parameters;
+  if(HW.has(o.material)||n){if(!n||!p||p.radiusTop>=.5)return;const k=n+o.getWorldPosition(new V3()).toArray().map(v=>Math.round(v*10)).join();if(seen.has(k))return;seen.add(k);
+   const bl=n.match(/× ([\d\-\/]+) bolt/);W.hw+=bl?LB_BOLT_SET+LB_BOLT_IN*bl[1].split('-').reduce((a,v)=>a+(v.includes('/')?v.split('/')[0]/v.split('/')[1]:+v),0):(LB_SCR[n]||.01);return;}
+  if(/mattress/.test(s.nm||''))return;const nm=s.nm||'',d=/AdvanTech|brace panel/.test(nm)?LB_ADV:/dowel|handle rod/.test(nm)?LB_HARD:LB_SYP,w=vol(o)*d,st=STAGES[s.si][0];if(d===LB_ADV)W.adv+=w;
+  if(STAGES[s.si][1].includes(G.stair))W.st+=w;else if(/^Ends/.test(st))W.con+=w;else if(/^Bottom bed/.test(st))W.bot+=w;else if(/^Top bed/.test(st))W.top+=w;else{const b=new THREE.Box3().setFromObject(o);W[(b.min.y+b.max.y)/2<SPLIT2?'bot':'top']+=w;}}));
+ const r=v=>Math.round(v),tot=W.st+W.top+W.bot+W.con+W.hw,woodT=tot-W.hw-W.adv;
+ document.getElementById('wtb').innerHTML=`<table class="stack"><tbody><tr><td>Top bunk on its own (frame, slats, guardrails, middle posts, handles)</td><td class="n">about ${r(W.top)} lb</td></tr><tr><td>Bottom bunk on its own (frame, slats, half rail, shelf)</td><td class="n">about ${r(W.bot)} lb</td></tr><tr><td>Connecting pieces that come off to separate them (ladder, X brace, wall-side diagonal, spacers, dowels)</td><td class="n">about ${r(W.con)} lb</td></tr><tr><td>Every bolt, nut, washer and screw in the bed and stairs</td><td class="n">about ${r(W.hw)} lb</td></tr><tr><td>Stairs as built, without their screws and bolts</td><td class="n">about ${r(W.st)} lb</td></tr><tr><td><b>Total, without mattresses</b></td><td class="n"><b>about ${r(tot)} lb</b></td></tr></tbody></table><p><small>Estimates from each piece's size in the model: southern yellow pine at 35 lb per cubic foot, AdvanTech at about 76 lb a sheet, hardwood dowels at 44 lb per cubic foot. Wet lumber weighs more. In SPF (spruce, pine, fir) the lumber would weigh about ${r(woodT*(1-SPF))} lb less.</small></p>`;}
 function hl(g,on){g.traverse(m=>{if(!m.isMesh)return;const cur=m.material;
  if(on){if(O.has(cur))return;let h=H.get(cur);if(!h){h=cur.clone();h.emissive.setHex(HLC);H.set(cur,h);O.set(h,cur);}h.color.copy(cur.color);h.map=cur.map;h.opacity=cur.opacity;m.material=h;}
  else if(O.has(cur))m.material=O.get(cur);});}
