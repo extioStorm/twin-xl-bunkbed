@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 224</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 225</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -488,7 +488,7 @@ function dressBolts(){const V=THREE.Vector3,rc=new THREE.Raycaster(),BCHK=[];win
 // stairs at the headboard end, sticking out about 13 in past the +x side: built as a triangle on each side (floor board, top end frame, lower 2x6 diagonal),
 // then an upper 2x6 diagonal on each side; every step sits on 2x4 crossbars on edge in slots cut into the diagonals' top edges: its front on the upper pair, its back on the lower pair
 {
-const N=4,R=64/(N+1),TW=12.75,DK=.75,FL=-W/2,X0=FL+N*TW,s=R/TW,ZE=-(PZ+(XB?3.25:4.75)),Z0=ZE-18,FZ=Z0+1.75,BZ=ZE-1.75,RZ=(Z0+ZE)/2,YT=72,HZ=Z0-2.25,UE=N*TW+.75;
+const N=4,R=64/(N+1),TW=12.75,DK=.75,FL=-W/2+.75,X0=FL+N*TW,s=R/TW,ZE=-(PZ+(XB?3.25:4.75)),Z0=ZE-18,FZ=Z0+1.75,BZ=ZE-1.75,RZ=(Z0+ZE)/2,YT=72,HZ=Z0-2.25,UE=N*TW+.75;
 const ux=u=>X0-u,f16=v=>{const n=Math.round(v*16)/16,w=Math.floor(n),q=Math.round((n-w)*16),g=q&&(q%8==0?[q/8,2]:q%4==0?[q/4,4]:q%2==0?[q/2,8]:[q,16]);return w?(q?w+'-'+g[0]+'/'+g[1]:''+w):(q?g[0]+'/'+g[1]:'0');};
 const tg=(m,ord,cap,part)=>{m.userData.ord=ord;if(cap)m.userData.cap=cap;if(part)m.userData.part=part;return m;};
 function diag(z,pts){const sh=new THREE.Shape();pts.forEach(([u,y],i)=>i?sh.lineTo(ux(u),y):sh.moveTo(ux(u),y));
@@ -521,7 +521,7 @@ const rs=(x,yt,o)=>{for(const bz of [Z0-.05,ZE+.05])for(const d of [-.9,.9])own(
  [[1,102,`Fit an 11 in rung between the posts with its top ${f16(R-DK)} in up from their bottom ends. The back end of step 1 sits on it. Two 6 in structural screws through each post into the rung end, driven flush.`],
   [2,103,`Fit the second rung with its top ${f16(2*R-DK)} in up, for the back end of step 2. Same two screws at each end.`],
   [3,104,`Fit the third rung with its top ${f16(3*R-DK)} in up, for the back end of step 3. Same screws.`],
-  [N,105,`Fit the fourth rung with its top ${f16(N*R-DK)} in up, for the back of step 4. Same screws. Stand the frame up against the headboard end, in line with the left side of the bed, and brace it so it can't tip.`]]
+  [N,105,`Fit the fourth rung with its top ${f16(N*R-DK)} in up, for the back of step 4. Same screws. Stand the frame up against the headboard end, its outside face flush with the outside of the left posts (not the 1x4s on them), so the landing guard boards later line up with the bed's guardrails, and brace it so it can't tip.`]]
   .forEach(([n,o,c])=>{tg(box(G.stair,1.5,3.5,11,x,n*R-DK-1.75,RZ,C.two),o,c);rs(x,n*R-DK,o);});
  sb(x,1.75,Z0-1.5,Z0+3.5,-1,110);sb(x,1.75,ZE-3.5,ZE+1.5,1,111);   // floor boards
  ss(x,yL,Z0-3,1,802);ss(x,yL,ZE+1.5,-1,121);                            // lower diagonals' top ends, the front one through the upright
