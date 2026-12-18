@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 220</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 221</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -140,7 +140,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>S5</td><td>2x6, about 79 in, front upper diagonal</td><td class="n">1</td><td>Cut long. Cut the low end plumb, mark the foot, mark from the top corner, cut the four crossbar slots and the foot, cut the top end plumb.</td><td>Front, above the lower diagonal, bolted to the top end post</td></tr>
 <tr><td>S6</td><td>2x6, about 71-1/2 in, back upper diagonal</td><td class="n">1</td><td>Cut long. Same marks as S5. Top end cut level with the top step.</td><td>Back, against the bed</td></tr>
 <tr><td>S7</td><td>2x4, 55-1/4 in, floor board</td><td class="n">2</td><td>Cut ahead. Mark 8-1/2 in from the front end for the lower diagonal's foot, and the bolt 3/4 in from the back end.</td><td>On edge along the floor, front and back</td></tr>
-<tr><td>S8</td><td>2x4, 48-1/8, 53-1/8 and 28-5/8 in, handrail uprights</td><td class="n">3</td><td>Cut long. Top angle marked in place.</td><td>Front, at the bottom, middle and top end</td></tr>
+<tr><td>S8</td><td>2x4, 48-1/8, 56-3/4 and 32-1/8 in, handrail uprights</td><td class="n">3</td><td>Cut long. Top angle marked in place. The middle and top ones' bottoms are cut to the same angle, flush with the lower diagonal's bottom edge.</td><td>Front, at the bottom, middle and top end</td></tr>
 <tr><td>S9</td><td>AdvanTech, 18 × 52-1/2 in, step 1 and lower shelf</td><td class="n">1</td><td>Cut ahead. A 1-1/2 × 3-1/2 in notch at each back corner.</td><td>Bottom step, running back as a shelf</td></tr>
 <tr><td>S10</td><td>AdvanTech, 18 × 39-3/4 in, step 2 and upper shelf</td><td class="n">1</td><td>Cut ahead. A 1-1/2 × 3-1/2 in notch at each back corner.</td><td>Second step, running back as a shelf</td></tr>
 <tr><td>S11</td><td>AdvanTech, 18 × 14-1/4 in, step 4</td><td class="n">1</td><td>Cut ahead. A 1-1/2 × 3-1/2 in notch at each back corner.</td><td>Top step</td></tr>
@@ -279,7 +279,7 @@ const cuts=[
  ['Steps, 18 wide, flat; each notched 1-1/2 × 3-1/2 at its back corners','AdvanTech',4,'52.5, 39.75, 27 and 14.25'],   // replaced by the modeled lengths once the stairs are built
  ['Brace panels across the shelf posts, from the 12 in strip, 12 wide','AdvanTech',3,18],
  ['Handrail: low end cut plumb at 45°, the two pieces joined at the top with a 22-1/2° cut on each','2x2',2,'about 37 and 27'],
- ['Handrail uprights, tops cut to the rail angle','2x4',3,'about 48, 53 and 28.5'],
+ ['Handrail uprights, tops cut to the rail angle','2x4',3,'about 48, 56.75 and 32'],
  ['Spindles, tops cut to the rail angle','2x2',10,'about 29 to 49.5'],
  ['Top landing guard','1x4',2,22.5],
  ['Top landing guard, top board, stopping behind the handrail','1x4',1,21]
@@ -572,11 +572,11 @@ const yc=u=>Math.min(YT,s*u+R+HR),uk=(YT-R-HR)/s;
 const UC=[1,2*TW,N*TW-1];                                                            // 2x4 uprights at the bottom, middle and top, the end ones flush with the stairs' ends
 const rb=u=>Math.min(s*u+R+HR-.75*Math.hypot(1,s),YT-.75),ubend=(YT-.75-R-HR+.75*Math.hypot(1,s))/s;   // underside of the handrail
 UC.forEach((u,k)=>{const a=u-1.75,b=u+1.75,y0=k==0?0:k==1?Bl(b):LH,top=[[b,rb(b)]];if(ubend>a&&ubend<b)top.push([ubend,rb(ubend)]);top.push([a,rb(a)]);
- const ln=f16(Math.round((Math.max(rb(a),rb(b))-y0)*8)/8);
- tg(diag(HZ-.75,[[a,y0],[b,y0],...top]),800+k,[
+ const yb=k?Bl(a):y0,ln=f16(Math.round((Math.max(rb(a),rb(b))-yb)*8)/8);   // the middle and top ones' bottoms are cut to the diagonals' angle, flush with the lower diagonal's bottom edge
+ tg(diag(HZ-.75,[[a,yb],[b,y0],...top]),800+k,[
   `Bottom handrail upright: cut a 2x4 ${ln} in long, its top cut to the handrail's angle. Stand it on the floor outside the front floor board, flush with the low end of the stairs. Two 2-1/2 in structural screws into the floor board and two into the upper diagonal's foot.`,
-  `Middle upright: cut it ${ln} in long, top cut the same. Hold it outside the front diagonals, its middle lined up with the middle of step 3's front crossbar and its bottom corner level with the lower diagonal's bottom edge. Two 2-1/2 in structural screws into each diagonal.`,
-  `Top upright: cut it ${ln} in long, top cut the same. Hold it outside the front diagonals, flush with the top end of the stairs. Drive a 6 in structural screw through it and the lower diagonal into the post at the ${ml} in mark. Then drill through it and the upper diagonal at the post's ${mu} in mark and bolt all three with a 3/8 × 7 bolt.`][k]);
+  `Middle upright: cut it ${ln} in long at its long edge, the top cut the same and the bottom cut to the diagonals' angle too, both cuts sloping the same way. Hold it outside the front diagonals, its middle lined up with the middle of step 3's front crossbar and its bottom cut flush with the lower diagonal's bottom edge. Two 2-1/2 in structural screws into each diagonal.`,
+  `Top upright: cut it ${ln} in long at its long edge, top and bottom cut the same as the middle one. Hold it outside the front diagonals, flush with the top end of the stairs, its bottom cut flush with the lower diagonal's bottom edge. Drive a 6 in structural screw through it and the lower diagonal into the post at the ${ml} in mark. Then drill through it and the upper diagonal at the post's ${mu} in mark and bolt all three with a 3/8 × 7 bolt.`][k]);
  if(k==0){for(const d of [-.9,.9]){s25(u+d,1.75,800);s25(u+d,6,800);}}                                   // into the floor board and the upper diagonal's foot
  if(k==1){for(const d of [-.9,.9]){s25(u+d,Tl(u+d)-D6/2,801);s25(u+d,Tu(u+d)-D6/2,801);}}});            // into both diagonals
 for(let k=0;k<UC.length-1;k++){const a=UC[k]+1.75,b=UC[k+1]-1.75,g=(b-a-7.5)/6;           // five 2x2 spindles between each pair of uprights
@@ -765,7 +765,7 @@ const bTog=mk('Build it step by step',()=>{stage=stage?0:1;bTog.setAttribute('ar
 const bGuide=mk('Guided build',()=>guideOpen(-1));bRow.prepend(bGuide);bGuide.style.cssText='background:var(--pen);color:var(--bg);border-color:var(--pen);flex:1;min-height:48px;font-size:18px;font-weight:700';
 const PID={'4x4, 22 in':'B1','4x4, 26 in':'B2','4x4, 24 in':'B3','2x4, 23-1/2 in':'B4','2x4, 55-1/2 in':'B9','2x4, 4 in':'B33','2x4, 3-1/2 in':'B24','3/4 in dowel, 6 in':'B5','2x4, 91-1/2 in':'B7','2x4, 95-1/2 in':'B22','2x4, 15 in':'B23','2x4, 22 in':'B11','2x6, 32-1/2 in':'B14','1x4, 41 in':'B15','1x4, 60-3/8 in':'B19','1x4, 13 in':'B20','1x4, 15-1/4 in':'B32','1x2, 84-1/2 in':'B34','1x4, 21 in':'B21',
  '1x4, 35-1/2 in':'H1','1x4, 34 in':'H2','1x4, 14 in':'H3','top frame post, front':'S1','top frame post, back':'S1','2x4, 11 in':'S2','floor board, front':'S7','floor board, back':'S7','lower diagonal, front':'S4','lower diagonal, back':'S4','2x4, 21 in':'S16','2x4, 39-3/16 in':'S17','upper diagonal, front':'S5','diagonal block, back':'S3','shelf support post, lower':'S18','shelf support post, middle':'S18','shelf support post, upper':'S18','brace panel, lower':'S20','brace panel, middle':'S20','brace panel, upper':'S20','upper diagonal, back':'S6',
- '2x4, 48-1/8 in':'S8','2x4, 53-1/8 in':'S8','2x4, 28-5/8 in':'S8','AdvanTech step 1, 18 × 52-1/2 in':'S9','AdvanTech step 2, 18 × 39-3/4 in':'S10','AdvanTech step 3, 18 × 27 in':'S19','AdvanTech step 4, 18 × 14-1/4 in':'S11',
+ '2x4, 48-1/8 in':'S8','2x4, 56-3/4 in':'S8','2x4, 32-1/8 in':'S8','AdvanTech step 1, 18 × 52-1/2 in':'S9','AdvanTech step 2, 18 × 39-3/4 in':'S10','AdvanTech step 3, 18 × 27 in':'S19','AdvanTech step 4, 18 × 14-1/4 in':'S11',
  'sloped handrail, 2x2, about 37 in':'S13','flat handrail, 2x2, about 27 in':'S14','1x4, 22-1/2 in':'S15','landing guard top, 21 in':'S21'};
 // the parts table's lengths come from the model: each ID's pieces give the length in their names, written into the row when they all agree
 function tieParts(){const RX=/, (?:[\d\-\/]+ × )?([\d\-\/]+) in\b/;document.querySelectorAll('table.stack tr').forEach(tr=>{const td=tr.children;if(td.length<2||!/^[BSH]\d+$/.test(td[0].textContent))return;
