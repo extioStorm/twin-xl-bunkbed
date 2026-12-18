@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 245</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 246</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -510,10 +510,12 @@ function dressBolts(){const V=THREE.Vector3,rc=new THREE.Raycaster(),BCHK=[];win
   const thick=o=>{const b=new THREE.Box3().setFromObject(o);return b.max[i]-b.min[i];},pk0=!m.userData.noPk&&thick(hH.object)>1.4,ns=m.userData.nutSink||0,sH=hH.point,sN=hN.point,pk=pk0&&(onTop(hH,dH)||BL.get(m.material)[1]-(sH.distanceTo(sN)+.0625-ns)-.0625-.33<0),   // a head pocket only where a board sits over the head or the bolt is too short to reach through the nut otherwise
    at=(s,d,k)=>s.clone().addScaledVector(d,k);
   let hu,nb;const bw=m.userData.bigW,rH=pk?0:wR(hH.point,dH),rN=ns?0:wR(hN.point,dN);m.userData.pw=(pk||rH<.7?1:0)+(ns||rN<.7?1:0);NBW+=m.userData.pw;m.userData.wn=[pk?'head sunk in a 1-1/4 in pocket':rH<.7?'1-1/4 in washer under the head':'',ns?'nut sunk in a 1-1/4 in pocket':rN<.7?'1-1/4 in washer under the nut':''].filter(Boolean).join(', ');   // said in the step's Put in now line
-  if(pk){put(g,.625,.01,24,PKT,at(sH,dH,.005),dH,own);put(g,.6,.0625,24,WSH,at(sH,dH,-.344),dH,own);put(g,.5,.25,6,m.material,at(sH,dH,-.095),dH,own);hu=at(sH,dH,-.3125);}
-  else{put(g,rH,.0625,24,WSH,at(sH,dH,.031),dH,own);put(g,.5,.25,6,m.material,at(sH,dH,.1875),dH,own);hu=at(sH,dH,.0625);}
-  if(ns){put(g,.625,.01,24,PKT,at(sN,dN,.005),dN,own);put(g,.6,.0625,24,WSH,at(sN,dN,.031-ns),dN,own);put(g,.5,.33,6,m.material,at(sN,dN,-.135),dN,own);nb=at(sN,dN,-ns);}
-  else{put(g,rN,.0625,24,WSH,at(sN,dN,.031),dN,own);put(g,.5,.33,6,m.material,at(sN,dN,.2275),dN,own);nb=sN.clone();}
+  const srf=q=>{q.userData.srf=1;return q;};   // what shows on a face: kept in the normal view even with Bolts and screws off
+  m.userData.srf=1;   // the bolt itself: its threaded end past the nut shows; the rest is hidden inside the wood
+  if(pk){srf(put(g,.625,.01,24,PKT,at(sH,dH,.005),dH,own));put(g,.6,.0625,24,WSH,at(sH,dH,-.344),dH,own);srf(put(g,.5,.25,6,m.material,at(sH,dH,-.095),dH,own));hu=at(sH,dH,-.3125);}
+  else{srf(put(g,rH,.0625,24,WSH,at(sH,dH,.031),dH,own));srf(put(g,.5,.25,6,m.material,at(sH,dH,.1875),dH,own));hu=at(sH,dH,.0625);}
+  if(ns){srf(put(g,.625,.01,24,PKT,at(sN,dN,.005),dN,own));put(g,.6,.0625,24,WSH,at(sN,dN,.031-ns),dN,own);put(g,.5,.33,6,m.material,at(sN,dN,-.135),dN,own);nb=at(sN,dN,-ns);}
+  else{srf(put(g,rN,.0625,24,WSH,at(sN,dN,.031),dN,own));srf(put(g,.5,.33,6,m.material,at(sN,dN,.2275),dN,own));nb=sN.clone();}
   const [nm,L]=BL.get(m.material),D=hu.distanceTo(nb);m.geometry=new THREE.CylinderGeometry(.19,.19,L,16);m.userData.hdir=dH.clone();m.position.copy(g.worldToLocal(at(hu,dN,L/2)));
   BCHK.push({t:nm,L,D:+D.toFixed(3),past:+(L-D-.0625-.33).toFixed(3),pk,pk0,ns,head:hH.object.userData.part||'',c:c.toArray().map(v=>+v.toFixed(2))});});}
 
@@ -653,6 +655,7 @@ const pEl=document.getElementById('parts');
 const on=parts.map(p=>p[3]!==false);
 pEl.innerHTML=parts.map((p,i)=>`<button id="part-${i}" aria-pressed="${on[i]}"><span class="dot" style="background:${hex(p[2])}"></span>${p[0]}</button>`).join('');
 function applyVis(){ovClear();
+ [fastB,fastT,fastR,fastG].forEach(g=>g.children.forEach(c=>{if(c.userData.srfHid){c.visible=true;delete c.userData.srfHid;}}));   // undo the last pass that hid the hardware inside the wood
  const vis=new Map();
  parts.forEach((p,i)=>p[1].forEach(g=>{vis.set(g,(vis.has(g)?vis.get(g):true)&&on[i]);}));
  vis.forEach((v,g)=>g.visible=v);
@@ -666,6 +669,8 @@ function applyVis(){ovClear();
  applyPaint();if(stage>0)buildVis();else{ALLB.forEach(g=>hl(g,false));STEPS.forEach(s=>s.objs.forEach(o=>o.visible=true));}
  if(cutMode)ALLB.forEach(g=>g.visible=false);
  if(!on[8])G.stair.visible=false;
+ if(!on[6]&&!cutMode)[fastB,fastT,fastR,fastG].forEach(g=>{if(lifted&&g===fastR)return;if(!parts.every((p,i)=>i==6||!p[1].includes(g)||on[i]))return;   // Bolts and screws off: bolt heads, nuts, washers and pockets on a face still show; what's inside the wood stays hidden
+  g.visible=true;g.children.forEach(c=>{if(!c.userData.srf&&c.visible){c.visible=false;c.userData.srfHid=1;}});});
  hwFill();
  render();
 }
@@ -1235,7 +1240,8 @@ function ovClear(){if(!OV)return;while(OV.length){const [o,k,v]=OV.pop();o[k]=v;
 function ovSet(o,k,v){OV.push([o,k,o[k]]);o[k]=v;}
 function tint(m){let t=TN.get(m);if(!t){t=m.clone();if(t.emissive)t.emissive.setHex(0x0d3f8a);TN.set(m,t);}return t;}
 function ghost(m){let t=GH.get(m);if(!t){t=m.clone();t.transparent=true;t.opacity=SEE;t.depthWrite=false;GH.set(m,t);}return t;}
-function xray(s){const keep=new Set(s.objs);ALLB.forEach(g=>g.traverse(o=>{if(!o.visible)return;if(o.isMesh){if(!HW.has(O.get(o.material)||o.material))ovSet(o,'material',ghost(o.material));}else if(o.isLineSegments&&!keep.has(o))ovSet(o,'visible',false);}));}
+function xray(s){const keep=new Set(s.objs);FAST.forEach(g=>g.children.forEach(c=>{if(c.userData.srfHid)ovSet(c,'visible',true);}));   // X-ray shows the hardware inside the wood too
+ ALLB.forEach(g=>g.traverse(o=>{if(!o.visible)return;if(o.isMesh){if(!HW.has(O.get(o.material)||o.material))ovSet(o,'material',ghost(o.material));}else if(o.isLineSegments&&!keep.has(o))ovSet(o,'visible',false);}));}
 function partUI(d,p){d.dataset.pt=p;d.querySelectorAll('.gab button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p==p));d.querySelectorAll('.gp').forEach(u=>u.hidden=+u.dataset.p!=p);}
 function partView(d,p,mv){   // mv: arriving at a new step, the only time the view moves; switching A, B and C keeps it
 const i=+d.dataset.i,s=STEPS[i];if(!s)return;const bt=d.querySelector(`.gab button[data-p="${p}"]`);if(bt&&bt.disabled)p=0;partUI(d,p);ovClear();clearM();
