@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 251</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 252</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -1045,11 +1045,13 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   const stk=n=>(/^(2x4|2x2|1x2|1x4|2x6|4x4)/.exec(n)||[])[1]||(/(lower|upper) diagonal/.test(n)?'2x6':/diagonal/.test(n)?'2x4':/handrail/.test(n)?'2x2':/2x6/.test(n)?'2x6':/AdvanTech/.test(n)?'ply':'');
   const SKY={'1x2':'0.75x1.50','2x4':'1.50x3.50','2x2':'1.50x1.50','1x4':'0.75x3.50','2x6':'1.50x5.50','4x4':'3.50x3.50',ply:'0.72x18.00'};
   const free=BOARDS.flatMap(b=>b.segs).filter(s=>!s.userData.src&&!/Offcut|Spare/.test(s.userData.pile.piece));
+  const eL=s=>s.userData.dim[2]-(s.userData.pile.about?2:0);   // a cut-long piece is matched by its finished length, so it can't take a closer piece's place
+  STEPS.flatMap(st=>st.objs).filter(o=>/X brace leg/.test(o.userData.part||'')&&!o.userData.pileSeg).forEach(o=>{const c=free.find(x=>/^X brace/.test(x.userData.pile.piece));if(c){free.splice(free.indexOf(c),1);c.userData.src=o;o.userData.pileSeg=c;}});   // each X brace leg takes its own cut piece
   const pre=n=>/AdvanTech step/.test(n)?new RegExp('^Step '+/step (\d)/.exec(n)[1]):/lower diagonal/.test(n)?/^Lower diag/:/upper diagonal/.test(n)?/^Upper diag/:/diagonal block/.test(n)?/^Block between/:/handrail/.test(n)?/^Handrail \(/:null;
   STEPS.filter(st=>st.nm&&!/mattress|dowel/.test(st.nm)&&!st.objs[0].userData.pileSeg).sort((a,b)=>!!pre(b.nm)-!!pre(a.nm)).forEach(st=>{const o=st.objs[0],k=SKY[stk(st.nm)];if(!k)return;
    const z=st.bx.getSize(new THREE.Vector3()),L=Math.hypot(z.y,Math.max(z.x,z.z)),pr=pre(st.nm);
-   const c=free.filter(s=>{const d=s.userData.dim;return key(Math.min(d[0],d[1]),Math.max(d[0],d[1]))==k&&(!pr||pr.test(s.userData.pile.piece));}).sort((a,b)=>Math.abs(a.userData.dim[2]-L)-Math.abs(b.userData.dim[2]-L))[0];
-   if(c&&Math.abs(c.userData.dim[2]-L)<12){free.splice(free.indexOf(c),1);c.userData.src=o;o.userData.pileSeg=c;}});
+   const c=free.filter(s=>{const d=s.userData.dim;return key(Math.min(d[0],d[1]),Math.max(d[0],d[1]))==k&&(!pr||pr.test(s.userData.pile.piece));}).sort((a,b)=>Math.abs(eL(a)-L)-Math.abs(eL(b)-L))[0];
+   if(c&&Math.abs(eL(c)-L)<12){free.splice(free.indexOf(c),1);c.userData.src=o;o.userData.pileSeg=c;}});
   // Sharpie labels: each piece gets its part label from the cut list, drawn on its top face and added to its cut card
   const tx={};
   const tex=l=>{if(tx[l]!==undefined)return tx[l];const cv=document.createElement('canvas');cv.width=128;cv.height=64;const c=cv.getContext&&cv.getContext('2d');if(!c)return tx[l]=null;
