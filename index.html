@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 225</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 226</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -171,7 +171,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <tr><td>X brace bottom ends to posts</td><td>3/8 × 8 bolt</td><td class="n">2</td><td>One per leg, 11 in up, through the outer 1x4, the post and the leg's end, centered on the leg's thickness. Head on the 1x4, nut sunk in a 1-1/4 in spade bit pocket in the leg's underside.</td></tr>
 <tr><td>X brace top ends to posts</td><td>3/8 × 7 bolt</td><td class="n">2</td><td>One per leg, 51-1/4 in up, just above the dowel, through the post and the leg's end. Head on the post, nut sunk in a pocket in the leg's top face.</td></tr>
 <tr><td>X brace legs to each other</td><td>3/8 × 3-1/2 bolt</td><td class="n">1</td><td>At the headboard end, where the legs cross, 30-3/4 in up, centered.</td></tr>
-<tr><td>Outer 1x4 to post, bottom bunk room side</td><td>3/8 × 5 bolt</td><td class="n">2</td><td>1 per post, at 12 in. Head on the surface of the 1x4. The half rail uprights tie into this board, so it stays bolted.</td></tr>
+<tr><td>Outer 1x4 to post, bottom bunk room side</td><td>3/8 × 5 bolt</td><td class="n">1</td><td>At the ladder end post, at 12 in. Head on the surface of the 1x4. At the headboard end post, the X brace's 8 in bolt at 11 in holds this board, so it needs no bolt of its own. The half rail uprights tie into this board, so it stays bolted.</td></tr>
 <tr><td>Other outer 1x4s to posts</td><td>3 in deck screw</td><td class="n">18</td><td>3 per post, about 1 in apart around 12 in (bottom bunk) and 58 in (top bunk). These boards keep the slats in place and don't carry the mattress.</td></tr>
 <tr><td>Wall-side diagonal brace to posts</td><td>3 in structural screw</td><td class="n">4</td><td>2 per end into the post, about 1-3/4 in apart, set between the rail bolts so they miss them. Pilot 1/8 in, since they are near the board's end.</td></tr>
 <tr><td>Guardrail to post</td><td>2 in screw</td><td class="n">21</td><td>3 per post on each board, except the upper board at the ladder end's left post, which the handle bolt holds, stacked about 1 in apart around 62.75 and 69.75 in, in pilot holes.</td></tr>
@@ -396,7 +396,7 @@ for(const sx of [-1,1])for(const sz of [-1,1]){
   const tb=y0==Y0T?[[x-sx*1.25,y0+1.75]]:[[x,y0+1.75]];   // one bolt per end 2x4 joint; the top one sits off center to miss the dowel
   for(const [bx,by] of tb)Object.assign(cyl(g,.19,5,bx,by,sz*(PZ-.75),B5,'z').userData,{nutSink:.5,noPk:true,bigW:'h'});          // end 2x4 bolts, nut sunk under the rail
   Object.assign(cyl(g,.19,5.5,sx*(PX-.75),y0+5.25,zc,BOLT,'x').userData,{hout:true,bigW:'n'});  // side 2x4 bolts, head on the outside of the post
-  if(g===fastB&&sx>0)cyl(g,.19,5,sx*(PX+.1),y0+9.5,zc,B5,'x').userData.hout=true;             // outer 1x4 bolt on the bottom bunk's room side, where the half rail uprights tie in
+  if(g===fastB&&sx>0){if(sz>0)cyl(g,.19,5,sx*(PX+.1),y0+9.5,zc,B5,'x').userData.hout=true;}   // at the headboard end the X brace's 8 in bolt, 1 in lower, already holds this board             // outer 1x4 bolt on the bottom bunk's room side, where the half rail uprights tie in
   else for(const d of [-1.1,0,1.1])cyl(g,.12,3,sx*(PX+1),y0+9.5+d,zc,D3,'x');            // every other outer 1x4: three 3 in deck screws into the post
   for(let i=0;i<13;i++){const z=SLZ(i);for(const s of [-1,1])for(const d of [-.9,.9])cyl(g,.1,2,s*RX,y0+6.75,z+d,W2);} // slat screws
  }
