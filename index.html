@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 269</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 270</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -63,11 +63,11 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <div><b data-sz="all">55-1/4 × 117-1/2 in</b><span>footprint with the stairs</span></div>
 <div><b data-sz="bed">&nbsp;</b><span>footprint of the bed alone</span></div>
 <div><b data-sz="h">72 in</b><span>overall height</span></div>
-<div><b data-cost="bs">$770</b><span>bed and stairs, about <span data-cost="bsp">$875</span> with paint</span></div>
+<div><b data-cost="bs">$770</b><span>bed<span class="stairbuy"> and stairs</span>, about <span data-cost="bsp">$875</span> with paint</span></div>
 </div>
 <table class="kv"><tbody>
 <tr><td>Mattresses</td><td>Two twin XL, up to 39 × 80 in. Top one 10 in thick or less.</td></tr>
-<tr><td>Wood</td><td><span data-lb="4x4">4</span> 4x4, <span data-lb="2x4 for the bed|2x4 for the stairs">21</span> 2x4, <span data-lb="2x6|2x6 for the stairs">5</span> 2x6, <span data-lb="1x4 for the bed|1x4 for the stairs|1x2/2">31</span> 1x4 and <span data-lb="2x2">7</span> 2x2, all 8 ft, <span data-lb="10 ft 2x4">1</span> 10 ft 2x4, plus <span data-lb="AdvanTech sheet">1</span> AdvanTech sheet. Kiln-dried pine, not pressure-treated.</td></tr>
+<tr><td>Wood</td><td><span data-lb="4x4">4</span> 4x4, <span data-lb="2x4 for the bed|2x4 for the stairs">21</span> 2x4, <span data-lb="2x6|2x6 for the stairs">5</span> 2x6, <span data-lb="1x4 for the bed|1x4 for the stairs|1x2/2">31</span> 1x4<span class="stairbuy"> and <span data-lb="2x2">7</span> 2x2</span>, all 8 ft, and <span data-lb="10 ft 2x4">1</span> 10 ft 2x4<span class="stairbuy">, plus <span data-lb="AdvanTech sheet">1</span> AdvanTech sheet</span>. Kiln-dried pine, not pressure-treated.</td></tr>
 <tr><td>Joints</td><td>3/8 in bolts at every joint on a post, so each post comes off. The whole bed is put together in the room.</td></tr>
 <tr><td>Safety</td><td>Shake the top bunk yourself before the kids use it.</td></tr>
 </tbody></table>
@@ -77,9 +77,9 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <p><small>Prices are estimates from the model's counts, not quotes.</small></p>
 <table class="buy"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead><tbody data-buy="b"></tbody></table>
 
-<h2>Shopping list: the stairs</h2>
-<p><small>Prices are estimates from the model's counts, not quotes.</small></p>
-<table class="buy"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead><tbody data-buy="s"></tbody></table>
+<h2 class="stairbuy">Shopping list: the stairs</h2>
+<p class="stairbuy"><small>Prices are estimates from the model's counts, not quotes.</small></p>
+<table class="buy stairbuy"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead><tbody data-buy="s"></tbody></table>
 
 <h2>Paint</h2>
 <table class="buy"><thead><tr><th>Item</th><th class="n">Qty</th></tr></thead><tbody>
@@ -91,7 +91,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 <h2>All together</h2>
 <table class="buy"><tbody>
 <tr><td>Bed</td><td class="n" data-cost="b">$485</td></tr>
-<tr><td>Stairs</td><td class="n" data-cost="s">$285</td></tr>
+<tr class="stairbuy"><td>Stairs</td><td class="n" data-cost="s">$285</td></tr>
 <tr><td>Paint</td><td class="n" data-cost="p">$105</td></tr>
 <tr class="tot"><td><b>Total, about</b></td><td class="n"><b data-cost="bsp">$875</b></td></tr>
 </tbody></table>
@@ -644,7 +644,7 @@ const parts=[
  ['Ladder and headboard',[G.splint,fastR],C.splint],
  ['Bolts and screws',[fastB,fastT,fastR,fastG],SCREW,false],
  ['Old bolt spots',[badB,badT],BAD,false],
- ['Stairs',[G.stair],C.ply],
+ ['Stairs',[G.stair],C.ply,false],   // off by default: the stairs aren't being built for now
  ['Regular twin shelf',[G.cubby],C.one],
  ['Room',[G.room],0xb8c4d6,false],
  ['Fit: bottom bed',[G.fitB],0xe53935,false],
@@ -655,7 +655,8 @@ const hex=c=>'#'+c.toString(16).padStart(6,'0');
 const pEl=document.getElementById('parts');
 const on=parts.map(p=>p[3]!==false);
 pEl.innerHTML=parts.map((p,i)=>`<button id="part-${i}" aria-pressed="${on[i]}"><span class="dot" style="background:${hex(p[2])}"></span>${p[0]}</button>`).join('');
-function applyVis(){ovClear();
+function applyVis(){ovClear();document.body.classList.toggle('nostairs',!on[8]);if(G.room){const dz=on[8]?0:21.25;[G.room,G.fitB,G.fitT,G.fitS].forEach(g=>{if(g)g.position.z=dz;});}   // with no stairs the bed slides into the headboard-end corner, so the room moves 21-1/4 in relative to it
+
  [fastB,fastT,fastR,fastG].forEach(g=>g.children.forEach(c=>{if(c.userData.srfHid){c.visible=true;delete c.userData.srfHid;}}));   // undo the last pass that hid the hardware inside the wood
  const vis=new Map();
  parts.forEach((p,i)=>p[1].forEach(g=>{vis.set(g,(vis.has(g)?vis.get(g):true)&&on[i]);}));
@@ -838,14 +839,14 @@ STEPS[STEPS.length-1].note='Before the mattresses go in: sand any scuffs lightly
  const LB_SYP=35/1728,LB_HARD=44/1728,LB_ADV=76/(48*96*.71875),SPF=26/35;   // ESTIMATES: southern yellow pine 35 lb/cu ft kiln dried, hardwood dowels 44 lb/cu ft, AdvanTech 23/32 sheet about 76 lb, SPF about 26 lb/cu ft
  const LB_BOLT_IN=.031,LB_BOLT_SET=.125,LB_SCR={'6 in structural screw':.08,'3 in structural screw':.035,'2-1/2 in structural screw':.03,'2-1/2 in construction screw':.02,'3 in construction screw':.025,'3 in deck screw':.015,'2 in wood screw':.01,'1-5/8 in screw':.008,'1-1/4 in wood screw':.006,'small hinge':.1};   // ESTIMATES: bolt shank per inch, head + nut + two washers per bolt, each screw
  const vol=o=>{const g=o.geometry,p=g.attributes.position,ix=g.index,m=o.matrixWorld,a=new V3(),b=new V3(),c=new V3(),n=ix?ix.count:p.count;let v=0;for(let i=0;i<n;i+=3){a.fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(m);b.fromBufferAttribute(p,ix?ix.getX(i+1):i+1).applyMatrix4(m);c.fromBufferAttribute(p,ix?ix.getX(i+2):i+2).applyMatrix4(m);v+=a.dot(b.clone().cross(c))/6;}return Math.abs(v);};
- const W={st:0,top:0,bot:0,con:0,hw:0,adv:0,post:0},seen=new Set();scene.updateMatrixWorld(true);
+ const W={st:0,top:0,bot:0,con:0,hw:0,hwS:0,adv:0,post:0},seen=new Set();scene.updateMatrixWorld(true);
  STEPS.forEach(s=>s.objs.forEach(o=>{if(!o.isMesh||seen.has(o))return;seen.add(o);const n=HWN.get(o.material),p=o.geometry.parameters;
   if(HW.has(o.material)||n){if(!n||!p||p.radiusTop>=.5)return;const k=n+o.getWorldPosition(new V3()).toArray().map(v=>Math.round(v*10)).join();if(seen.has(k))return;seen.add(k);
-   const bl=n.match(/× ([\d\-\/]+) bolt/);W.hw+=bl?(/^1\/4/.test(n)?.45:1)*(LB_BOLT_SET+LB_BOLT_IN*bl[1].split('-').reduce((a,v)=>a+(v.includes('/')?v.split('/')[0]/v.split('/')[1]:+v),0)):(LB_SCR[n]||.01);return;}   // a 1/4 in bolt weighs under half a 3/8 one
+   const bl=n.match(/× ([\d\-\/]+) bolt/);W[STAGES[s.si][1].includes(G.stair)?'hwS':'hw']+=bl?(/^1\/4/.test(n)?.45:1)*(LB_BOLT_SET+LB_BOLT_IN*bl[1].split('-').reduce((a,v)=>a+(v.includes('/')?v.split('/')[0]/v.split('/')[1]:+v),0)):(LB_SCR[n]||.01);return;}   // a 1/4 in bolt weighs under half a 3/8 one
   if(/mattress/.test(s.nm||''))return;const nm=s.nm||'',d=/AdvanTech|brace panel/.test(nm)?LB_ADV:/dowel|handle rod/.test(nm)?LB_HARD:LB_SYP,w=vol(o)*d,st=STAGES[s.si][0];if(d===LB_ADV)W.adv+=w;
   if(STAGES[s.si][1].includes(G.stair))W.st+=w;else if(postM.includes(o))W.post+=w;else if(/^Ladder/.test(st))W.con+=w;else if(/^End frames/.test(st))W.bot+=w;else if(/^Top bed/.test(st))W.top+=w;else if(o.userData.xb)W.con+=w;else{const b=new THREE.Box3().setFromObject(o);W[(b.min.y+b.max.y)/2<SPLIT2?'bot':'top']+=w;}}));
- const r=v=>Math.round(v),tot=W.st+W.top+W.bot+W.con+W.hw+W.post,woodT=tot-W.hw-W.adv;
- document.getElementById('wtb').innerHTML=`<table class="stack"><tbody><tr><td>Each 72 in post (4 of them)</td><td class="n">about ${r(W.post/4)} lb</td></tr><tr><td>Top bunk's parts (end 2x4s aside: side 2x4s, slats, guardrails, middle posts, handles)</td><td class="n">about ${r(W.top)} lb</td></tr><tr><td>Bottom bunk's parts and all four end 2x4s (side 2x4s, slats, half rail)</td><td class="n">about ${r(W.bot)} lb</td></tr><tr><td>Ladder, end diagonals and wall-side diagonal</td><td class="n">about ${r(W.con)} lb</td></tr><tr><td>Every bolt, nut, washer and screw in the bed and stairs</td><td class="n">about ${r(W.hw)} lb</td></tr><tr><td>Stairs as built, without their screws and bolts</td><td class="n">about ${r(W.st)} lb</td></tr><tr><td><b>Total, without mattresses</b></td><td class="n"><b>about ${r(tot)} lb</b></td></tr></tbody></table><p><small>Estimates from each piece's size in the model: southern yellow pine at 35 lb per cubic foot, AdvanTech at about 76 lb a sheet, hardwood dowels at 44 lb per cubic foot. Wet lumber weighs more. In SPF (spruce, pine, fir) the lumber would weigh about ${r(woodT*(1-SPF))} lb less.</small></p>`;}
+ const r=v=>Math.round(v),tot=W.top+W.bot+W.con+W.hw+W.post,woodT=tot-W.hw;
+ document.getElementById('wtb').innerHTML=`<table class="stack"><tbody><tr><td>Each 72 in post (4 of them)</td><td class="n">about ${r(W.post/4)} lb</td></tr><tr><td>Top bunk's parts (end 2x4s aside: side 2x4s, slats, guardrails, middle posts, handles)</td><td class="n">about ${r(W.top)} lb</td></tr><tr><td>Bottom bunk's parts and all four end 2x4s (side 2x4s, slats, half rail)</td><td class="n">about ${r(W.bot)} lb</td></tr><tr><td>Ladder, end diagonals and wall-side diagonal</td><td class="n">about ${r(W.con)} lb</td></tr><tr><td>Every bolt, nut, washer and screw in the bed</td><td class="n">about ${r(W.hw)} lb</td></tr><tr><td>Stairs as built, if you build them, without their screws and bolts (not in the total)</td><td class="n">about ${r(W.st)} lb</td></tr><tr><td><b>Total for the bed, without mattresses</b></td><td class="n"><b>about ${r(tot)} lb</b></td></tr></tbody></table><p><small>Estimates from each piece's size in the model: southern yellow pine at 35 lb per cubic foot, AdvanTech at about 76 lb a sheet, hardwood dowels at 44 lb per cubic foot. Wet lumber weighs more. In SPF (spruce, pine, fir) the lumber would weigh about ${r(woodT*(1-SPF))} lb less.</small></p>`;}
 function hl(g,on){g.traverse(m=>{if(!m.isMesh)return;const cur=m.material;
  if(on){if(O.has(cur))return;let h=H.get(cur);if(!h){h=cur.clone();h.emissive.setHex(HLC);H.set(cur,h);O.set(h,cur);}h.color.copy(cur.color);h.map=cur.map;h.opacity=cur.opacity;m.material=h;}
  else if(O.has(cur))m.material=O.get(cur);});}
@@ -881,7 +882,7 @@ body.guide #view{position:sticky;top:0;z-index:5;height:46vh;min-height:250px;ma
 .gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;opacity:.5;cursor:pointer}
 .gcard.on{opacity:1;border:2px solid var(--pen)}.gcard h3{margin:0 0 6px;font-size:17px}.gcard ul{margin:0;padding-left:20px}.gcard li{margin-bottom:4px}
 .gcard .k{color:var(--mut);font-size:13px;font-weight:600} .gab{display:flex;gap:6px;margin:6px 0 8px}.gab button{flex:1;min-height:42px;padding:4px 6px;font-weight:700}.gab button[aria-pressed=false]{opacity:1}.gab button[aria-pressed=true]{background:var(--pen);color:var(--bg);border-color:var(--pen)}.gab button:disabled{opacity:.3} .gnote,#gpop{background:#fff6d6;color:#141821;border:1px solid #e0b84a;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px} #gpop{display:none;position:absolute;left:8px;right:8px;bottom:8px;margin:0;opacity:.95;cursor:pointer} body:not(.guide) #gpop{display:none!important}
-body.nostairs .gcard.stair{display:none}
+body.nostairs .gcard.stair,body.nostairs .stairbuy{display:none}
 #gbar{display:none;position:absolute;left:8px;right:8px;top:8px;gap:6px;align-items:flex-start;pointer-events:none}body.guide #gbar{display:flex}
 #gsz{flex:1;background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;opacity:.92}
 #gbar button{pointer-events:auto;min-height:38px;padding:6px 12px}`;document.head.append(GS);
@@ -1142,7 +1143,7 @@ function priceFill(){if(!HREC||!LB)return;const {b,s}=hwBuy(),r5=v=>Math.round(v
   const line=`about ${d(r5(cat.l))} lumber, ${d(r5(cat.h))} bolts with nuts and washers, ${d(r5(cat.f))} screws${w=='b'?' and hinges':''}`+(cat.d?`, ${d(r5(cat.d))} dowels`:'')+`, ${d(r5(cat.x))} for things the model doesn't count: `+PRX[w].map(x=>x[0].replace(/,.*$/,'').toLowerCase()).join(', ');
   document.querySelectorAll(`[data-costline="${w}"]`).forEach(el=>el.textContent=line);
   document.querySelectorAll(`[data-costlist="${w}"]`).forEach(el=>{el.innerHTML='';L.forEach(t=>{const li=document.createElement('li');li.textContent=t;el.append(li);});});}
- const V={b:T.b,s:T.s,p:PAINT,bs:T.b+T.s,bsp:T.b+T.s+PAINT};document.querySelectorAll('[data-cost]').forEach(el=>el.textContent=d(r5(V[el.dataset.cost])));}
+ const sT=on[8]?T.s:0,V={b:T.b,s:T.s,p:PAINT,bs:T.b+sT,bsp:T.b+sT+PAINT};document.querySelectorAll('[data-lb]').forEach(el=>el.textContent=el.dataset.lb.split('|').filter(k=>on[8]||!/stairs/.test(k)).reduce((a,k)=>a+(/\/2$/.test(k)?Math.ceil((LB.get(k.slice(0,-2))||0)/2):LB.get(k)||0),0));document.querySelectorAll('[data-cost]').forEach(el=>el.textContent=d(r5(V[el.dataset.cost])));}
 function hwBuy(){const b=new Map(),s=new Map(),ad=(m,t,n,a)=>{const e=m.get(t)||{n:0,a:false};e.n+=n;e.a=e.a||!!a;m.set(t,e);};
  HREC.forEach(r=>{ad(r.st?s:b,r.t,r.n,r.about);if(r.alt)ad(b,r.alt,r.n);});return {b,s};}
 function hwUse(){const u=new Map();HREC.forEach(r=>{if(r.st&&!r.alt&&!on[8])return;const t=r.alt&&!on[8]?r.alt:r.t;u.set(t,(u.get(t)||0)+r.n);});return u;}
