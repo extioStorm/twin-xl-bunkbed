@@ -50,7 +50,7 @@ details.sec{border-top:1px solid var(--line);margin:0}details.sec:last-of-type{b
 </head>
 <body>
 <main>
-<h1>Stackable twin XL bunk bed <span class="tag">Draft 258</span></h1>
+<h1>Stackable twin XL bunk bed <span class="tag">Draft 259</span></h1>
 
 <div id="view"><div id="load">Loading the 3D model…</div><details id="help"><summary aria-label="Help">?</summary><div>Your drawing, with real board sizes. Drag to turn it around the white see-through ball with a gray center, the 3D cursor. With two fingers, spread to push the 3D cursor forward, pinch to pull it back, and slide sideways to move it. Whichever you start with stays on until you lift your fingers. While you move it, blue rays run straight out from it and yellow ones run on the level diagonals, each to the first board it hits. The small dot above the bars hides or shows the 3D cursor; while it's hidden, each build step centers on its piece and you turn around it, and while it shows, the cursor sits out in front at your zoom. The square button above it makes the view full screen and back; in full screen, the camera button above that saves a picture of the view. It's a real ball in the room, so boards in front of it hide it. The Z bar on the right edge zooms (up is closer). The S bar (up is faster) sets how fast two fingers move the 3D cursor; moving the Z bar puts it back in line. Tap <b>Guided build</b> to build it one step at a time. The buttons under it hide the stairs, the shelf or the mattresses, or show the bolts and screws.</div></details></div>
 
@@ -337,6 +337,11 @@ const spacerG=new THREE.Group();scene.add(spacerG);
 const slatB=new THREE.Group(),slatT=new THREE.Group(),matB=new THREE.Group(),matT=new THREE.Group();
 scene.add(slatB,matB);lift.add(slatT,matT);
 
+function clipBox(g,w,h,d,x,y,z,c,cl){   // a board standing along z with its top corner at the +z end cut off at 45°, cl in each way; still reads as a w × h × d box everywhere else
+ const sh=new THREE.Shape([[-d/2,-h/2],[d/2,-h/2],[d/2,h/2-cl],[d/2-cl,h/2],[-d/2,h/2]].map(([u,v])=>new THREE.Vector2(u,v)));
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false});geo.translate(0,0,-w/2);geo.rotateY(-Math.PI/2);geo.type='BoxGeometry';geo.parameters={width:w,height:h,depth:d};
+ const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);m.userData.clip=cl;g.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeM);e.position.copy(m.position);g.add(e);return m;
+}
 function box(g,w,h,d,x,y,z,c,o){
  const geo=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(geo,mat(c,o));m.position.set(x,y,z);g.add(m);
  if(!o){const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeM);e.position.copy(m.position);g.add(e);}
@@ -476,9 +481,9 @@ if(false){   // retired Dec 17: the dowel ladder left no toe room in front of th
  for(const y of [11.25,22.5,33.75,45]){Object.assign(cyl(G.splint,.625,20.5,-8.5,y,PZ+3.5,C.dowel,'x').userData,{xb:1,part:'1-1/4 in hardwood dowel, 20-1/2 in, ladder rung',cap:'Ladder rung: a 20-1/2 in length of 1-1/4 in hardwood dowel, pushed through both rails so 1/2 in sticks out each side, with a 2 in screw through each rail\'s front edge into it, in a pilot hole.'});
   for(const x of [-PX,.5])cyl(fastR,.1,2,x,y,PZ+4.25,W2,'z').userData.xs=1;}   // a 2 in screw through each rail's front edge into the rung
  for(const y of [16,36,66])Object.assign(cyl(fastR,.19,8,-PX,y,PZ+1.25,B8,'z').userData,{xs:1});}   // left rail through the left post   // the bolt where the legs cross
-box(G.bottom,.75,3.5,47.5,W/2+.375,16,-22,C.one);        // bottom half rail: lower board, cut at the same spot as the upper one so the way in is open down to the frame
-box(G.bottom,.75,3.5,47.5,W/2+.375,21.5,-22,C.one);      // short upper board, from the headboard end post to the far edge of the upright under the top guardrail's middle upright
-for(const uz of GUZ.slice(0,2)){box(G.bottom,.75,15.25,3.5,W/2+1.125,15.625,uz,C.one);cyl(fastB,.19,2.5,W/2+.75,12,uz,B25,'x');   // one bolt through each upright into the outer 1x4, the joint that gets pulled (back in, his call)
+clipBox(G.bottom,.75,3.5,47.5,W/2+.375,16,-22,C.one,.75);        // bottom half rail: lower board, cut at the same spot as the upper one so the way in is open down to the frame
+clipBox(G.bottom,.75,3.5,47.5,W/2+.375,21.5,-22,C.one,.75);      // short upper board, its top corner at the way in clipped, from the headboard end post to the far edge of the upright under the top guardrail's middle upright
+for(const uz of GUZ.slice(0,2)){clipBox(G.bottom,.75,15.25,3.5,W/2+1.125,15.625,uz,C.one,.75);cyl(fastB,.19,2.5,W/2+.75,12,uz,B25,'x');   // one bolt through each upright into the outer 1x4, the joint that gets pulled (back in, his call)
 cyl(fastB,.1,1.25,W/2+.875,Y0B+6.25,uz,W1,'x');   // down to the 1x2 strip, one screw into it
        // short 1x4 uprights on the outside, right under the top guardrail's headboard-end and middle uprights; the middle one holds the upper board's end
  for(const by of [16,21.5])for(const d of [-.9,.9])cyl(fastB,.1,1.25,W/2+.875,by,uz+d,W1,'x');}  // two 1-1/4 in screws into each rail board; a push only presses the boards against the upright
@@ -1081,6 +1086,7 @@ const pile=new THREE.Group();pile.visible=false;scene.add(pile);window.__pile=pi
   M.filter(o=>/^Dowel ladder rail/.test(o.userData.cap||'')).forEach(r=>{const b0=wp(r).y-gp(r).height/2,hs=rg.map(y=>({a:y-b0,c:gp(r).depth/2,e:1,dia:1.25,dp:9}));
    FO.set(r,{holes:hs,how:`Drill ${hs.length==4?'four':hs.length} 1-1/4 in rung holes straight through its wide face, centered across, at ${hs.map(h=>F(h.a)).join(', ')} in from the bottom end. Clamp the two dowel ladder rails together and drill both at once if you can, so the holes line up.`});});
   {const rip={how:'Rip it from an 8 ft 1x4 first: clamp the 1x4 flat on scrap boards across the sawhorses, set the circular saw\'s rip guide for 1-5/8 in (or snap a chalk line), and cut the board lengthwise into two strips. Plane or sand the sawn edge smooth, then cut each strip to length.'};FE.B34=rip;FE.B36=rip;}   // the 1x2 strips under the slat ends
+  FE.B19={how:'Clip the top corner at one end: mark 3/4 in down the end and 3/4 in along the edge, saw off the little triangle, and sand it round. That end goes at the way in, so nobody catches the sharp point climbing in.'};FE.B20={how:'Clip one top corner the same way, 3/4 in each way, and sand it round. It goes on the side toward the ladder end, where you climb in.'};   // the clipped corners at the bottom bed\'s way in
   ['S9','S10','S19','S11'].forEach(l=>FE[l]={corner:SN,how:`Notch both corners at one end ${F(SN[1])} in across and ${F(SN[0])} in along: two saw cuts each, stopping at the lines. That end is the back, where it drops around the top end posts.`});
   const segs=BOARDS.flatMap(b=>b.segs);
   segs.forEach(ms=>{const u=ms.userData,f=FO.get(u.src)||FE[u.pile.lab];if(f){u.feat=f;FO.delete(u.src);}});
